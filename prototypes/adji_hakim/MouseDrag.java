@@ -1,5 +1,3 @@
-package adji_hakim;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
