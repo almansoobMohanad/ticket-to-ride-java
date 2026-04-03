@@ -1,0 +1,158 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6">
+  <diagram name="Page-1" id="hijIjb8iz1lInTO-ax_5">
+    <mxGraphModel dx="783" dy="978" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="FS32eDxqhog3WFA7stYa-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Use Case: Game Setup" vertex="1">
+          <mxGeometry height="30" width="370" x="10" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Actors: Player" vertex="1">
+          <mxGeometry height="30" width="370" x="10" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Purpose: Initial setup when the game is run" vertex="1">
+          <mxGeometry height="30" width="370" x="10" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Description: Player run the game, game distributes pieces such as cards and trains. Pick a Player for first turn" vertex="1">
+          <mxGeometry height="30" width="370" x="10" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Type: Primary" vertex="1">
+          <mxGeometry height="30" width="370" x="10" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-7" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};participant=umlActor;" value="" vertex="1">
+          <mxGeometry height="560" width="20" x="30" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-9" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" value=":&lt;u&gt;Game&lt;/u&gt;" vertex="1">
+          <mxGeometry height="700" width="80" x="120" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-10" parent="QrHpzTuS9j1TcX4FgL6t-9" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="550" width="10" x="35" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-8" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;" target="QrHpzTuS9j1TcX4FgL6t-9" value="start()">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="39.99666666666651" y="270" as="sourcePoint" />
+            <mxPoint x="139.83" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-16" edge="1" parent="1" source="QrHpzTuS9j1TcX4FgL6t-10" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;entryX=0;entryY=0;entryDx=0;entryDy=5;" target="QrHpzTuS9j1TcX4FgL6t-15" value="setup()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="195" y="285" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-18" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" value=":&lt;u&gt;Board Map&lt;/u&gt;" vertex="1">
+          <mxGeometry height="510" width="100" x="680" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-42" parent="QrHpzTuS9j1TcX4FgL6t-18" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="45" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-20" edge="1" parent="1" source="QrHpzTuS9j1TcX4FgL6t-15" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;entryX=0;entryY=0;entryDx=0;entryDy=5;" target="QrHpzTuS9j1TcX4FgL6t-19" value="distribute()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="465" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-21" edge="1" parent="1" source="QrHpzTuS9j1TcX4FgL6t-19" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;exitX=0;exitY=1;exitDx=0;exitDy=-5;" target="QrHpzTuS9j1TcX4FgL6t-15" value="return: Destination Ticket Card">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="495" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-22" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" value=":&lt;u&gt;Train Car Deck&lt;/u&gt;" vertex="1">
+          <mxGeometry height="190" width="120" x="360" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-34" parent="QrHpzTuS9j1TcX4FgL6t-22" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="55" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-31" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" value=":&lt;u&gt;Destination Ticket Deck&lt;/u&gt;" vertex="1">
+          <mxGeometry height="340" width="120" x="520" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-19" parent="QrHpzTuS9j1TcX4FgL6t-31" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="55" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-35" edge="1" parent="1" source="QrHpzTuS9j1TcX4FgL6t-15" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;entryX=0;entryY=0;entryDx=0;entryDy=5;" target="QrHpzTuS9j1TcX4FgL6t-34" value="distribute()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="345" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-36" edge="1" parent="1" source="QrHpzTuS9j1TcX4FgL6t-34" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;curved=0;rounded=0;exitX=0;exitY=1;exitDx=0;exitDy=-5;" target="QrHpzTuS9j1TcX4FgL6t-15" value="return: Train Car Card">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="375" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-37" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" value=":&lt;u&gt;Player&lt;/u&gt;" vertex="1">
+          <mxGeometry height="400" width="80" x="240" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-15" parent="QrHpzTuS9j1TcX4FgL6t-37" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" value="" vertex="1">
+          <mxGeometry height="290" width="10" x="35" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-46" edge="1" parent="QrHpzTuS9j1TcX4FgL6t-37" source="QrHpzTuS9j1TcX4FgL6t-15" style="html=1;align=left;spacingLeft=2;endArrow=block;rounded=0;edgeStyle=orthogonalEdgeStyle;curved=0;rounded=0;" target="QrHpzTuS9j1TcX4FgL6t-15" value="initTrainCar()">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="80" y="340" />
+              <mxPoint x="80" y="360" />
+            </Array>
+            <mxPoint x="60" y="340" as="sourcePoint" />
+            <mxPoint x="55" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QrHpzTuS9j1TcX4FgL6t-43" edge="1" parent="1" source="QrHpzTuS9j1TcX4FgL6t-10" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;entryX=0;entryY=0;entryDx=0;entryDy=5;" target="QrHpzTuS9j1TcX4FgL6t-42" value="initMap()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="802" y="585" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Co5984sK7drmRUqZveak-1" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;" value="loop" vertex="1">
+          <mxGeometry height="110" width="180" x="80" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="Co5984sK7drmRUqZveak-3" edge="1" parent="1" style="html=1;align=left;spacingLeft=2;endArrow=block;rounded=0;edgeStyle=orthogonalEdgeStyle;curved=0;rounded=0;" value="turn()">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="195" y="710" />
+              <mxPoint x="195" y="740" />
+            </Array>
+            <mxPoint x="165" y="710" as="sourcePoint" />
+            <mxPoint x="165" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Co5984sK7drmRUqZveak-5" edge="1" parent="1" source="Co5984sK7drmRUqZveak-4" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=classicThin;endFill=1;sketch=1;curveFitting=1;jiggle=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Co5984sK7drmRUqZveak-4" parent="1" style="shape=note2;boundedLbl=1;whiteSpace=wrap;html=1;size=16;verticalAlign=top;align=center;fillColor=#e3c800;fontColor=#000000;strokeColor=#B09500;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;The player click start to initialize the game&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="130" x="20" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="Co5984sK7drmRUqZveak-6" parent="1" style="shape=note2;boundedLbl=1;whiteSpace=wrap;html=1;size=13;verticalAlign=top;align=center;fillColor=#e3c800;fontColor=#000000;strokeColor=#B09500;" value="&lt;font color=&quot;#000000&quot;&gt;The game would call the Player object which tells the game deck to distribute the card to it&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="500" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="Co5984sK7drmRUqZveak-7" edge="1" parent="1" source="Co5984sK7drmRUqZveak-6" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=classicThin;endFill=1;sketch=1;curveFitting=1;jiggle=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="98" y="340" as="sourcePoint" />
+            <mxPoint x="443" y="337" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Co5984sK7drmRUqZveak-8" parent="1" style="shape=note2;boundedLbl=1;whiteSpace=wrap;html=1;size=13;verticalAlign=top;align=center;fillColor=#e3c800;fontColor=#000000;strokeColor=#B09500;" value="&lt;font color=&quot;#000000&quot;&gt;Game tells the Board to show the map and make sure the state is empty (fresh new game)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="470" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="Co5984sK7drmRUqZveak-9" edge="1" parent="1" source="Co5984sK7drmRUqZveak-6" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=classicThin;endFill=1;sketch=1;curveFitting=1;jiggle=2;exitX=0.12;exitY=1.038;exitDx=0;exitDy=0;exitPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="334" as="sourcePoint" />
+            <mxPoint x="460" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Co5984sK7drmRUqZveak-10" edge="1" parent="1" source="Co5984sK7drmRUqZveak-8" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=classicThin;endFill=1;sketch=1;curveFitting=1;jiggle=2;exitX=0.371;exitY=-0.026;exitDx=0;exitDy=0;exitPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="533" y="383" as="sourcePoint" />
+            <mxPoint x="500" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Co5984sK7drmRUqZveak-11" parent="1" style="shape=note2;boundedLbl=1;whiteSpace=wrap;html=1;size=13;verticalAlign=top;align=center;fillColor=#e3c800;fontColor=#000000;strokeColor=#B09500;" value="&lt;font color=&quot;#000000&quot;&gt;main game loop that loops the turns for each players and would end when the game is over (since this is where the game actually runs, it is out of scope from the diagram purpose)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="220" x="280" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="Co5984sK7drmRUqZveak-12" edge="1" parent="1" source="Co5984sK7drmRUqZveak-11" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=classicThin;endFill=1;sketch=1;curveFitting=1;jiggle=2;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="744" as="sourcePoint" />
+            <mxPoint x="270" y="730" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
