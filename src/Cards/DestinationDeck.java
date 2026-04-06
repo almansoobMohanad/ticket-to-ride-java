@@ -1,3 +1,5 @@
+package Cards;
+
 public class DestinationDeck extends Deck{
 
     public DestinationDeck(int totalCardNum) {

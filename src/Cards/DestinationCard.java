@@ -1,3 +1,5 @@
+package Cards;
+
 public class DestinationCard implements Card {
     private final City city1;
     private final City city2;
@@ -28,6 +30,6 @@ public class DestinationCard implements Card {
 
     @Override
     public void getinformation() {
-        System.out.println("Destination Card: " + city1 + " to " + city2 + " worth " + points + " points.");
+        System.out.println("Destination Cards.Card: " + city1 + " to " + city2 + " worth " + points + " points.");
     }
 }
