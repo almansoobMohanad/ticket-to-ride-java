@@ -4,9 +4,9 @@ public class DestinationDeck extends Deck{
         super(totalCardNum); // Total number of destination cards in the deck
     }
 
-    private void initializeDeck(String city1, String city2, int points) {
+    private void initializeDeck(City city1, City city2, int points) {
         if (city1 == null || city2 == null || points <= 0) {
-            addCard(new DestinationCard("Unknown", "Unknown", 0)); // Add a default card for invalid input
+            throw new IllegalArgumentException("Invalid destination card parameters.");
         } else {
             addCard(new DestinationCard(city1, city2, points));
         }

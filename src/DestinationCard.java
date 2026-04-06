@@ -1,19 +1,19 @@
 public class DestinationCard implements Card {
-    private final String city1;
-    private final String city2;
+    private final City city1;
+    private final City city2;
     private final int points;
 
-    public DestinationCard(String city1, String city2, int points) {
+    public DestinationCard(City city1, City city2, int points) {
         this.city1 = city1;
         this.city2 = city2;
         this.points = points;
     }
 
-    public String getCity1() {
+    public City getCity1() {
         return city1;
     }
 
-    public String getCity2() {
+    public City getCity2() {
         return city2;
     }
 
