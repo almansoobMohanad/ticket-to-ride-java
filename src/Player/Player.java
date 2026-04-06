@@ -1,6 +1,6 @@
 package Player;
 
-import javax.smartcardio.Card;
+import Cards.Card;
 import java.util.ArrayList;
 
 public class Player {
@@ -19,4 +19,44 @@ public class Player {
         this.trainCards = new ArrayList<>();
         this.destinationCards = new ArrayList<>();
     }
+
+    // getter methods for player attributes
+    public int getTrainCarPieces() {
+        return trainCarPieces;
+    }
+
+    public int getPlayerNo() {
+        return playerNo;
+    }
+
+    public ArrayList<Card> getTrainCards() {
+        return trainCards;
+    }
+
+    public ArrayList<Card> getDestinationCards() {
+        return destinationCards;
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public Colour getPlayerColour() {
+        return playerColour;
+    }
+
+    // methods to update player attributes
+    public void addTrainCard(Card card) {
+        trainCards.add(card);
+    }
+
+    public void addDestinationCard(Card card) {
+        destinationCards.add(card);
+    }
+
+    public void updateScore(int points) {
+        score += points;
+    }
+
+
 }
