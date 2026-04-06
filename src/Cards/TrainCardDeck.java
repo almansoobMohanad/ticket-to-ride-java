@@ -31,7 +31,7 @@ public class TrainCardDeck extends Deck {
 
     public void initializeFaceUpCards() {
         for (int i = 0; i < MAX_FACE_UP_CARDS; i++) {
-            faceUpCards.add(this.drawCard());
+            faceUpCards.add(this.drawCardFromDeck());
         }
     }
 
@@ -42,7 +42,7 @@ public class TrainCardDeck extends Deck {
     public void refillFaceUpCard() {
         for (int i = 0; i < faceUpCards.size(); i++) {
             if (faceUpCards.get(i) == null) {
-                faceUpCards.set(i, this.drawCard());
+                faceUpCards.set(i, this.drawCardFromDeck());
             }
         }
     }

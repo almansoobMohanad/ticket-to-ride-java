@@ -17,9 +17,11 @@ public abstract class Deck {
         cards.addLast(card);
     }
 
-    public Card drawCard() {
+    public Card drawCardFromDeck() {
         if (cards.isEmpty()) {
-            reshuffleDiscardPile();
+            cards.addAll(discardPile);
+            discardPile.clear();
+            shuffleDeck();
         }
         return cards.pollFirst();
     }
@@ -28,6 +30,7 @@ public abstract class Deck {
         discardPile.addLast(card);
     }
 
+    @Deprecated(forRemoval = true)
     private void reshuffleDiscardPile() {
         if (discardPile.isEmpty()) {
             throw new IllegalStateException("No cards left to draw or reshuffle.");
@@ -38,5 +41,12 @@ public abstract class Deck {
         while (!discardPile.isEmpty()) {
             cards.addLast(discardPile.removeLast());
         }
+    }
+
+    private void shuffleDeck() {
+        ArrayList<Card> tempList = new ArrayList<>(cards);
+        Collections.shuffle(tempList);
+        cards.clear();
+        cards.addAll(tempList);
     }
 }
