@@ -1,5 +1,7 @@
 package Cards;
 
+import Map.City;
+
 public class DestinationCard implements Card {
     private final City city1;
     private final City city2;

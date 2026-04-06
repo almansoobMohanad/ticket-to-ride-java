@@ -1,3 +1,5 @@
+package Map;
+
 public record City(String name) {
 
     @Override

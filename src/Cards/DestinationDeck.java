@@ -1,5 +1,7 @@
 package Cards;
 
+import Map.City;
+
 public class DestinationDeck extends Deck{
 
     public DestinationDeck(int totalCardNum) {
