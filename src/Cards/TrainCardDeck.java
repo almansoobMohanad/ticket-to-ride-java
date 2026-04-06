@@ -39,6 +39,15 @@ public class TrainCardDeck extends Deck {
         return faceUpCards;
     }
 
+    public Card drawFaceUpCard(int index) {
+        if (index < 0 || index >= faceUpCards.size()) {
+            throw new IllegalArgumentException("Invalid index for face-up cards.");
+        }
+        Card drawnCard = faceUpCards.get(index);
+        faceUpCards.set(index, null); // Mark the slot as empty
+        return drawnCard;
+    }
+
     public void refillFaceUpCard() {
         for (int i = 0; i < faceUpCards.size(); i++) {
             if (faceUpCards.get(i) == null) {
