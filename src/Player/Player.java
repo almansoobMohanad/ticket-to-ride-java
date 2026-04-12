@@ -58,5 +58,11 @@ public class Player {
         score += points;
     }
 
+    public void removeTrainCard(Card card) {
+        trainCards.remove(card);
+    }
 
+    public void updateTrainCarPieces(int amount) {
+        trainCarPieces -= amount;
+    }
 }
