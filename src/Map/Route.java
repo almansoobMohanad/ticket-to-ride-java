@@ -25,7 +25,10 @@ public class Route {
         return player_claim;
     }
 
-    public void set_player_claim(Player player) {
+    public void claim(Player player) {
+        if (isClaimed()) {
+            throw new IllegalStateException("Route is already claimed.");
+        }
         this.player_claim = player;
     }
 
