@@ -1,4 +1,4 @@
-package Action;
+package actions;
 import Player.Player;
 
 public abstract class Action {

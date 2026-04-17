@@ -1,3 +1,5 @@
+package model;
+
 /**
  * Passive data container holding the complete state of the game.
  * Holds the map, decks, and players. Contains no game logic.

@@ -1,4 +1,4 @@
-package Action;
+package actions;
 
 import Cards.CardType;
 import Cards.TrainCard;

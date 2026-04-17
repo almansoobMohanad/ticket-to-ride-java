@@ -1,4 +1,5 @@
-import Action.Action;
+import actions.Action;
+import model.GameModel;
 
 import java.util.ArrayList;
 import java.util.List;

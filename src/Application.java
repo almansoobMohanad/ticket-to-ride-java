@@ -1,4 +1,7 @@
+import model.GameModel;
+
 import javax.swing.*;
+
 
 /**
  * Entry point for the Ticket to Ride application.
