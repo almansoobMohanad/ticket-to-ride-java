@@ -1,7 +1,7 @@
 package Player;
 
-import Cards.DestinationCard;
-import Cards.TrainCard;
+import cards.DestinationCard;
+import cards.TrainCard;
 import java.util.ArrayList;
 
 public class Player {

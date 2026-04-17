@@ -1,6 +1,6 @@
 package actions;
 
-import Cards.TrainCardDeck;
+import cards.TrainCardDeck;
 import Player.Player;
 
 public class DrawTrainFaceUpAction extends Action {

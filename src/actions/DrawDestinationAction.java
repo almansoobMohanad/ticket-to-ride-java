@@ -1,6 +1,6 @@
 package actions;
 
-import cards.Card;
+import cards.DestinationCard;
 import cards.DestinationDeck;
 import Player.Player;
 
@@ -24,8 +24,8 @@ public class DrawDestinationAction extends Action {
 
     @Override
     public void execute() throws Exception {
-        Card drawnCard = destinationDeck.drawCardFromDeck();
-        playerToDrawCard.addDestinationCard(drawnCard);
+        DestinationCard drawnCard = destinationDeck.drawCardFromDeck();
+        playerToDrawCard.addDestCard(drawnCard);
     }
 
     @Override
