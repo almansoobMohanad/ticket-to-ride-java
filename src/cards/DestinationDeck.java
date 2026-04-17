@@ -2,7 +2,7 @@ package cards;
 
 import Map.City;
 
-public class DestinationDeck extends Deck{
+public class DestinationDeck extends Deck<DestinationCard>{
 
     public DestinationDeck(int totalCardNum) {
         super(totalCardNum); // Total number of destination cards in the deck

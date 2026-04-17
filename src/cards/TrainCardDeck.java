@@ -2,7 +2,7 @@ package cards;
 
 import java.util.ArrayList;
 
-public class TrainCardDeck extends Deck {
+public class TrainCardDeck extends Deck<TrainCard> {
     private final ArrayList<Card> faceUpCards;
 
     final int MAX_FACE_UP_CARDS = 5;
