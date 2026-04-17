@@ -1,10 +1,10 @@
 package actions;
 
-import Cards.CardType;
-import Cards.TrainCard;
-import Map.Route;
-import Map.RouteColour;
-import Player.Player;
+import cards.CardType;
+import cards.TrainCard;
+import map.Route;
+import map.RouteColour;
+import player.Player;
 
 import java.util.ArrayList;
 

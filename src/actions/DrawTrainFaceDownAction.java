@@ -1,7 +1,7 @@
 package actions;
 
 import cards.TrainCardDeck;
-import Player.Player;
+import player.Player;
 
 public class DrawTrainFaceDownAction extends Action {
 

@@ -1,4 +1,4 @@
-package Player;
+package player;
 
 import cards.DestinationCard;
 import cards.TrainCard;

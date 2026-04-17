@@ -37,7 +37,7 @@ public class TrainCardDeck extends Deck<TrainCard> {
 
     @Override
     public TrainCard drawCardFromDeck() {
-        return (TrainCard) super.drawCardFromDeck();
+        return super.drawCardFromDeck();
     }
 
     public ArrayList<Card> getFaceUpCards() {

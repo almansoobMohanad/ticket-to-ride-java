@@ -1,6 +1,6 @@
 package cards;
 
-import Map.City;
+import map.City;
 
 public class DestinationDeck extends Deck<DestinationCard>{
 

@@ -1,5 +1,5 @@
 package actions;
-import Player.Player;
+import player.Player;
 
 public abstract class Action {
     public abstract void validate() throws Exception;

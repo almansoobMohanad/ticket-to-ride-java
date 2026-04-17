@@ -2,7 +2,7 @@ package actions;
 
 import cards.DestinationCard;
 import cards.DestinationDeck;
-import Player.Player;
+import player.Player;
 
 public class DrawDestinationAction extends Action {
 
