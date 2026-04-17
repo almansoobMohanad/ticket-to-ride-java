@@ -35,16 +35,21 @@ public class TrainCardDeck extends Deck {
         }
     }
 
+    @Override
+    public TrainCard drawCardFromDeck() {
+        return (TrainCard) super.drawCardFromDeck();
+    }
+
     public ArrayList<Card> getFaceUpCards() {
         return faceUpCards;
     }
 
-    public Card drawFaceUpCard(int index) {
+    public TrainCard drawFaceUpCard(int index) {
         if (index < 0 || index >= faceUpCards.size()) {
             throw new IllegalArgumentException("Invalid index for face-up cards.");
         }
-        Card drawnCard = faceUpCards.get(index);
-        faceUpCards.set(index, null); // Mark the slot as empty
+        TrainCard drawnCard = (TrainCard) faceUpCards.get(index);
+        faceUpCards.set(index, null);
         return drawnCard;
     }
 

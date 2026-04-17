@@ -1,13 +1,14 @@
 package Player;
 
-import Cards.Card;
+import Cards.DestinationCard;
+import Cards.TrainCard;
 import java.util.ArrayList;
 
 public class Player {
     private int trainCarPieces;
     private int playerNo;
-    private ArrayList<Card> trainCards;
-    private ArrayList<Card> destinationCards;
+    private ArrayList<TrainCard> trainCards;
+    private ArrayList<DestinationCard> destCards;
     private int score;
     private Colour playerColour;
 
@@ -17,7 +18,7 @@ public class Player {
         this.trainCarPieces = 45; // Assuming each player starts with 45 train car pieces
         this.score = 0; // Initial score
         this.trainCards = new ArrayList<>();
-        this.destinationCards = new ArrayList<>();
+        this.destCards = new ArrayList<>();
     }
 
     // getter methods for player attributes
@@ -29,12 +30,12 @@ public class Player {
         return playerNo;
     }
 
-    public ArrayList<Card> getTrainCards() {
+    public ArrayList<TrainCard> getTrainCards() {
         return trainCards;
     }
 
-    public ArrayList<Card> getDestinationCards() {
-        return destinationCards;
+    public ArrayList<DestinationCard> getDestCards() {
+        return destCards;
     }
 
     public int getScore() {
@@ -46,17 +47,23 @@ public class Player {
     }
 
     // methods to update player attributes
-    public void addTrainCard(Card card) {
+    public void addTrainCard(TrainCard card) {
         trainCards.add(card);
     }
 
-    public void addDestinationCard(Card card) {
-        destinationCards.add(card);
+    public void addDestCard(DestinationCard card) {
+        destCards.add(card);
     }
 
     public void updateScore(int points) {
         score += points;
     }
 
+    public void removeTrainCard(TrainCard card) {
+        trainCards.remove(card);
+    }
 
+    public void updateTrainCarPieces(int amount) {
+        trainCarPieces -= amount;
+    }
 }
