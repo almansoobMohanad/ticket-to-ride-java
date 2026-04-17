@@ -3,7 +3,7 @@ package cards;
 import java.util.ArrayList;
 
 public class TrainCardDeck extends Deck<TrainCard> {
-    private final ArrayList<Card> faceUpCards;
+    private final ArrayList<TrainCard> faceUpCards;
 
     final int MAX_FACE_UP_CARDS = 5;
 
@@ -40,7 +40,7 @@ public class TrainCardDeck extends Deck<TrainCard> {
         return super.drawCardFromDeck();
     }
 
-    public ArrayList<Card> getFaceUpCards() {
+    public ArrayList<TrainCard> getFaceUpCards() {
         return faceUpCards;
     }
 
