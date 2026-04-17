@@ -1,10 +1,10 @@
 package actions;
 
-import Cards.Card;
-import Cards.DestinationDeck;
+import cards.Card;
+import cards.DestinationDeck;
 import Player.Player;
 
-public class DrawDestinationAction extends Action.Action {
+public class DrawDestinationAction extends Action {
 
     private final Player playerToDrawCard;
     private final DestinationDeck destinationDeck;

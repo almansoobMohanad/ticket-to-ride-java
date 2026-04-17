@@ -1,4 +1,4 @@
-package Cards;
+package cards;
 
 public class TrainCard implements Card {
     private final CardType cardType;
