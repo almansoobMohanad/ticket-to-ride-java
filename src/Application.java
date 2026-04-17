@@ -3,6 +3,8 @@ import javax.swing.*;
 /**
  * Entry point for the Ticket to Ride application.
  * Responsible for bootstrapping the application in the correct order.
+ *
+ * Author: Mohanad
  */
 public class Application {
     public static void main(String[] args) {
