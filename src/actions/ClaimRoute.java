@@ -58,9 +58,9 @@ public class ClaimRoute extends Action {
         int matchingColourCount = 0;
 
         for (TrainCard card : hand) {
-            if (card.getCardType() == CardType.LOCOMOTIVE) {
+            if (card.getType() == CardType.LOCOMOTIVE) {
                 locomotiveCount++;
-            } else if (matchesColour(card.getCardType(), routeColour)) {
+            } else if (matchesColour(card.getType(), routeColour)) {
                 matchingColourCount++;
             }
         }
@@ -87,7 +87,7 @@ public class ClaimRoute extends Action {
             CardType bestColour = getBestColourType(hand);
             for (TrainCard card : hand) {
                 if (needed == 0) break;
-                if (card.getCardType() == bestColour) {
+                if (card.getType() == bestColour) {
                     toRemove.add(card);
                     needed--;
                 }
@@ -95,7 +95,7 @@ public class ClaimRoute extends Action {
         } else {
             for (TrainCard card : hand) {
                 if (needed == 0) break;
-                if (matchesColour(card.getCardType(), routeColour)) {
+                if (matchesColour(card.getType(), routeColour)) {
                     toRemove.add(card);
                     needed--;
                 }
@@ -105,7 +105,7 @@ public class ClaimRoute extends Action {
         // Top up with locomotives if not enough colour cards
         for (TrainCard card : hand) {
             if (needed == 0) break;
-            if (card.getCardType() == CardType.LOCOMOTIVE && !toRemove.contains(card)) {
+            if (card.getType() == CardType.LOCOMOTIVE && !toRemove.contains(card)) {
                 toRemove.add(card);
                 needed--;
             }
@@ -125,8 +125,8 @@ public class ClaimRoute extends Action {
     private int getBestColourCount(ArrayList<TrainCard> hand) {
         int[] counts = new int[CardType.values().length];
         for (TrainCard card : hand) {
-            if (card.getCardType() != CardType.LOCOMOTIVE) {
-                counts[card.getCardType().ordinal()]++;
+            if (card.getType() != CardType.LOCOMOTIVE) {
+                counts[card.getType().ordinal()]++;
             }
         }
         int best = 0;
@@ -140,8 +140,8 @@ public class ClaimRoute extends Action {
     private CardType getBestColourType(ArrayList<TrainCard> hand) {
         int[] counts = new int[CardType.values().length];
         for (TrainCard card : hand) {
-            if (card.getCardType() != CardType.LOCOMOTIVE) {
-                counts[card.getCardType().ordinal()]++;
+            if (card.getType() != CardType.LOCOMOTIVE) {
+                counts[card.getType().ordinal()]++;
             }
         }
         int bestIndex = 0;
