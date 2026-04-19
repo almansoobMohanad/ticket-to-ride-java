@@ -7,7 +7,7 @@ public class TrainCard {
         this.cardType = cardType;
     }
 
-    public CardType getCardType() {
+    public CardType getType() {
         return cardType;
     }
 

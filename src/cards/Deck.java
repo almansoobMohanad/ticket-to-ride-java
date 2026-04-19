@@ -30,20 +30,7 @@ public abstract class Deck<T> {
         discardPile.add(card);
     }
 
-    @Deprecated(forRemoval = true)
-    private void reshuffleDiscardPile() {
-        if (discardPile.isEmpty()) {
-            throw new IllegalStateException("No cards left to draw or reshuffle.");
-        } else {
-            Collections.shuffle(discardPile);
-        }
-
-        while (!discardPile.isEmpty()) {
-            cards.addLast(discardPile.removeLast());
-        }
-    }
-
-    private void shuffleDeck() {
+    public void shuffleDeck() {
         ArrayList<T> tempList = new ArrayList<>(cards);
         Collections.shuffle(tempList);
         cards.clear();

@@ -13,7 +13,6 @@ public class DrawTrainFaceDownAction extends Action {
         this.cardToDraw = cardToDraw;
     }
 
-
     @Override
     public void validate() throws Exception {
         // Implement validation logic for drawing a card
