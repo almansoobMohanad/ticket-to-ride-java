@@ -1,22 +1,22 @@
 package actions;
 
-import Cards.TrainCardDeck;
-import Player.Player;
+import cards.FaceUpPile;
+import player.Player;
 
 public class DrawTrainFaceUpAction extends Action {
 
     private final Player playerToDrawCard;
     private final int indexOfCardToDraw;
-    private final TrainCardDeck trainCardDeck;
+    private final FaceUpPile faceUpPile;
 
     public DrawTrainFaceUpAction(
             Player playerToDrawCard,
-            TrainCardDeck trainCardDeck,
-            int indexOfCardToDraw
+            int indexOfCardToDraw,
+            FaceUpPile faceUpPile
     ) {
         this.playerToDrawCard = playerToDrawCard;
-        this.trainCardDeck = trainCardDeck;
         this.indexOfCardToDraw = indexOfCardToDraw;
+        this.faceUpPile = faceUpPile;
     }
 
     @Override
@@ -26,7 +26,7 @@ public class DrawTrainFaceUpAction extends Action {
 
     @Override
     public void execute() throws Exception {
-        this.playerToDrawCard.addTrainCard(trainCardDeck.drawFaceUpCard(indexOfCardToDraw));
+        this.playerToDrawCard.addTrainCard(faceUpPile.drawFaceUpCard(indexOfCardToDraw));
     }
 
     @Override

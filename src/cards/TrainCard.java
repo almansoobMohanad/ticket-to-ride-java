@@ -1,13 +1,13 @@
 package cards;
 
-public class TrainCard implements Card {
+public class TrainCard {
     private final CardType cardType;
 
     public TrainCard(CardType cardType) {
         this.cardType = cardType;
     }
 
-    public CardType getCardType() {
+    public CardType getType() {
         return cardType;
     }
 
@@ -16,8 +16,4 @@ public class TrainCard implements Card {
         return cardType.toString();
     }
 
-    @Override
-    public void getinformation() {
-        System.out.println("Train Cards.Card: " + cardType);
-    }
 }

@@ -1,8 +1,8 @@
 package cards;
 
-import Map.City;
+import map.City;
 
-public class DestinationCard implements Card {
+public class DestinationCard {
     private final City city1;
     private final City city2;
     private final int points;
@@ -28,10 +28,5 @@ public class DestinationCard implements Card {
     @Override
     public String toString() {
         return city1 + " - " + city2 + " (" + points + " points)";
-    }
-
-    @Override
-    public void getinformation() {
-        System.out.println("Destination Cards.Card: " + city1 + " to " + city2 + " worth " + points + " points.");
     }
 }

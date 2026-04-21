@@ -1,6 +1,6 @@
 package map;
 
-import Player.Player;
+import player.Player;
 
 public class Route {
     private City c_start;

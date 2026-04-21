@@ -1,7 +1,7 @@
 package actions;
 
 import cards.TrainCardDeck;
-import Player.Player;
+import player.Player;
 
 public class DrawTrainFaceDownAction extends Action {
 
@@ -12,7 +12,6 @@ public class DrawTrainFaceDownAction extends Action {
         this.playerToDrawCard = playerToDrawCard;
         this.cardToDraw = cardToDraw;
     }
-
 
     @Override
     public void validate() throws Exception {
