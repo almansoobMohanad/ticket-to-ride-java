@@ -7,7 +7,7 @@ import cards.CardType;
 import cards.TrainCard;
 import map.Route;
 import map.RouteColour;
-import Player.Player;
+import player.Player;
 
 import java.util.List;
 import java.util.Map;
@@ -62,12 +62,12 @@ public class GameController implements GameListener {
 
             // Count locomotives
             long locomotives = current.getTrainCards().stream()
-                    .filter(c -> c.getCardType() == CardType.LOCOMOTIVE)
+                    .filter(c -> c.getType() == CardType.LOCOMOTIVE)
                     .count();
 
             // Only show colours where colourCount + locomotives >= distance
             List<CardType> availableColour = current.getTrainCards().stream()
-                    .map(TrainCard::getCardType)
+                    .map(TrainCard::getType)
                     .filter(c -> c != CardType.LOCOMOTIVE)
                     .collect(Collectors.groupingBy(c -> c, Collectors.counting()))
                     .entrySet().stream()
