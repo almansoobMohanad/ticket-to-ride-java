@@ -1,6 +1,6 @@
 package actions;
 
-import Player.Player;
+import player.Player;
 import cards.TrainCard;
 import map.Route;
 
