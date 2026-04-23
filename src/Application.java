@@ -1,4 +1,7 @@
+import controller.GameController;
+import engine.GameEngine;
 import model.GameModel;
+import view.GameWindow;
 
 import javax.swing.*;
 
@@ -14,7 +17,7 @@ public class Application {
         SwingUtilities.invokeLater(() -> {
             GameModel model       = new GameModel();
             GameEngine engine     = new GameEngine(model);
-            GameWindow window     = new GameWindow();
+            GameWindow window     = new GameWindow(engine);
             GameController controller = new GameController(engine, window);
 
             window.setController(controller);
