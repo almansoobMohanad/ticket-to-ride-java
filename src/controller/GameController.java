@@ -1,10 +1,13 @@
 package controller;
 
-import actions.Action;
+import actions.CardSelectionStrategy;
 import actions.ClaimRoute;
+import actions.ColourRouteStrategy;
+import actions.GreyRouteStrategy;
+import cards.CardType;
 import engine.GameEngine;
 import map.Route;
-import player.Player;
+import map.RouteColour;
 import view.GameWindow;
 
 import javax.swing.JOptionPane;
@@ -82,10 +85,6 @@ public class GameController implements GameListener {
     }
 
     public void onRouteClicked(Route route) {
-        try {
-            engine.executeAction(new ClaimRoute(engine.getModel().getCurrentPlayer(), route));
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, e.getMessage(), "Invalid Move", JOptionPane.WARNING_MESSAGE);
-        }
+
     }
 }

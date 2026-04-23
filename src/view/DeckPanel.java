@@ -120,7 +120,7 @@ public class DeckPanel extends JPanel implements GameListener {
         } else {
             boolean isLoco    = card.getType() == CardType.LOCOMOTIVE;
             boolean dimmed    = secondDraw && isLoco;
-            Color   baseColor = cardTypeToColor(card.getType());
+            Color   baseColor = CardTypeColorMapper.toColor(card.getType());
 
             slot.setBackground(dimmed ? Color.DARK_GRAY : baseColor);
             slot.setBorder(interactive && !dimmed
@@ -134,20 +134,6 @@ public class DeckPanel extends JPanel implements GameListener {
         }
         slot.revalidate();
         slot.repaint();
-    }
-
-    private Color cardTypeToColor(CardType type) {
-        return switch (type) {
-            case RED        -> new Color(200, 50,  50);
-            case BLUE       -> new Color(50,  100, 200);
-            case GREEN      -> new Color(50,  180, 50);
-            case YELLOW     -> new Color(220, 200, 50);
-            case BLACK      -> new Color(60,  60,  60);
-            case WHITE      -> new Color(200, 200, 200);
-            case ORANGE     -> new Color(230, 140, 50);
-            case PINK       -> new Color(220, 130, 180);
-            case LOCOMOTIVE -> new Color(180, 140, 20);
-        };
     }
 
     // --- GameListener ---
