@@ -3,7 +3,7 @@ package actions;
 import cards.TrainCard;
 import cards.TrainCardDeck;
 import map.Route;
-import Player.Player;
+import player.Player;
 
 import java.util.List;
 
@@ -11,8 +11,6 @@ import java.util.List;
  * Holds a reference to a CardSelectionStrategy
  */
 public class ClaimRoute extends Action {
-
-    private static final int[] SCORE_TABLE = {0, 1, 2, 4, 7, 10, 15};
 
     private final Player player;
     private final Route route;
@@ -57,7 +55,7 @@ public class ClaimRoute extends Action {
 
         player.updateTrainCarPieces(route.getDistance());
         route.claim(player);
-        player.updateScore(SCORE_TABLE[route.getDistance()]);
+        player.updateScore(Scoring.scoreForRoute(route.getDistance()));
     }
 
     @Override

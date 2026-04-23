@@ -1,6 +1,6 @@
 package actions;
 
-import Player.Player;
+import player.Player;
 import cards.CardType;
 import cards.TrainCard;
 import map.Route;
@@ -21,7 +21,7 @@ public class ColourRouteStrategy implements CardSelectionStrategy {
 
         for (TrainCard card : player.getTrainCards()) {
             if (remaining == 0) break;
-            if (card.getCardType().name().equals(route.getColour().name())) {
+            if (card.getType().name().equals(route.getColour().name())) {
                 selected.add(card);
                 remaining--;
             }
@@ -30,7 +30,7 @@ public class ColourRouteStrategy implements CardSelectionStrategy {
         // Fill remaining with locomotives
         for (TrainCard card : player.getTrainCards()) {
             if (remaining == 0) break;
-            if (card.getCardType() == CardType.LOCOMOTIVE && !selected.contains(card)) {
+            if (card.getType() == CardType.LOCOMOTIVE && !selected.contains(card)) {
                 selected.add(card);
                 remaining--;
             }

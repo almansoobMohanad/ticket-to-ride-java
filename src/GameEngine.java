@@ -76,6 +76,11 @@ public class GameEngine {
         return model;
     }
 
+    // Placeholder — teammates will replace with real Player from GameModel
+    public player.Player getCurrentPlayer() {
+        return null;
+    }
+
     // --- Game over condition ---
 
     private boolean checkGameOver() {
