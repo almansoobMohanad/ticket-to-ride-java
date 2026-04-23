@@ -42,6 +42,13 @@ public class FaceUpPile {
         }
     }
 
+    public TrainCard getFaceUpCard(int index) {
+        if (index < 0 || index >= MAX_FACE_UP_CARDS) {
+            throw new IllegalArgumentException("Invalid index for face-up cards.");
+        }
+        return faceUpCards[index];
+    }
+
     public TrainCard[] getFaceUpCards() {
         return faceUpCards;
     }

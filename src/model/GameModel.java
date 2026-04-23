@@ -1,8 +1,8 @@
 package model;
 
 import cards.DestinationDeck;
-import cards.TrainCard;
 import cards.TrainCardDeck;
+import cards.FaceUpPile;
 import map.GameMap;
 import player.Colour;
 import player.Player;
@@ -23,6 +23,7 @@ public class GameModel {
     private final List<Player> players;
     private final TrainCardDeck trainCardDeck;
     private final DestinationDeck destinationDeck;
+    private final FaceUpPile faceUpPile;
 
     private int currentPlayerIndex;
 
@@ -31,6 +32,7 @@ public class GameModel {
         this.players            = new ArrayList<>();
         this.trainCardDeck      = new TrainCardDeck(20);
         this.destinationDeck    = new DestinationDeck(30);
+        this.faceUpPile         = new FaceUpPile(trainCardDeck);
         this.currentPlayerIndex = 0;
 
         players.add(new Player(1, Colour.RED));
@@ -76,8 +78,8 @@ public class GameModel {
         return trainCardDeck;
     }
 
-    public List<TrainCard> getFaceUpCards() {
-        return trainCardDeck.getFaceUpCards();
+    public FaceUpPile getFaceUpPile() {
+        return faceUpPile;
     }
 
 

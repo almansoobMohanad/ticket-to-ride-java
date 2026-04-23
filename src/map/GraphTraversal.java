@@ -7,8 +7,8 @@ import java.util.Queue;
 import java.util.Set;
 
 public class GraphTraversal {
-    private GameMap gameMap;
-    private Player currentPlayer;
+    private final GameMap gameMap;
+    private final Player currentPlayer;
 
     public GraphTraversal(GameMap gameMap, Player player) {
         this.gameMap = gameMap;
@@ -54,16 +54,16 @@ public class GraphTraversal {
 
             for (Route route : gameMap.getRoutes()) { // Iterate through all routes in the game map
                 // Check if the route is claimed by the current player and if it connects to the current city
-                if (!route.isClaimed() || !route.get_player_claim().equals(currentPlayer)) {
+                if (!route.isClaimed() || !route.getPlayerClaim().equals(currentPlayer)) {
                     continue;
                 }
 
                 // Determine the neighboring city connected by this route
                 City neighbor = null;
-                if (route.getC_start().equals(currentCity)) {
-                    neighbor = route.getC_stop();
-                } else if (route.getC_stop().equals(currentCity)) {
-                    neighbor = route.getC_start();
+                if (route.getCityA().equals(currentCity)) {
+                    neighbor = route.getCityB();
+                } else if (route.getCityB().equals(currentCity)) {
+                    neighbor = route.getCityA();
                 }
 
                 // If the neighboring city is the target city, we have found a path

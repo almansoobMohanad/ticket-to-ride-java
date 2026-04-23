@@ -82,7 +82,7 @@ public class Scoring {
     private static int longestPath(Player player, GameMap map) {
         List<Route> claimed = new ArrayList<>();
         for (Route route : map.getRoutes()) {
-            if (route.isClaimed() && route.get_player_claim().equals(player)) {
+            if (route.isClaimed() && route.getPlayerClaim().equals(player)) {
                 claimed.add(route);
             }
         }
@@ -90,8 +90,8 @@ public class Scoring {
         int longest = 0;
         Set<City> startCities = new HashSet<>();
         for (Route route : claimed) {
-            startCities.add(route.getC_start());
-            startCities.add(route.getC_stop());
+            startCities.add(route.getCityA());
+            startCities.add(route.getCityB());
         }
 
         Set<Route> usedRoutes = new HashSet<>();
@@ -113,8 +113,8 @@ public class Scoring {
             if (usedRoutes.contains(route)) continue;
 
             City next = null;
-            if (route.getC_start().equals(current))     next = route.getC_stop();
-            else if (route.getC_stop().equals(current)) next = route.getC_start();
+            if (route.getCityA().equals(current))       next = route.getCityB();
+            else if (route.getCityB().equals(current))  next = route.getCityA();
 
             if (next != null) {
                 usedRoutes.add(route);

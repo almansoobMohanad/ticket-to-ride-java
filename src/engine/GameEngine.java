@@ -70,9 +70,12 @@ public class GameEngine {
     public void drawFaceUpCard(int index) throws Exception {
         if (!gameRunning) throw new Exception("Game is not running.");
 
-        DrawTrainFaceUpAction action = new DrawTrainFaceUpAction(
-                model.getCurrentPlayer(), model.getTrainCardDeck(),
-                index, cardsDrawnThisTurn == 1);
+        DrawTrainFaceUpAction action =
+                new DrawTrainFaceUpAction(
+                        model.getCurrentPlayer(),
+                        model.getFaceUpPile(),
+                        index,
+                        cardsDrawnThisTurn == 1);
         action.validate();
         action.execute();
 
