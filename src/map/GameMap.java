@@ -4,9 +4,11 @@ import java.util.ArrayList;
 
 public class GameMap {
     private ArrayList<Route> map;
+    private ArrayList<City> cities;
 
     public GameMap() {
         this.map = new ArrayList<>();
+        this.cities = new ArrayList<>();
         initializeRoutes();
     }
 
@@ -14,8 +16,9 @@ public class GameMap {
         return map;
     }
 
+
     private void initializeRoutes() {
-        City hydePark          = new City("Hyde Park");
+        City hydePark          = new City("Hyde Park" );
         City bakerStreet       = new City("Baker Street");
         City kingsCross        = new City("King's Cross");
         City brickLane         = new City("Brick Lane");
@@ -30,6 +33,22 @@ public class GameMap {
         City buckinghamPalace  = new City("Buckingham Palace");
         City waterloo          = new City("Waterloo");
         City elephantCastle    = new City("Elephant & Castle");
+
+        cities.add(hydePark);
+        cities.add(bakerStreet);
+        cities.add(kingsCross);
+        cities.add(brickLane);
+        cities.add(theCharterhouse);
+        cities.add(britishMuseum);
+        cities.add(piccadillyCircus);
+        cities.add(coventGarden);
+        cities.add(stPauls);
+        cities.add(towerOfLondon);
+        cities.add(trafalgarSquare);
+        cities.add(globeTheatre);
+        cities.add(buckinghamPalace);
+        cities.add(waterloo);
+        cities.add(elephantCastle);
 
         // connections
         map.add(new Route(hydePark,         bakerStreet,      RouteColour.GREEN,  2));
@@ -69,5 +88,9 @@ public class GameMap {
         map.add(new Route(waterloo,         elephantCastle,   RouteColour.PINK,   3));
 
         map.add(new Route(globeTheatre,     elephantCastle,   RouteColour.BLACK,  1));
+    }
+
+    public ArrayList<City> getCities() {
+        return cities;
     }
 }
