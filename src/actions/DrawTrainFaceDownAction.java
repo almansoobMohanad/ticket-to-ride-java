@@ -26,7 +26,6 @@ public class DrawTrainFaceDownAction extends Action {
 
     @Override
     public Player getPlayer() {
-        // Return the player who is performing the action
-        return null; // Placeholder, should return the actual player object
+        return playerToDrawCard;
     }
 }
