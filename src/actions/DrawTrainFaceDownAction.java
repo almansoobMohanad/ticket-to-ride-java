@@ -1,31 +1,33 @@
 package actions;
 
+import cards.TrainCard;
 import cards.TrainCardDeck;
 import player.Player;
 
 public class DrawTrainFaceDownAction extends Action {
 
-    private final TrainCardDeck cardToDraw;
     private final Player playerToDrawCard;
+    private final TrainCardDeck trainCardDeck;
 
-    public DrawTrainFaceDownAction(TrainCardDeck cardToDraw, Player playerToDrawCard) {
+    public DrawTrainFaceDownAction(Player playerToDrawCard, TrainCardDeck trainCardDeck) {
         this.playerToDrawCard = playerToDrawCard;
-        this.cardToDraw = cardToDraw;
+        this.trainCardDeck    = trainCardDeck;
     }
 
     @Override
     public void validate() throws Exception {
-        // Implement validation logic for drawing a card
+        // Deck auto-reshuffles the discard pile when empty, so no pre-check needed here.
     }
 
     @Override
     public void execute() throws Exception {
-        this.playerToDrawCard.addTrainCard(cardToDraw.drawCardFromDeck());
+        TrainCard card = trainCardDeck.drawCardFromDeck();
+        if (card == null) throw new Exception("The deck is empty.");
+        playerToDrawCard.addTrainCard(card);
     }
 
     @Override
     public Player getPlayer() {
-        // Return the player who is performing the action
-        return null; // Placeholder, should return the actual player object
+        return playerToDrawCard;
     }
 }

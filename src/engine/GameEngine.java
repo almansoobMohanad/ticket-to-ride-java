@@ -1,8 +1,13 @@
+package engine;
+
 import actions.Action;
+import actions.DrawTrainFaceDownAction;
+import actions.DrawTrainFaceUpAction;
+import controller.GameListener;
 import model.GameModel;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.List; // used for listeners
 
 /**
  * Orchestrates the flow of the game.
@@ -14,8 +19,7 @@ public class GameEngine {
     private final List<GameListener> listeners = new ArrayList<>();
 
     private boolean gameRunning       = false;
-    private int currentPlayerIndex    = 0;
-    private static final int NUM_PLAYERS = 2;
+    private int     cardsDrawnThisTurn = 0;
 
     public GameEngine(GameModel model) {
         this.model = model;
@@ -61,15 +65,55 @@ public class GameEngine {
         }
     }
 
+    // --- Card drawing ---
+
+    public void drawFaceUpCard(int index) throws Exception {
+        if (!gameRunning) throw new Exception("Game is not running.");
+
+        DrawTrainFaceUpAction action = new DrawTrainFaceUpAction(
+                model.getCurrentPlayer(), model.getTrainCardDeck(),
+                index, cardsDrawnThisTurn == 1);
+        action.validate();
+        action.execute();
+
+        cardsDrawnThisTurn++;
+        notifyMoveMade();
+
+        if (action.wasLocomotive() || cardsDrawnThisTurn >= 2) {
+            advanceTurn();
+        }
+    }
+
+    public void drawFaceDownCard() throws Exception {
+        if (!gameRunning) throw new Exception("Game is not running.");
+
+        DrawTrainFaceDownAction action = new DrawTrainFaceDownAction(
+                model.getCurrentPlayer(), model.getTrainCardDeck());
+        action.validate();
+        action.execute();
+
+        cardsDrawnThisTurn++;
+        notifyMoveMade();
+
+        if (cardsDrawnThisTurn >= 2) {
+            advanceTurn();
+        }
+    }
+
+    public int getCardsDrawnThisTurn() {
+        return cardsDrawnThisTurn;
+    }
+
     // --- Turn management ---
 
     private void advanceTurn() {
-        currentPlayerIndex = (currentPlayerIndex + 1) % NUM_PLAYERS;
+        cardsDrawnThisTurn = 0;
+        model.advanceTurn();
         playerTurn();
     }
 
     public int getCurrentPlayerIndex() {
-        return currentPlayerIndex;
+        return model.getCurrentPlayerIndex();
     }
 
     public GameModel getModel() {

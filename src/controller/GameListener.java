@@ -1,6 +1,8 @@
+package controller;
+
 /**
  * Observer interface for reacting to game state changes.
- * Implement this and register with GameEngine to receive
+ * Implement this and register with engine.GameEngine to receive
  * notifications when turns change, moves are made, or the game ends.
  */
 public interface GameListener {

@@ -30,6 +30,6 @@ public class DrawDestinationAction extends Action {
 
     @Override
     public Player getPlayer() {
-        return null;
+        return playerToDrawCard;
     }
 }
