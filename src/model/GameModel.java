@@ -1,21 +1,95 @@
 package model;
 
+import cards.DestinationDeck;
+import cards.TrainCard;
+import cards.TrainCardDeck;
+import map.GameMap;
+import player.Colour;
+import player.Player;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+// Collections still used for unmodifiableList on players
+
 /**
  * Passive data container holding the complete state of the game.
- * Holds the map, decks, and players. Contains no game logic.
+ * Holds the map, decks, players, and turn state.
+ * Contains NO game logic — that lives in engine.GameEngine.
  */
 public class GameModel {
 
-    public GameModel() {
+    private final GameMap gameMap;
+    private final List<Player> players;
+    private final TrainCardDeck trainCardDeck;
+    private final DestinationDeck destinationDeck;
 
+    private int currentPlayerIndex;
+
+    public GameModel() {
+        this.gameMap            = new GameMap();
+        this.players            = new ArrayList<>();
+        this.trainCardDeck      = new TrainCardDeck(20);
+        this.destinationDeck    = new DestinationDeck(30);
+        this.currentPlayerIndex = 0;
+
+        players.add(new Player(1, Colour.RED));
+        players.add(new Player(2, Colour.BLUE));
     }
 
-    // Placeholder — teammates will replace with real Player class
+    // --- Map ---
+
+    public GameMap getGameMap() {
+        return gameMap;
+    }
+
+    // --- Players ---
+
+    public List<Player> getPlayers() {
+        return Collections.unmodifiableList(players);
+    }
+
+    public Player getCurrentPlayer() {
+        return players.get(currentPlayerIndex);
+    }
+
+    public int getCurrentPlayerIndex() {
+        return currentPlayerIndex;
+    }
+
+    /** Advances turn to the next player, wrapping around. */
+    public void advanceTurn() {
+        currentPlayerIndex = (currentPlayerIndex + 1) % players.size();
+    }
+
     public String getCurrentPlayerName() {
-        return "Player 1";
+        return "Player " + getCurrentPlayer().getPlayerNo();
     }
 
     public int getCurrentPlayerScore() {
-        return 0;
+        return getCurrentPlayer().getScore();
     }
+
+    // --- Train Card Deck ---
+
+    public TrainCardDeck getTrainCardDeck() {
+        return trainCardDeck;
+    }
+
+    public List<TrainCard> getFaceUpCards() {
+        return trainCardDeck.getFaceUpCards();
+    }
+
+
+
+
+    // --- Destination Ticket Deck ---
+
+    public DestinationDeck getDestinationDeck() {
+        return destinationDeck;
+    }
+
+    // --- Game Phase ---
+
+
 }

@@ -3,41 +3,41 @@ package map;
 import player.Player;
 
 public class Route {
-    private City c_start;
-    private City c_stop;
+    private City cityA;
+    private City cityB;
     private RouteColour colour;
-    private Player player_claim;
+    private Player playerClaim;
     private int distance;
 
-    public Route(City c_start, City c_stop, RouteColour colour, int distance) {
-        this.c_start = c_start;
-        this.c_stop = c_stop;
+    public Route(City cityA, City cityB, RouteColour colour, int distance) {
+        this.cityA = cityA;
+        this.cityB = cityB;
         this.colour = colour;
         this.distance = distance;
-        this.player_claim = null;
+        this.playerClaim = null;
     }
 
     public boolean isClaimed() {
-        return player_claim != null;
+        return playerClaim != null;
     }
 
-    public Player get_player_claim() {
-        return player_claim;
+    public Player getPlayerClaim() {
+        return playerClaim;
     }
 
     public void claim(Player player) {
         if (isClaimed()) {
             throw new IllegalStateException("Route is already claimed.");
         }
-        this.player_claim = player;
+        this.playerClaim = player;
     }
 
-    public City getC_start() {
-        return c_start;
+    public City getCityA() {
+        return cityA;
     }
 
-    public City getC_stop() {
-        return c_stop;
+    public City getCityB() {
+        return cityB;
     }
 
     public RouteColour getColour() {

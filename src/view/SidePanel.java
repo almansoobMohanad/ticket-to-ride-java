@@ -1,0 +1,125 @@
+package view;
+
+import controller.GameListener;
+import model.GameModel;
+import player.Player;
+
+import javax.swing.*;
+import java.awt.*;
+
+/**
+ * Displays current player information and both player scores.
+ * Implements GameListener to update itself when turns change.
+ */
+public class SidePanel extends JPanel implements GameListener {
+
+    private static final int PANEL_WIDTH = 250;
+
+    private final GameModel model;
+
+    // Labels that get updated on refresh
+    private JLabel currentPlayerLabel;
+    private JLabel playerOneScoreLabel;
+    private JLabel playerTwoScoreLabel;
+    private JLabel playerOneTrainsLabel;
+    private JLabel playerTwoTrainsLabel;
+    private JLabel turnPhaseLabel;
+
+    public SidePanel(GameModel model) {
+        this.model = model;
+        setPreferredSize(new Dimension(PANEL_WIDTH, 0));
+        setBackground(new Color(40, 40, 40));
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        buildUI();
+    }
+
+    private void buildUI() {
+        add(Box.createVerticalStrut(20));
+        add(buildSectionTitle("TICKET TO RIDE"));
+        add(Box.createVerticalStrut(20));
+        add(buildDivider());
+        add(Box.createVerticalStrut(15));
+
+        add(buildSectionTitle("CURRENT TURN"));
+        add(Box.createVerticalStrut(8));
+        currentPlayerLabel = buildInfoLabel("Player 1");
+        turnPhaseLabel     = buildInfoLabel("Choose an action");
+        add(currentPlayerLabel);
+        add(Box.createVerticalStrut(4));
+        add(turnPhaseLabel);
+
+        add(Box.createVerticalStrut(15));
+        add(buildDivider());
+        add(Box.createVerticalStrut(15));
+
+        add(buildSectionTitle("SCORES"));
+        add(Box.createVerticalStrut(8));
+        playerOneScoreLabel  = buildInfoLabel("Player 1:  0 pts");
+        playerTwoScoreLabel  = buildInfoLabel("Player 2:  0 pts");
+        add(playerOneScoreLabel);
+        add(Box.createVerticalStrut(4));
+        add(playerTwoScoreLabel);
+
+        add(Box.createVerticalStrut(15));
+        add(buildDivider());
+        add(Box.createVerticalStrut(15));
+
+        add(buildSectionTitle("TRAINS REMAINING"));
+        add(Box.createVerticalStrut(8));
+        playerOneTrainsLabel = buildInfoLabel("Player 1:  45");
+        playerTwoTrainsLabel = buildInfoLabel("Player 2:  45");
+        add(playerOneTrainsLabel);
+        add(Box.createVerticalStrut(4));
+        add(playerTwoTrainsLabel);
+    }
+
+    // --- UI Helpers ---
+
+    private JLabel buildSectionTitle(String text) {
+        JLabel label = new JLabel(text);
+        label.setForeground(Color.WHITE);
+        label.setFont(new Font("Arial", Font.BOLD, 13));
+        label.setAlignmentX(Component.CENTER_ALIGNMENT);
+        return label;
+    }
+
+    private JLabel buildInfoLabel(String text) {
+        JLabel label = new JLabel(text);
+        label.setForeground(Color.LIGHT_GRAY);
+        label.setFont(new Font("Arial", Font.PLAIN, 12));
+        label.setAlignmentX(Component.CENTER_ALIGNMENT);
+        return label;
+    }
+
+    private JSeparator buildDivider() {
+        JSeparator sep = new JSeparator();
+        sep.setForeground(Color.GRAY);
+        sep.setMaximumSize(new Dimension(PANEL_WIDTH - 40, 1));
+        return sep;
+    }
+
+    // --- Update from model ---
+
+    private void updateLabels() {
+        Player p1 = model.getPlayers().get(0);
+        Player p2 = model.getPlayers().get(1);
+
+        currentPlayerLabel.setText(model.getCurrentPlayerName());
+        playerOneScoreLabel.setText("Player 1:  " + p1.getScore() + " pts");
+        playerTwoScoreLabel.setText("Player 2:  " + p2.getScore() + " pts");
+        playerOneTrainsLabel.setText("Player 1:  " + p1.getTrainCarPieces());
+        playerTwoTrainsLabel.setText("Player 2:  " + p2.getTrainCarPieces());
+
+        repaint();
+    }
+
+    // --- GameListener ---
+
+    @Override public void onGameStarted() { updateLabels(); }
+    @Override public void onMoveMade()    { updateLabels(); }
+    @Override public void onTurnChanged() { updateLabels(); }
+    @Override public void onGameOver()    {
+        currentPlayerLabel.setText("Game Over!");
+        repaint();
+    }
+}
