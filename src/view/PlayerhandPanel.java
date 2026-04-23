@@ -54,7 +54,7 @@ public class PlayerhandPanel extends JPanel implements GameListener {
         // Group cards by type
         Map<CardType, Integer> counts = new LinkedHashMap<>();
         for (TrainCard card : current.getTrainCards()) {
-            counts.merge(card.getCardType(), 1, Integer::sum);
+            counts.merge(card.getType(), 1, Integer::sum);
         }
 
         if (counts.isEmpty()) {
