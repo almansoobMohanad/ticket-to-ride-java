@@ -21,21 +21,21 @@ public class CityRepository {
     }
 
     private void initializeCities() {
-        addCity(new City("Hyde Park", 100, 100));
-        addCity(new City("Baker Street", 200, 100));
-        addCity(new City("King's Cross", 300, 100));
-        addCity(new City("Brick Lane", 400, 100));
-        addCity(new City("The Charterhouse", 500, 100));
-        addCity(new City("British Museum", 600, 100));
-        addCity(new City("Piccadilly Circus", 700, 100));
-        addCity(new City("Covent Garden", 800, 100));
-        addCity(new City("St Paul's", 900, 100));
-        addCity(new City("Tower of London", 1000, 100));
-        addCity(new City("Trafalgar Square", 1100, 100));
-        addCity(new City("Globe Theatre", 1200, 100));
-        addCity(new City("Buckingham Palace", 1300, 100));
-        addCity(new City("Waterloo", 1400, 100));
-        addCity(new City("Elephant & Castle", 1500, 100));
+        addCity(new City("Hyde Park", 243, 520));
+        addCity(new City("Baker Street", 179, 264));
+        addCity(new City("King's Cross", 727, 180));
+        addCity(new City("Brick Lane", 957, 240));
+        addCity(new City("The Charterhouse", 832, 240));
+        addCity(new City("British Museum", 525, 304));
+        addCity(new City("Piccadilly Circus", 435, 424));
+        addCity(new City("Covent Garden", 589, 384));
+        addCity(new City("St Paul's", 870, 352));
+        addCity(new City("Tower of London", 900, 424));
+        addCity(new City("Trafalgar Square", 563, 464));
+        addCity(new City("Globe Theatre", 883, 440));
+        addCity(new City("Buckingham Palace", 384, 568));
+        addCity(new City("Waterloo", 717, 496));
+        addCity(new City("Elephant & Castle", 858, 592));
     }
 
     public void addCity(City city) {
