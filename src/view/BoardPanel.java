@@ -28,6 +28,8 @@ public class BoardPanel extends JPanel implements GameListener {
     // Currently highlighted route (hovered)
     private Route hoveredRoute = null;
 
+    private boolean claimRouteMode = false;
+
     public BoardPanel(GameModel model) {
         this.model = model;
         setBackground(new Color(34, 85, 34));
@@ -77,9 +79,17 @@ public class BoardPanel extends JPanel implements GameListener {
 
     private void handleClick(int x, int y) {
         if (controller == null) return;
+        if (!claimRouteMode) return;
         for (Route route : model.getGameMap().getRoutes()) {
             if (isNearRoute(x, y, route)) {
-                controller.onRouteClicked(route);
+                if (route.isClaimed()) {
+                    JOptionPane.showMessageDialog(null, "This route is already claimed.", "Invalid Move", JOptionPane.WARNING_MESSAGE);
+                    claimRouteMode = false;
+                    return;
+                }
+                claimRouteMode = false;
+                // only called onRouteClicked after mouse event fully finishes inside loop
+                SwingUtilities.invokeLater(() -> controller.onRouteClicked(route));
                 return;
             }
         }
@@ -231,6 +241,12 @@ public class BoardPanel extends JPanel implements GameListener {
             case PINK   -> new Color(220, 130, 180);
             case GREY   -> new Color(150, 150, 150);
         };
+    }
+
+    // To call by GameController
+    public void applyClaimRouteMode(){
+        claimRouteMode = true;
+        JOptionPane.showMessageDialog(null, "Click a route to claim it.");
     }
 
     // --- GameListener ---
