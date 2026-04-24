@@ -22,9 +22,4 @@ public class TrainCardDeck extends Deck<TrainCard> {
             addCard(new TrainCard(CardType.LOCOMOTIVE));
         }
     }
-
-    @Override
-    public TrainCard drawCardFromDeck() {
-        return super.drawCardFromDeck();
-    }
 }
