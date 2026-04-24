@@ -18,21 +18,22 @@ public class GameMap {
 
 
     private void initializeRoutes() {
-        City hydePark          = new City("Hyde Park" );
-        City bakerStreet       = new City("Baker Street");
-        City kingsCross        = new City("King's Cross");
-        City brickLane         = new City("Brick Lane");
-        City theCharterhouse   = new City("The Charterhouse");
-        City britishMuseum     = new City("British Museum");
-        City piccadillyCircus  = new City("Piccadilly Circus");
-        City coventGarden      = new City("Covent Garden");
-        City stPauls           = new City("St Paul's");
-        City towerOfLondon     = new City("Tower of London");
-        City trafalgarSquare   = new City("Trafalgar Square");
-        City globeTheatre      = new City("Globe Theatre");
-        City buckinghamPalace  = new City("Buckingham Palace");
-        City waterloo          = new City("Waterloo");
-        City elephantCastle    = new City("Elephant & Castle");
+        CityRepository cityRepo = CityRepository.getInstance();
+        City hydePark          = cityRepo.getCityByName("Hyde Park");
+        City bakerStreet       = cityRepo.getCityByName("Baker Street");
+        City kingsCross        = cityRepo.getCityByName("King's Cross");
+        City brickLane         = cityRepo.getCityByName("Brick Lane");
+        City theCharterhouse   = cityRepo.getCityByName("The Charterhouse");
+        City britishMuseum     = cityRepo.getCityByName("British Museum");
+        City piccadillyCircus  = cityRepo.getCityByName("Piccadilly Circus");
+        City coventGarden      = cityRepo.getCityByName("Covent Garden");
+        City stPauls           = cityRepo.getCityByName("St Paul's");
+        City towerOfLondon     = cityRepo.getCityByName("Tower of London");
+        City trafalgarSquare   = cityRepo.getCityByName("Trafalgar Square");
+        City globeTheatre      = cityRepo.getCityByName("Globe Theatre");
+        City buckinghamPalace  = cityRepo.getCityByName("Buckingham Palace");
+        City waterloo          = cityRepo.getCityByName("Waterloo");
+        City elephantCastle    = cityRepo.getCityByName("Elephant & Castle");
 
         cities.add(hydePark);
         cities.add(bakerStreet);

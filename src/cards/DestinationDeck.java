@@ -1,6 +1,7 @@
 package cards;
 
 import map.City;
+import map.CityRepository;
 
 public class DestinationDeck extends Deck<DestinationCard> {
 
@@ -10,20 +11,34 @@ public class DestinationDeck extends Deck<DestinationCard> {
     }
 
     private void initializeDeck() {
-        addCard(new DestinationCard(new City("Hyde Park"),         new City("Tower of London"),    10));
-        addCard(new DestinationCard(new City("Hyde Park"),         new City("Elephant & Castle"),  12));
-        addCard(new DestinationCard(new City("Hyde Park"),         new City("Waterloo"),            6));
-        addCard(new DestinationCard(new City("Baker Street"),      new City("Globe Theatre"),       8));
-        addCard(new DestinationCard(new City("Baker Street"),      new City("Tower of London"),     8));
-        addCard(new DestinationCard(new City("Baker Street"),      new City("Elephant & Castle"),  13));
-        addCard(new DestinationCard(new City("King's Cross"),      new City("Waterloo"),            9));
-        addCard(new DestinationCard(new City("King's Cross"),      new City("Elephant & Castle"),  12));
-        addCard(new DestinationCard(new City("King's Cross"),      new City("Buckingham Palace"),   8));
-        addCard(new DestinationCard(new City("Buckingham Palace"), new City("Brick Lane"),          10));
-        addCard(new DestinationCard(new City("Buckingham Palace"), new City("Elephant & Castle"),  11));
-        addCard(new DestinationCard(new City("Piccadilly Circus"), new City("Globe Theatre"),       6));
-        addCard(new DestinationCard(new City("Piccadilly Circus"), new City("Tower of London"),     7));
-        addCard(new DestinationCard(new City("Trafalgar Square"),  new City("Brick Lane"),          7));
-        addCard(new DestinationCard(new City("British Museum"),    new City("Elephant & Castle"),   8));
+        CityRepository cityRepo = CityRepository.getInstance();
+        City hydePark          = cityRepo.getCityByName("Hyde Park");
+        City bakerStreet       = cityRepo.getCityByName("Baker Street");
+        City kingsCross        = cityRepo.getCityByName("King's Cross");
+        City brickLane         = cityRepo.getCityByName("Brick Lane");
+        City britishMuseum     = cityRepo.getCityByName("British Museum");
+        City piccadillyCircus  = cityRepo.getCityByName("Piccadilly Circus");
+        City towerOfLondon     = cityRepo.getCityByName("Tower of London");
+        City trafalgarSquare   = cityRepo.getCityByName("Trafalgar Square");
+        City globeTheatre      = cityRepo.getCityByName("Globe Theatre");
+        City buckinghamPalace  = cityRepo.getCityByName("Buckingham Palace");
+        City waterloo          = cityRepo.getCityByName("Waterloo");
+        City elephantCastle    = cityRepo.getCityByName("Elephant & Castle");
+
+        addCard(new DestinationCard(hydePark,          towerOfLondon,     10));
+        addCard(new DestinationCard(hydePark,          elephantCastle,    12));
+        addCard(new DestinationCard(hydePark,          waterloo,           6));
+        addCard(new DestinationCard(bakerStreet,       globeTheatre,       8));
+        addCard(new DestinationCard(bakerStreet,       towerOfLondon,      8));
+        addCard(new DestinationCard(bakerStreet,       elephantCastle,    13));
+        addCard(new DestinationCard(kingsCross,        waterloo,           9));
+        addCard(new DestinationCard(kingsCross,        elephantCastle,    12));
+        addCard(new DestinationCard(kingsCross,        buckinghamPalace,   8));
+        addCard(new DestinationCard(buckinghamPalace,  brickLane,         10));
+        addCard(new DestinationCard(buckinghamPalace,  elephantCastle,    11));
+        addCard(new DestinationCard(piccadillyCircus,  globeTheatre,       6));
+        addCard(new DestinationCard(piccadillyCircus,  towerOfLondon,      7));
+        addCard(new DestinationCard(trafalgarSquare,   brickLane,          7));
+        addCard(new DestinationCard(britishMuseum,     elephantCastle,     8));
     }
 }

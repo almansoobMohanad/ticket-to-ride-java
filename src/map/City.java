@@ -2,7 +2,7 @@ package map;
 
 import java.util.Objects;
 
-public class City{
+public class City {
 
     private final String name;
     private final int xPosition;
@@ -12,14 +12,6 @@ public class City{
         this.name = name;
         this.xPosition = xPosition;
         this.yPosition = yPosition;
-    }
-
-    public City(String name) {
-
-        this.name = name;
-        xPosition = 0;
-        yPosition = 0;
-
     }
 
     public String getName() {
