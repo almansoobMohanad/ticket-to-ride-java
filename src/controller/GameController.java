@@ -5,9 +5,11 @@ import actions.ClaimRoute;
 import actions.ColourRouteStrategy;
 import actions.GreyRouteStrategy;
 import cards.CardType;
+import cards.TrainCard;
 import engine.GameEngine;
 import map.Route;
 import map.RouteColour;
+import player.Player;
 import view.GameWindow;
 
 import javax.swing.JOptionPane;
@@ -54,7 +56,7 @@ public class GameController implements GameListener {
         view.enableCardDrawing();
     }
 
-    public void onClaimRouteButtonPressed() { /* prompt player to select route */ }
+    public void onClaimRouteButtonPressed() { view.applyClaimRouteMode(); }
     public void onDrawTicketButtonPressed() { /* draw destination tickets */ }
 
     public void onFaceUpCardClicked(int index) {
@@ -85,6 +87,44 @@ public class GameController implements GameListener {
     }
 
     public void onRouteClicked(Route route) {
+        CardSelectionStrategy strategy;
+        Player current = engine.getModel().getCurrentPlayer();
+        int distance = route.getDistance();
 
+        if (route.getColour() == RouteColour.GREY) {
+            // Count locomotives
+            long locomotives = current.getTrainCards().stream()
+                    .filter(c -> c.getType() == CardType.LOCOMOTIVE).count();
+
+            // Only show colours where colourCount + locomotives >= distance
+            java.util.List<CardType> affordableColours = current.getTrainCards().stream()
+                    .map(TrainCard::getType)
+                    .filter(c -> c != CardType.LOCOMOTIVE)
+                    .collect(java.util.stream.Collectors.groupingBy(c -> c, java.util.stream.Collectors.counting()))
+                    .entrySet().stream()
+                    .filter(e -> e.getValue() + locomotives >= distance)
+                    .map(java.util.Map.Entry::getKey)
+                    .collect(java.util.stream.Collectors.toList());
+
+            if (affordableColours.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "You don't have enough cards to claim this grey route.", "Invalid Move", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+
+            Object chosen = JOptionPane.showInputDialog(null,
+                    "Choose a colour to claim this grey route (length: " + distance + "):",
+                    "Grey Route — Choose Colour", JOptionPane.QUESTION_MESSAGE,
+                    null, affordableColours.toArray(), affordableColours.get(0));
+            if (chosen == null) return;
+            strategy = new GreyRouteStrategy((CardType) chosen);
+        } else {
+            strategy = new ColourRouteStrategy();
+        }
+
+        try {
+            engine.executeAction(new ClaimRoute(current, route, strategy, engine.getModel().getTrainCardDeck()));
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage(), "Invalid Move", JOptionPane.WARNING_MESSAGE);
+        }
     }
 }
