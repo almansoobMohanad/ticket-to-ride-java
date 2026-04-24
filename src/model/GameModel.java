@@ -25,13 +25,16 @@ public class GameModel {
     private final DestinationDeck destinationDeck;
     private final FaceUpPile faceUpPile;
 
+    private final int TOTAL_TRAIN_CARDS = 110; // 12 of each colour + 14 wilds
+    private final int TOTAL_DESTINATION_CARDS = 30; // Arbitrary number for demo
+
     private int currentPlayerIndex;
 
     public GameModel() {
         this.gameMap            = new GameMap();
         this.players            = new ArrayList<>();
-        this.trainCardDeck      = new TrainCardDeck(20);
-        this.destinationDeck    = new DestinationDeck(30);
+        this.trainCardDeck      = new TrainCardDeck(TOTAL_TRAIN_CARDS);
+        this.destinationDeck    = new DestinationDeck(TOTAL_DESTINATION_CARDS);
         this.faceUpPile         = new FaceUpPile(trainCardDeck);
         this.currentPlayerIndex = 0;
 

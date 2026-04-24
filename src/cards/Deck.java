@@ -31,6 +31,8 @@ public abstract class Deck<T> {
     }
 
     public void shuffleDeck() {
+        // Shuffle the cards in the deck using Collections.shuffle
+        // it shuffles the cards inside the deck, not the discard pile
         ArrayList<T> tempList = new ArrayList<>(cards);
         Collections.shuffle(tempList);
         cards.clear();

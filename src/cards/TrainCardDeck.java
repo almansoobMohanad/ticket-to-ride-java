@@ -5,6 +5,7 @@ public class TrainCardDeck extends Deck<TrainCard> {
     public TrainCardDeck(int totalCardNum) {
         super(totalCardNum); // Total number of train cards in the deck
         initializeDeck();
+        shuffleDeck();
     }
 
     private void initializeDeck() {
