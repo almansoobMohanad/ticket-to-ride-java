@@ -87,6 +87,11 @@ public class GameWindow extends JFrame {
         );
     }
 
+    /** Enters claim route mode: board waits for route click. */
+    public void applyClaimRouteMode() {
+        boardPanel.applyClaimRouteMode();
+    }
+
     /** Enters card-drawing mode: deck becomes interactive, action buttons lock. */
     public void enableCardDrawing() {
         actionPanel.setAllEnabled(false);
