@@ -10,9 +10,9 @@ public class Player {
     private ArrayList<TrainCard> trainCards;
     private ArrayList<DestinationCard> destCards;
     private int score;
-    private Colour playerColour;
+    private PlayerColor playerColour;
 
-    public Player(int playerNo, Colour playerColour) {
+    public Player(int playerNo, PlayerColor playerColour) {
         this.playerNo = playerNo;
         this.playerColour = playerColour;
         this.trainCarPieces = 45; // Assuming each player starts with 45 train car pieces
@@ -42,7 +42,7 @@ public class Player {
         return score;
     }
 
-    public Colour getPlayerColour() {
+    public PlayerColor getPlayerColour() {
         return playerColour;
     }
 

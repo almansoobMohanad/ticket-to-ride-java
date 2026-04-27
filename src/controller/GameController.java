@@ -91,15 +91,15 @@ public class GameController implements GameListener {
         Player current = engine.getModel().getCurrentPlayer();
         int distance = route.getDistance();
 
-        if (route.getColour() == RouteColour.GREY) {
+        if (route.getColour().isWild()) {
             // Count locomotives
             long locomotives = current.getTrainCards().stream()
-                    .filter(c -> c.getType() == CardType.LOCOMOTIVE).count();
+                    .filter(c -> c.getType().isLocomotive()).count();
 
             // Only show colours where colourCount + locomotives >= distance
             java.util.List<CardType> affordableColours = current.getTrainCards().stream()
                     .map(TrainCard::getType)
-                    .filter(c -> c != CardType.LOCOMOTIVE)
+                    .filter(c -> !c.isLocomotive())
                     .collect(java.util.stream.Collectors.groupingBy(c -> c, java.util.stream.Collectors.counting()))
                     .entrySet().stream()
                     .filter(e -> e.getValue() + locomotives >= distance)

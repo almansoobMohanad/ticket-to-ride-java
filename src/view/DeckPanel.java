@@ -118,16 +118,16 @@ public class DeckPanel extends JPanel implements GameListener {
             lbl.setFont(new Font("Arial", Font.PLAIN, 9));
             slot.add(lbl, BorderLayout.CENTER);
         } else {
-            boolean isLoco    = card.getType() == CardType.LOCOMOTIVE;
+            boolean isLoco    = card.getType().isLocomotive();
             boolean dimmed    = secondDraw && isLoco;
-            Color   baseColor = CardTypeColorMapper.toColor(card.getType());
+            Color   baseColor = card.getType().getColor().toAwtColor();
 
             slot.setBackground(dimmed ? Color.DARK_GRAY : baseColor);
             slot.setBorder(interactive && !dimmed
                     ? BorderFactory.createLineBorder(Color.YELLOW, 2)
                     : BorderFactory.createLineBorder(Color.WHITE, 1));
 
-            JLabel lbl = new JLabel(card.getType().name(), SwingConstants.CENTER);
+            JLabel lbl = new JLabel(card.getType().getName(), SwingConstants.CENTER);
             lbl.setForeground(dimmed ? Color.GRAY : Color.WHITE);
             lbl.setFont(new Font("Arial", Font.BOLD, 9));
             slot.add(lbl, BorderLayout.CENTER);

@@ -75,10 +75,10 @@ public class PlayerhandPanel extends JPanel implements GameListener {
     private JPanel buildCardTile(CardType type, int count) {
         JPanel card = new JPanel(new BorderLayout());
         card.setPreferredSize(new Dimension(60, 90));
-        card.setBackground(cardTypeToColor(type));
+        card.setBackground(type.getColor().toAwtColor());
         card.setBorder(BorderFactory.createLineBorder(Color.WHITE, 1));
 
-        JLabel name = new JLabel(type.name(), SwingConstants.CENTER);
+        JLabel name = new JLabel(type.getName(), SwingConstants.CENTER);
         name.setForeground(Color.WHITE);
         name.setFont(new Font("Arial", Font.BOLD, 9));
         card.add(name, BorderLayout.CENTER);
@@ -89,20 +89,6 @@ public class PlayerhandPanel extends JPanel implements GameListener {
         card.add(countLabel, BorderLayout.SOUTH);
 
         return card;
-    }
-
-    private Color cardTypeToColor(CardType type) {
-        return switch (type) {
-            case RED        -> new Color(200, 50,  50);
-            case BLUE       -> new Color(50,  100, 200);
-            case GREEN      -> new Color(50,  180, 50);
-            case YELLOW     -> new Color(220, 200, 50);
-            case BLACK      -> new Color(60,  60,  60);
-            case WHITE      -> new Color(180, 180, 180);
-            case ORANGE     -> new Color(230, 140, 50);
-            case PINK       -> new Color(220, 130, 180);
-            case LOCOMOTIVE -> new Color(180, 140, 20);
-        };
     }
 
     // --- GameListener ---
