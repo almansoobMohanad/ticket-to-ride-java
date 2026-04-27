@@ -35,7 +35,12 @@ public class DrawTrainFaceUpAction extends Action {
 
     @Override
     public void execute() throws Exception {
-        this.playerToDrawCard.addTrainCard(faceUpPile.drawFaceUpCard(indexOfCardToDraw));
+        try {
+            validate();
+            this.playerToDrawCard.addTrainCard(faceUpPile.drawFaceUpCard(indexOfCardToDraw));
+        } catch (Exception e) {
+            throw new Exception("Invalid action: " + e.getMessage());
+        }
     }
 
     /** True if the card drawn was a locomotive — used by GameEngine to end the turn early. */

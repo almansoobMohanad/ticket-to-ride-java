@@ -8,7 +8,6 @@ import cards.CardType;
 import cards.TrainCard;
 import engine.GameEngine;
 import map.Route;
-import map.RouteColour;
 import player.Player;
 import view.GameWindow;
 
@@ -104,7 +103,7 @@ public class GameController implements GameListener {
                     .entrySet().stream()
                     .filter(e -> e.getValue() + locomotives >= distance)
                     .map(java.util.Map.Entry::getKey)
-                    .collect(java.util.stream.Collectors.toList());
+                    .toList();
 
             if (affordableColours.isEmpty()) {
                 JOptionPane.showMessageDialog(null, "You don't have enough cards to claim this grey route.", "Invalid Move", JOptionPane.WARNING_MESSAGE);

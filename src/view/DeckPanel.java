@@ -1,6 +1,5 @@
 package view;
 
-import cards.CardType;
 import cards.TrainCard;
 import controller.GameController;
 import controller.GameListener;
