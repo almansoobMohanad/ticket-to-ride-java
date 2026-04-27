@@ -3,11 +3,11 @@ package map;
 import player.Player;
 
 public class Route {
-    private City cityA;
-    private City cityB;
-    private RouteColour colour;
+    private final City cityA;
+    private final City cityB;
+    private final RouteColour colour;
     private Player playerClaim;
-    private int distance;
+    private final int distance;
 
     public Route(City cityA, City cityB, RouteColour colour, int distance) {
         this.cityA = cityA;
