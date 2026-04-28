@@ -168,13 +168,45 @@ public class BoardPanel extends JPanel implements GameListener {
             routeColor = routeColor.brighter();
         }
 
-        g2d.setColor(routeColor);
-        g2d.setStroke(new BasicStroke(12, BasicStroke.CAP_ROUND,
-                BasicStroke.JOIN_ROUND));
-        g2d.drawLine(a.x, a.y, b.x, b.y);
+        if (route.isClaimed()) {
+            drawClaimedRoute(g2d, a.x, a.y, b.x, b.y, routeColor);
+        } else {
+            g2d.setColor(routeColor);
+            g2d.setStroke(new BasicStroke(12, BasicStroke.CAP_ROUND,
+                    BasicStroke.JOIN_ROUND));
+            g2d.drawLine(a.x, a.y, b.x, b.y);
+            drawSegments(g2d, a, b, route.getDistance(), routeColor);
+        }
+    }
 
-        // Draw segment boxes along the route
-        drawSegments(g2d, a, b, route.getDistance(), routeColor);
+    private void drawClaimedRoute(Graphics2D g2d, int x1, int y1, int x2, int y2, Color color) {
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2d.setColor(color);
+
+        double dx = x2 - x1;
+        double dy = y2 - y1;
+        double length = Math.sqrt(dx * dx + dy * dy);
+
+        double ux = -dy / length;
+        double uy = dx / length;
+
+        int railWidth = 6;
+        int rungSpacing = 10;
+
+        g2d.setStroke(new BasicStroke(2));
+        g2d.drawLine((int)(x1 + ux * railWidth), (int)(y1 + uy * railWidth),
+                     (int)(x2 + ux * railWidth), (int)(y2 + uy * railWidth));
+        g2d.drawLine((int)(x1 - ux * railWidth), (int)(y1 - uy * railWidth),
+                     (int)(x2 - ux * railWidth), (int)(y2 - uy * railWidth));
+
+        for (double i = 0; i <= length; i += rungSpacing) {
+            double t = i / length;
+            int currX = (int)(x1 + t * dx);
+            int currY = (int)(y1 + t * dy);
+
+            g2d.drawLine((int)(currX + ux * railWidth), (int)(currY + uy * railWidth),
+                         (int)(currX - ux * railWidth), (int)(currY - uy * railWidth));
+        }
     }
 
     private void drawSegments(Graphics2D g2d, Point a, Point b,
