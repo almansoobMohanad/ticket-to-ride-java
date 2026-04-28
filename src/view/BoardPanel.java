@@ -4,7 +4,6 @@ import controller.GameListener;
 import map.City;
 import map.CityRepository;
 import map.Route;
-import map.RouteColour;
 import model.GameModel;
 
 import javax.swing.*;
@@ -160,8 +159,8 @@ public class BoardPanel extends JPanel implements GameListener {
 
         // Claimed routes show owner colour, unclaimed show route colour
         Color routeColor = route.isClaimed()
-                ? playerColourToAwtColor(route.getPlayerClaim().getPlayerColour())
-                : toAwtColor(route.getColour());
+                ? route.getPlayerClaim().getPlayerColour().getColor().toAwtColor()
+                : route.getColour().getColor().toAwtColor();
 
         // Highlight hovered route
         if (route == hoveredRoute && !route.isClaimed()) {
@@ -248,31 +247,6 @@ public class BoardPanel extends JPanel implements GameListener {
             g2d.setFont(new Font("Arial", Font.BOLD, 13));
             g2d.drawString(name, pos.x - 15, pos.y - 15);
         }
-    }
-
-    private Color playerColourToAwtColor(player.Colour colour) {
-        return switch (colour) {
-            case RED    -> new Color(200, 50, 50);
-            case BLUE   -> new Color(50, 100, 200);
-            case GREEN  -> new Color(50, 180, 50);
-            case BLACK  -> new Color(40, 40, 40);
-            case YELLOW -> new Color(220, 200, 50);
-        };
-    }
-
-    // Converts RouteColour enum to java.awt.Color
-    private Color toAwtColor(RouteColour colour) {
-        return switch (colour) {
-            case RED    -> new Color(200, 50, 50);
-            case BLUE   -> new Color(50, 100, 200);
-            case GREEN  -> new Color(50, 180, 50);
-            case YELLOW -> new Color(220, 200, 50);
-            case BLACK  -> new Color(40, 40, 40);
-            case WHITE  -> new Color(230, 230, 230);
-            case ORANGE -> new Color(230, 140, 50);
-            case PINK   -> new Color(220, 130, 180);
-            case GREY   -> new Color(150, 150, 150);
-        };
     }
 
     // To call by GameController

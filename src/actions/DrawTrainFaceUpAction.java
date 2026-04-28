@@ -1,7 +1,6 @@
 package actions;
 
 import cards.FaceUpPile;
-import cards.CardType;
 import cards.TrainCard;
 import player.Player;
 
@@ -30,18 +29,23 @@ public class DrawTrainFaceUpAction extends Action {
     public void validate() throws Exception {
         if (drawnCard == null)
             throw new Exception("No card available at that slot.");
-        if (isSecondDraw && drawnCard.getType() == CardType.LOCOMOTIVE)
+        if (isSecondDraw && drawnCard.getType().isLocomotive())
             throw new Exception("Cannot draw a face-up locomotive as your second card.");
     }
 
     @Override
     public void execute() throws Exception {
-        this.playerToDrawCard.addTrainCard(faceUpPile.drawFaceUpCard(indexOfCardToDraw));
+        try {
+            validate();
+            this.playerToDrawCard.addTrainCard(faceUpPile.drawFaceUpCard(indexOfCardToDraw));
+        } catch (Exception e) {
+            throw new Exception("Invalid action: " + e.getMessage());
+        }
     }
 
     /** True if the card drawn was a locomotive — used by GameEngine to end the turn early. */
     public boolean wasLocomotive() {
-        return drawnCard != null && drawnCard.getType() == CardType.LOCOMOTIVE;
+        return drawnCard != null && drawnCard.getType().isLocomotive();
     }
 
     @Override

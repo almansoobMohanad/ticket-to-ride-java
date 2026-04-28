@@ -21,7 +21,7 @@ public class FaceUpPile {
             for (int i = 0; i < MAX_FACE_UP_CARDS; i++) {
                 tempFaceUpCards[i] = trainCardDeck.drawCardFromDeck();
                 // Count the number of locomotive cards drawn
-                if (tempFaceUpCards[i].getType() == CardType.LOCOMOTIVE) {
+                if (tempFaceUpCards[i].getType().isLocomotive()) {
                     locomotiveCount++;
                 }
             }

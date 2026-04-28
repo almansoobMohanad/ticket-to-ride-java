@@ -28,7 +28,7 @@ public class GreyRouteStrategy implements CardSelectionStrategy {
         // Spend chosen colour cards first
         for (TrainCard card : player.getTrainCards()) {
             if (remaining == 0) break;
-            if (card.getType() == chosenColour) {
+            if (chosenColour.equals(card.getType())) {
                 selected.add(card);
                 remaining--;
             }
@@ -37,7 +37,7 @@ public class GreyRouteStrategy implements CardSelectionStrategy {
         // Fill remaining with locomotives
         for (TrainCard card : player.getTrainCards()) {
             if (remaining == 0) break;
-            if (card.getType() == CardType.LOCOMOTIVE && !selected.contains(card)) {
+            if (card.getType().isLocomotive() && !selected.contains(card)) {
                 selected.add(card);
                 remaining--;
             }

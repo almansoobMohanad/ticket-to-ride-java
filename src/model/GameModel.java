@@ -4,8 +4,8 @@ import cards.DestinationDeck;
 import cards.TrainCardDeck;
 import cards.FaceUpPile;
 import map.GameMap;
-import player.Colour;
 import player.Player;
+import player.PlayerColor;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -38,8 +38,8 @@ public class GameModel {
         this.faceUpPile         = new FaceUpPile(trainCardDeck);
         this.currentPlayerIndex = 0;
 
-        players.add(new Player(1, Colour.RED));
-        players.add(new Player(2, Colour.BLUE));
+        players.add(new Player(1, PlayerColor.RED));
+        players.add(new Player(2, PlayerColor.BLUE));
     }
 
     // --- Map ---
