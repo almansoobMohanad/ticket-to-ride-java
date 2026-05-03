@@ -48,6 +48,14 @@ public class GameModel {
         return gameMap;
     }
 
+    public java.util.ArrayList<map.Route> getRoutes() {
+        return gameMap.getRoutes();
+    }
+
+    public java.util.ArrayList<map.City> getCities() {
+        return gameMap.getCities();
+    }
+
     // --- Players ---
 
     public List<Player> getPlayers() {
