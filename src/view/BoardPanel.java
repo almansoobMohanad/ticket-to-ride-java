@@ -52,10 +52,6 @@ public class BoardPanel extends JPanel implements GameListener {
         for (City city : allCities.values()) {
             cityPositions.put(city.getName(), new Point(city.getXPosition(), city.getYPosition()));
         }
-
-        cityPositions.put("London", new Point(300, 300));
-        cityPositions.put("Paris",  new Point(700, 300));
-        // teammates add more cities here
     }
 
     // --- Mouse handling ---
