@@ -5,7 +5,6 @@ import actions.ClaimRoute;
 import actions.ColourRouteStrategy;
 import actions.GreyRouteStrategy;
 import cards.CardType;
-import cards.TrainCard;
 import engine.GameEngine;
 import map.Route;
 import player.Player;
@@ -130,19 +129,7 @@ public class GameController implements GameListener {
         int distance = route.getDistance();
 
         if (route.getColour().isWild()) {
-            // Count locomotives
-            long locomotives = current.getTrainCards().stream()
-                    .filter(c -> c.getType().isLocomotive()).count();
-
-            // Only show colours where colourCount + locomotives >= distance
-            java.util.List<CardType> affordableColours = current.getTrainCards().stream()
-                    .map(TrainCard::getType)
-                    .filter(c -> !c.isLocomotive())
-                    .collect(java.util.stream.Collectors.groupingBy(c -> c, java.util.stream.Collectors.counting()))
-                    .entrySet().stream()
-                    .filter(e -> e.getValue() + locomotives >= distance)
-                    .map(java.util.Map.Entry::getKey)
-                    .toList();
+            java.util.List<CardType> affordableColours = GreyRouteStrategy.affordableColours(current, distance);
 
             if (affordableColours.isEmpty()) {
                 JOptionPane.showMessageDialog(null, "You don't have enough cards to claim this grey route.", "Invalid Move", JOptionPane.WARNING_MESSAGE);

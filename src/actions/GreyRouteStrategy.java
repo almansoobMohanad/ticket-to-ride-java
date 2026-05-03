@@ -20,6 +20,20 @@ public class GreyRouteStrategy implements CardSelectionStrategy {
         this.chosenColour = chosenColour;
     }
 
+    /** Returns colours the player can afford to use on a grey route of the given distance. */
+    public static List<CardType> affordableColours(Player player, int distance) {
+        long locomotives = player.getTrainCards().stream()
+                .filter(c -> c.getType().isLocomotive()).count();
+        return player.getTrainCards().stream()
+                .map(TrainCard::getType)
+                .filter(c -> !c.isLocomotive())
+                .collect(java.util.stream.Collectors.groupingBy(c -> c, java.util.stream.Collectors.counting()))
+                .entrySet().stream()
+                .filter(e -> e.getValue() + locomotives >= distance)
+                .map(java.util.Map.Entry::getKey)
+                .toList();
+    }
+
     @Override
     public List<TrainCard> selectCards(Player player, Route route) throws Exception {
         int remaining = route.getDistance();
