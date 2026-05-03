@@ -47,6 +47,7 @@ public class BoardPanel extends JPanel implements GameListener {
     private void buildCityPositions() {
         CityRepository cityRepo = CityRepository.getInstance();
         Map<String, City> allCities = cityRepo.getAllCities();
+        ArrayList<City> cities = model.getCities();
 
         for (City city : allCities.values()) {
             cityPositions.put(city.getName(), new Point(city.getXPosition(), city.getYPosition()));
@@ -74,15 +75,9 @@ public class BoardPanel extends JPanel implements GameListener {
     private void handleClick(int x, int y) {
         if (controller == null) return;
         if (!claimRouteMode) return;
-        for (Route route : model.getGameMap().getRoutes()) {
+        for (Route route : model.getRoutes()) {
             if (isNearRoute(x, y, route)) {
-                if (route.isClaimed()) {
-                    JOptionPane.showMessageDialog(null, "This route is already claimed.", "Invalid Move", JOptionPane.WARNING_MESSAGE);
-                    claimRouteMode = false;
-                    return;
-                }
                 claimRouteMode = false;
-                // only called onRouteClicked after mouse event fully finishes inside loop
                 SwingUtilities.invokeLater(() -> controller.onRouteClicked(route));
                 return;
             }
@@ -91,7 +86,7 @@ public class BoardPanel extends JPanel implements GameListener {
 
     private void handleHover(int x, int y) {
         Route found = null;
-        for (Route route : model.getGameMap().getRoutes()) {
+        for (Route route : model.getRoutes()) {
             if (isNearRoute(x, y, route)) {
                 found = route;
                 break;
@@ -142,7 +137,7 @@ public class BoardPanel extends JPanel implements GameListener {
     }
 
     private void drawRoutes(Graphics2D g2d) {
-        for (Route route : model.getGameMap().getRoutes()) {
+        for (Route route : model.getRoutes()) {
             drawSingleRoute(g2d, route);
         }
     }
@@ -247,7 +242,6 @@ public class BoardPanel extends JPanel implements GameListener {
     // To call by GameController
     public void applyClaimRouteMode(){
         claimRouteMode = true;
-        JOptionPane.showMessageDialog(null, "Click a route to claim it.");
     }
 
     // --- GameListener ---

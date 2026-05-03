@@ -138,14 +138,24 @@ public class GameEngine {
 
     // --- Destination card finalisation ---
 
+    public void finalizeInitialDeal(player.Player player,
+                                    java.util.List<cards.DestinationCard> toDiscard) {
+        discardDestinationCards(player, toDiscard);
+        // no advanceTurn() — initial deal is not a player's turn
+    }
+
     public void finalizeDestinationDraw(player.Player player,
-                                        java.util.List<cards.DestinationCard> toDiscard,
-                                        boolean isInitialDeal) {
+                                        java.util.List<cards.DestinationCard> toDiscard) {
+        discardDestinationCards(player, toDiscard);
+        advanceTurn();
+    }
+
+    private void discardDestinationCards(player.Player player,
+                                         java.util.List<cards.DestinationCard> toDiscard) {
         for (cards.DestinationCard card : toDiscard) {
             player.removeDestCard(card);
             model.getDestinationDeck().addCard(card); // returned cards always go to bottom of deck
         }
-        if (!isInitialDeal) advanceTurn(); // only advance turn for normal turn draw, not initial deal
     }
 
     // --- Turn management ---
@@ -164,9 +174,20 @@ public class GameEngine {
         return model;
     }
 
-    // Placeholder — teammates will replace with real Player from GameModel
     public player.Player getCurrentPlayer() {
-        return null;
+        return model.getCurrentPlayer();
+    }
+
+    public java.util.List<player.Player> getPlayers() {
+        return model.getPlayers();
+    }
+
+    public String getCurrentPlayerName() {
+        return model.getCurrentPlayerName();
+    }
+
+    public cards.TrainCardDeck getTrainCardDeck() {
+        return model.getTrainCardDeck();
     }
 
     // --- Game over condition ---

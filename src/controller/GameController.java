@@ -5,7 +5,6 @@ import actions.ClaimRoute;
 import actions.ColourRouteStrategy;
 import actions.GreyRouteStrategy;
 import cards.CardType;
-import cards.TrainCard;
 import engine.GameEngine;
 import map.Route;
 import player.Player;
@@ -48,7 +47,7 @@ public class GameController implements GameListener {
 
     @Override
     public void onGameOver() {
-        view.showGameOver(engine.getModel().getCurrentPlayerName());
+        view.showGameOver(engine.getCurrentPlayerName());
     }
 
     /**
@@ -56,12 +55,12 @@ public class GameController implements GameListener {
      * to deal 3 destination cards to each player
      */
     public void handleInitialDeal() {
-        for (Player p : engine.getModel().getPlayers()) {
+        for (Player p : engine.getPlayers()) {
             try {
                 java.util.List<cards.DestinationCard> drawn = engine.drawDestinationCards(p, 3);
                 if (!drawn.isEmpty()) {
                     java.util.List<cards.DestinationCard> toDiscard = view.showDestinationCardDialog(drawn, 2);
-                    engine.finalizeDestinationDraw(p, toDiscard, true);
+                    engine.finalizeInitialDeal(p, toDiscard);
                 }
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
@@ -73,10 +72,13 @@ public class GameController implements GameListener {
         view.enableCardDrawing();
     }
 
-    public void onClaimRouteButtonPressed() { view.applyClaimRouteMode(); }
+    public void onClaimRouteButtonPressed() {
+        JOptionPane.showMessageDialog(null, "Click a route to claim it.");
+        view.applyClaimRouteMode();
+    }
     public void onDrawTicketButtonPressed() {
         view.enableCardDrawing(); // disable action buttons while dialog is shown
-        Player current = engine.getModel().getCurrentPlayer();
+        Player current = engine.getCurrentPlayer();
         try {
             // draw 3 destination cards for the current player
             java.util.List<cards.DestinationCard> drawn = engine.drawDestinationCards(current, 3);
@@ -87,7 +89,7 @@ public class GameController implements GameListener {
             // let player choose which to keep (must keep at least 1)
             java.util.List<cards.DestinationCard> toDiscard = view.showDestinationCardDialog(drawn, 1);
             // discard unwanted cards and advance turn
-            engine.finalizeDestinationDraw(current, toDiscard, false);
+            engine.finalizeDestinationDraw(current, toDiscard);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
         }
@@ -125,24 +127,16 @@ public class GameController implements GameListener {
     }
 
     public void onRouteClicked(Route route) {
+        if (route.isClaimed()) {
+            JOptionPane.showMessageDialog(null, "This route is already claimed.", "Invalid Move", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         CardSelectionStrategy strategy;
-        Player current = engine.getModel().getCurrentPlayer();
+        Player current = engine.getCurrentPlayer();
         int distance = route.getDistance();
 
         if (route.getColour().isWild()) {
-            // Count locomotives
-            long locomotives = current.getTrainCards().stream()
-                    .filter(c -> c.getType().isLocomotive()).count();
-
-            // Only show colours where colourCount + locomotives >= distance
-            java.util.List<CardType> affordableColours = current.getTrainCards().stream()
-                    .map(TrainCard::getType)
-                    .filter(c -> !c.isLocomotive())
-                    .collect(java.util.stream.Collectors.groupingBy(c -> c, java.util.stream.Collectors.counting()))
-                    .entrySet().stream()
-                    .filter(e -> e.getValue() + locomotives >= distance)
-                    .map(java.util.Map.Entry::getKey)
-                    .toList();
+            java.util.List<CardType> affordableColours = GreyRouteStrategy.affordableColours(current, distance);
 
             if (affordableColours.isEmpty()) {
                 JOptionPane.showMessageDialog(null, "You don't have enough cards to claim this grey route.", "Invalid Move", JOptionPane.WARNING_MESSAGE);
@@ -160,7 +154,7 @@ public class GameController implements GameListener {
         }
 
         try {
-            engine.executeAction(new ClaimRoute(current, route, strategy, engine.getModel().getTrainCardDeck()));
+            engine.executeAction(new ClaimRoute(current, route, strategy, engine.getTrainCardDeck()));
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage(), "Invalid Move", JOptionPane.WARNING_MESSAGE);
         }
