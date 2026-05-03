@@ -14,31 +14,47 @@ public class FaceUpPile {
 
     private void initializeFaceUpCards() {
         TrainCard[] tempFaceUpCards = new TrainCard[MAX_FACE_UP_CARDS];
-        int locomotiveCount = 0;
 
         while (true) {
             // Draw 5 cards for the face-up pile
             for (int i = 0; i < MAX_FACE_UP_CARDS; i++) {
                 tempFaceUpCards[i] = trainCardDeck.drawCardFromDeck();
-                // Count the number of locomotive cards drawn
-                if (tempFaceUpCards[i].getType().isLocomotive()) {
-                    locomotiveCount++;
-                }
             }
 
             // If there are 3 or more locomotive cards, return them to the deck and reshuffle
             // If there are fewer than 3 locomotive cards, set them as the face-up cards
-            if (locomotiveCount < 3) {
+            if (!hasThreeOrMoreLocomotives(tempFaceUpCards)) {
                 System.arraycopy(tempFaceUpCards, 0, faceUpCards, 0, MAX_FACE_UP_CARDS);
                 break;
-            } else {
-                // Return the drawn cards back to the deck and reshuffle
-                for (TrainCard card : tempFaceUpCards) {
+            }
+
+            for (TrainCard card : tempFaceUpCards) {
+                    trainCardDeck.discardCard(card);
+            }
+                trainCardDeck.shuffleDeck();
+        }
+    }
+
+    private boolean hasThreeOrMoreLocomotives(TrainCard[] faceUpCards) {
+        int locomotiveCount = 0;
+        for (TrainCard card : faceUpCards) {
+            if (card != null && card.getType().isLocomotive()) {
+                locomotiveCount++;
+            }
+        }
+        return locomotiveCount >= 3;
+    }
+
+    private void locomotiveCheckAndRefill() {
+        if (hasThreeOrMoreLocomotives(faceUpCards)) {
+            // Return all face-up cards to the deck and reshuffle
+            for (TrainCard card : faceUpCards) {
+                if (card != null) {
                     trainCardDeck.discardCard(card);
                 }
-                trainCardDeck.shuffleDeck();
-                locomotiveCount = 0; // Reset count for the next draw
             }
+            trainCardDeck.shuffleDeck();
+            initializeFaceUpCards(); // Reinitialize the face-up cards
         }
     }
 
