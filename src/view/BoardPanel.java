@@ -81,13 +81,7 @@ public class BoardPanel extends JPanel implements GameListener {
         if (!claimRouteMode) return;
         for (Route route : model.getRoutes()) {
             if (isNearRoute(x, y, route)) {
-                if (route.isClaimed()) {
-                    JOptionPane.showMessageDialog(null, "This route is already claimed.", "Invalid Move", JOptionPane.WARNING_MESSAGE);
-                    claimRouteMode = false;
-                    return;
-                }
                 claimRouteMode = false;
-                // only called onRouteClicked after mouse event fully finishes inside loop
                 SwingUtilities.invokeLater(() -> controller.onRouteClicked(route));
                 return;
             }
@@ -252,7 +246,6 @@ public class BoardPanel extends JPanel implements GameListener {
     // To call by GameController
     public void applyClaimRouteMode(){
         claimRouteMode = true;
-        JOptionPane.showMessageDialog(null, "Click a route to claim it.");
     }
 
     // --- GameListener ---

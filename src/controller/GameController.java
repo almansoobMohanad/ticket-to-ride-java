@@ -72,7 +72,10 @@ public class GameController implements GameListener {
         view.enableCardDrawing();
     }
 
-    public void onClaimRouteButtonPressed() { view.applyClaimRouteMode(); }
+    public void onClaimRouteButtonPressed() {
+        JOptionPane.showMessageDialog(null, "Click a route to claim it.");
+        view.applyClaimRouteMode();
+    }
     public void onDrawTicketButtonPressed() {
         view.enableCardDrawing(); // disable action buttons while dialog is shown
         Player current = engine.getCurrentPlayer();
@@ -124,6 +127,10 @@ public class GameController implements GameListener {
     }
 
     public void onRouteClicked(Route route) {
+        if (route.isClaimed()) {
+            JOptionPane.showMessageDialog(null, "This route is already claimed.", "Invalid Move", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         CardSelectionStrategy strategy;
         Player current = engine.getCurrentPlayer();
         int distance = route.getDistance();
