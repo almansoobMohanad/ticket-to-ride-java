@@ -61,7 +61,7 @@ public class GameController implements GameListener {
                 java.util.List<cards.DestinationCard> drawn = engine.drawDestinationCards(p, 3);
                 if (!drawn.isEmpty()) {
                     java.util.List<cards.DestinationCard> toDiscard = view.showDestinationCardDialog(drawn, 2);
-                    engine.finalizeDestinationDraw(p, toDiscard, true);
+                    engine.finalizeInitialDeal(p, toDiscard);
                 }
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
@@ -87,7 +87,7 @@ public class GameController implements GameListener {
             // let player choose which to keep (must keep at least 1)
             java.util.List<cards.DestinationCard> toDiscard = view.showDestinationCardDialog(drawn, 1);
             // discard unwanted cards and advance turn
-            engine.finalizeDestinationDraw(current, toDiscard, false);
+            engine.finalizeDestinationDraw(current, toDiscard);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
         }
