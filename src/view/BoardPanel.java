@@ -47,7 +47,6 @@ public class BoardPanel extends JPanel implements GameListener {
     private void buildCityPositions() {
         CityRepository cityRepo = CityRepository.getInstance();
         Map<String, City> allCities = cityRepo.getAllCities();
-        ArrayList<City> cities = model.getCities();
 
         for (City city : allCities.values()) {
             cityPositions.put(city.getName(), new Point(city.getXPosition(), city.getYPosition()));
