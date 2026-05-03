@@ -119,6 +119,7 @@ public class SidePanel extends JPanel implements GameListener {
     @Override public void onMoveMade()    { updateLabels(); }
     @Override public void onTurnChanged() { updateLabels(); }
     @Override public void onGameOver()    {
+        updateLabels();
         currentPlayerLabel.setText("Game Over!");
         repaint();
     }

@@ -31,19 +31,13 @@ public class ClaimRoute extends Action {
 
     @Override
     public void validate() throws Exception {
-        if (route.isClaimed()) {
+        if (route.isClaimed())
             throw new Exception("Route is already claimed.");
-        }
-
         strategy.selectCards(player, route);
     }
 
     @Override
     public void execute() throws Exception {
-        if (route.isClaimed()) {
-            throw new Exception("Route is already claimed.");
-        }
-
         // Strategy selects and validates cards
         List<TrainCard> toRemove = strategy.selectCards(player, route);
         for (TrainCard card : toRemove) {
