@@ -8,6 +8,7 @@ public class DestinationDeck extends Deck<DestinationCard> {
     public DestinationDeck(int totalCardNum) {
         super(totalCardNum);
         initializeDeck();
+        shuffleDeck();
     }
 
     private void initializeDeck() {
