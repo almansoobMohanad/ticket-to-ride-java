@@ -1,6 +1,7 @@
 package view;
 
 import cards.CardType;
+import cards.DestinationCard;
 import cards.TrainCard;
 import controller.GameListener;
 import model.GameModel;
@@ -22,7 +23,7 @@ public class PlayerhandPanel extends JPanel implements GameListener {
 
     public PlayerhandPanel(GameModel model) {
         this.model = model;
-        setPreferredSize(new Dimension(300, 150));
+        setPreferredSize(new Dimension(600, 150));
         setBackground(new Color(60, 35, 10));
         setLayout(new BorderLayout());
         buildUI();
@@ -51,20 +52,38 @@ public class PlayerhandPanel extends JPanel implements GameListener {
         cardRow.removeAll();
         Player current = model.getCurrentPlayer();
 
-        // Group cards by type
+        // --- Train cards ---
         Map<CardType, Integer> counts = new LinkedHashMap<>();
         for (TrainCard card : current.getTrainCards()) {
             counts.merge(card.getType(), 1, Integer::sum);
         }
 
         if (counts.isEmpty()) {
-            JLabel empty = new JLabel("No cards in hand");
+            JLabel empty = new JLabel("No train cards");
             empty.setForeground(Color.LIGHT_GRAY);
             empty.setFont(new Font("Arial", Font.ITALIC, 11));
             cardRow.add(empty);
         } else {
             for (Map.Entry<CardType, Integer> entry : counts.entrySet()) {
-                cardRow.add(buildCardTile(entry.getKey(), entry.getValue()));
+                cardRow.add(buildTrainCardTile(entry.getKey(), entry.getValue()));
+            }
+        }
+
+        // --- Divider ---
+        JSeparator divider = new JSeparator(JSeparator.VERTICAL);
+        divider.setPreferredSize(new Dimension(2, 90));
+        divider.setForeground(Color.GRAY);
+        cardRow.add(divider);
+
+        // --- Destination tickets ---
+        if (current.getDestCards().isEmpty()) {
+            JLabel empty = new JLabel("No tickets");
+            empty.setForeground(Color.LIGHT_GRAY);
+            empty.setFont(new Font("Arial", Font.ITALIC, 11));
+            cardRow.add(empty);
+        } else {
+            for (DestinationCard card : current.getDestCards()) {
+                cardRow.add(buildDestCardTile(card));
             }
         }
 
@@ -72,7 +91,7 @@ public class PlayerhandPanel extends JPanel implements GameListener {
         cardRow.repaint();
     }
 
-    private JPanel buildCardTile(CardType type, int count) {
+    private JPanel buildTrainCardTile(CardType type, int count) {
         JPanel card = new JPanel(new BorderLayout());
         card.setPreferredSize(new Dimension(60, 90));
         card.setBackground(type.getColor().toAwtColor());
@@ -89,6 +108,28 @@ public class PlayerhandPanel extends JPanel implements GameListener {
         card.add(countLabel, BorderLayout.SOUTH);
 
         return card;
+    }
+
+    private JPanel buildDestCardTile(DestinationCard card) {
+        JPanel destCard = new JPanel(new BorderLayout());
+        destCard.setPreferredSize(new Dimension(100, 90));
+        destCard.setBackground(new Color(30, 80, 55));
+        destCard.setBorder(BorderFactory.createLineBorder(new Color(80, 160, 100), 1));
+
+        JLabel cities = new JLabel(
+                "<html><center>" + card.getCity1().getName()
+                + " → " + card.getCity2().getName() + "</center></html>",
+                SwingConstants.CENTER);
+        cities.setForeground(Color.WHITE);
+        cities.setFont(new Font("Arial", Font.PLAIN, 8));
+        destCard.add(cities, BorderLayout.CENTER);
+
+        JLabel points = new JLabel(card.getPoints() + " pts", SwingConstants.CENTER);
+        points.setForeground(new Color(255, 220, 50));
+        points.setFont(new Font("Arial", Font.BOLD, 10));
+        destCard.add(points, BorderLayout.SOUTH);
+
+        return destCard;
     }
 
     // --- GameListener ---
