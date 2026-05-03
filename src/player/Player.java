@@ -63,6 +63,10 @@ public class Player {
         trainCards.remove(card);
     }
 
+    public void removeDestCard(DestinationCard card) {
+        destCards.remove(card);
+    }
+
     public void updateTrainCarPieces(int amount) {
         trainCarPieces -= amount;
     }
