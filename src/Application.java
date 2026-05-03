@@ -23,6 +23,8 @@ public class Application {
             window.setController(controller);
             window.setVisible(true);
 
+            //to initialise the first destination ticket
+            controller.handleInitialDeal();
             engine.startGame();
         });
     }
