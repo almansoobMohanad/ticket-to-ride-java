@@ -1,10 +1,12 @@
 package view;
 
+import cards.DestinationCard;
 import controller.GameController;
 import engine.GameEngine;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.List;
 
 /**
  * Main application window for Ticket to Ride.
@@ -107,6 +109,16 @@ public class GameWindow extends JFrame {
     public void resetTurnUI() {
         actionPanel.setAllEnabled(true);
         deckPanel.setInteractive(false, false);
+    }
+
+    /**
+     * Shows a checkbox dialog for the player to choose which destination tickets to keep.
+     * @param drawn    cards just drawn
+     * @param minKeep  minimum number the player must keep
+     * @return list of cards the player chose to discard
+     */
+    public List<DestinationCard> showDestinationCardDialog(List<DestinationCard> drawn, int minKeep) {
+        return DestinationCardDialog.show(this, drawn, minKeep);
     }
 
     // --- Swap method for real board panel when ready ---

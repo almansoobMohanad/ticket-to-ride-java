@@ -11,7 +11,7 @@ import map.Route;
 import player.Player;
 import view.GameWindow;
 
-import javax.swing.JOptionPane;
+import javax.swing.*;
 
 /**
  * Bridges user input from the view to the engine.
@@ -51,12 +51,51 @@ public class GameController implements GameListener {
         view.showGameOver(engine.getModel().getCurrentPlayerName());
     }
 
+    /**
+     * Called once before the game starts
+     * to deal 3 destination cards to each player
+     */
+    public void handleInitialDeal() {
+        for (Player p : engine.getModel().getPlayers()) {
+            try {
+                java.util.List<cards.DestinationCard> drawn = engine.drawDestinationCards(p, 3);
+                if (!drawn.isEmpty()) {
+                    java.util.List<cards.DestinationCard> toDiscard = view.showDestinationCardDialog(drawn, 2);
+                    engine.finalizeDestinationDraw(p, toDiscard, true);
+                }
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
+            }
+        }
+    }
+
     public void onDrawCardButtonPressed() {
         view.enableCardDrawing();
     }
 
     public void onClaimRouteButtonPressed() { view.applyClaimRouteMode(); }
-    public void onDrawTicketButtonPressed() { /* draw destination tickets */ }
+    public void onDrawTicketButtonPressed() {
+        view.enableCardDrawing(); // disable action buttons while dialog is shown
+        Player current = engine.getModel().getCurrentPlayer();
+        try {
+            // draw 3 destination cards for the current player
+            java.util.List<cards.DestinationCard> drawn = engine.drawDestinationCards(current, 3);
+            if (drawn.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "No destination cards remaining.", "Empty Deck", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            // let player choose which to keep (must keep at least 1)
+            java.util.List<cards.DestinationCard> toDiscard = view.showDestinationCardDialog(drawn, 1);
+            // discard unwanted cards and advance turn
+            engine.finalizeDestinationDraw(current, toDiscard, false);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+
+
+
 
     public void onFaceUpCardClicked(int index) {
         try {

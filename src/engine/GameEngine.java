@@ -1,6 +1,7 @@
 package engine;
 
 import actions.Action;
+import actions.DrawDestinationAction;
 import actions.DrawTrainFaceDownAction;
 import actions.DrawTrainFaceUpAction;
 import controller.GameListener;
@@ -105,6 +106,36 @@ public class GameEngine {
 
     public int getCardsDrawnThisTurn() {
         return cardsDrawnThisTurn;
+    }
+
+    // --- Destination card drawing ---
+
+    private cards.DestinationCard drawDestinationCard(player.Player p) throws Exception {
+        DrawDestinationAction action = new DrawDestinationAction(p, model.getDestinationDeck());
+        action.validate();
+        action.execute();
+        notifyMoveMade();
+        return action.getDrawnCard();
+    }
+
+    public java.util.List<cards.DestinationCard> drawDestinationCards(player.Player p, int count) throws Exception {
+        java.util.List<cards.DestinationCard> drawn = new java.util.ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            drawn.add(drawDestinationCard(p)); // draw one card at a time via action
+        }
+        return drawn;
+    }
+
+    // --- Destination card finalisation ---
+
+    public void finalizeDestinationDraw(player.Player player,
+                                        java.util.List<cards.DestinationCard> toDiscard,
+                                        boolean isInitialDeal) {
+        for (cards.DestinationCard card : toDiscard) {
+            player.removeDestCard(card);
+            model.getDestinationDeck().addCard(card); // returned cards always go to bottom of deck
+        }
+        if (!isInitialDeal) advanceTurn(); // only advance turn for normal turn draw, not initial deal
     }
 
     // --- Turn management ---

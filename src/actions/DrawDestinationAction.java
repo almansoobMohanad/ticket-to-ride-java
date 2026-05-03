@@ -28,6 +28,10 @@ public class DrawDestinationAction extends Action {
         playerToDrawCard.addDestCard(drawnCard);
     }
 
+    public DestinationCard getDrawnCard() {
+        return playerToDrawCard.getDestCards().get(playerToDrawCard.getDestCards().size() - 1);
+    }
+
     @Override
     public Player getPlayer() {
         return playerToDrawCard;
