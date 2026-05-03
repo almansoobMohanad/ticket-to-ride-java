@@ -27,7 +27,7 @@ public class Scoring {
     /**
      * Returns points earned for claiming a route of the given distance.
      */
-    public static int scoreForRoute(int distance) {
+    public int scoreForRoute(int distance) {
         if (distance < 0 || distance >= SCORE_TABLE.length) return 0;
         return SCORE_TABLE[distance];
     }
@@ -37,7 +37,7 @@ public class Scoring {
      * Uses GraphTraversal to check if the two cities on each ticket are connected by routes the player has claimed.
      * Adds points for completed tickets, deducts for incomplete ones.
      */
-    public static int calculateDestinationScore(Player player, GameMap map) {
+    public int calculateDestinationScore(Player player, GameMap map) {
         GraphTraversal traversal = new GraphTraversal(map, player);
         int total = 0;
         for (DestinationCard card : player.getDestCards()) {
@@ -53,7 +53,7 @@ public class Scoring {
     /**
      * Returns the player's final score
      */
-    public static int calculateFinalScore(Player player, GameMap map) {
+    public int calculateFinalScore(Player player, GameMap map) {
         return player.getScore() + calculateDestinationScore(player, map);
     }
 
@@ -61,7 +61,7 @@ public class Scoring {
      * Awards 10 bonus points to the player with the longest continuous path
      * Call this once at end of game before displaying final scores.
      */
-    public static void applyLongestRouteBonus(List<Player> players, GameMap map) {
+    public void applyLongestRouteBonus(List<Player> players, GameMap map) {
         int longest = 0;
         for (Player player : players) {
             int path = longestPath(player, map);
@@ -79,7 +79,7 @@ public class Scoring {
      * Finds the longest continuous path for a player using DFS with backtracking.
      * Tracks used routes only so cities can be revisited but routes cannot.
      */
-    private static int longestPath(Player player, GameMap map) {
+    private int longestPath(Player player, GameMap map) {
         List<Route> claimed = new ArrayList<>();
         for (Route route : map.getRoutes()) {
             if (route.isClaimed() && route.getPlayerClaim().equals(player)) {
@@ -106,7 +106,7 @@ public class Scoring {
     /**
      * DFS helper — explores all routes from current city, backtracks after each branch.
      */
-    private static int dfs(City current, List<Route> claimed, Set<Route> usedRoutes) {
+    private int dfs(City current, List<Route> claimed, Set<Route> usedRoutes) {
         int longest = 0;
 
         for (Route route : claimed) {
