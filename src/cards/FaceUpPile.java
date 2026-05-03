@@ -76,6 +76,7 @@ public class FaceUpPile {
         TrainCard drawnCard = faceUpCards[index];
         faceUpCards[index] = null; // Mark the slot as empty
         refillFaceUpCard(index); // Refill the drawn card immediately
+        locomotiveCheckAndRefill(); // Check for 3 or more locomotives and reshuffle if necessary
         return drawnCard;
     }
 
