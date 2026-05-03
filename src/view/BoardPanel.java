@@ -47,15 +47,10 @@ public class BoardPanel extends JPanel implements GameListener {
     private void buildCityPositions() {
         CityRepository cityRepo = CityRepository.getInstance();
         Map<String, City> allCities = cityRepo.getAllCities();
-        ArrayList<City> cities = model.getGameMap().getCities();
 
         for (City city : allCities.values()) {
             cityPositions.put(city.getName(), new Point(city.getXPosition(), city.getYPosition()));
         }
-
-        cityPositions.put("London", new Point(300, 300));
-        cityPositions.put("Paris",  new Point(700, 300));
-        // teammates add more cities here
     }
 
     // --- Mouse handling ---
