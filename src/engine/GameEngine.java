@@ -164,9 +164,20 @@ public class GameEngine {
         return model;
     }
 
-    // Placeholder — teammates will replace with real Player from GameModel
     public player.Player getCurrentPlayer() {
-        return null;
+        return model.getCurrentPlayer();
+    }
+
+    public java.util.List<player.Player> getPlayers() {
+        return model.getPlayers();
+    }
+
+    public String getCurrentPlayerName() {
+        return model.getCurrentPlayerName();
+    }
+
+    public cards.TrainCardDeck getTrainCardDeck() {
+        return model.getTrainCardDeck();
     }
 
     // --- Game over condition ---

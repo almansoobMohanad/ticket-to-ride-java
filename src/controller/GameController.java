@@ -48,7 +48,7 @@ public class GameController implements GameListener {
 
     @Override
     public void onGameOver() {
-        view.showGameOver(engine.getModel().getCurrentPlayerName());
+        view.showGameOver(engine.getCurrentPlayerName());
     }
 
     /**
@@ -56,7 +56,7 @@ public class GameController implements GameListener {
      * to deal 3 destination cards to each player
      */
     public void handleInitialDeal() {
-        for (Player p : engine.getModel().getPlayers()) {
+        for (Player p : engine.getPlayers()) {
             try {
                 java.util.List<cards.DestinationCard> drawn = engine.drawDestinationCards(p, 3);
                 if (!drawn.isEmpty()) {
@@ -76,7 +76,7 @@ public class GameController implements GameListener {
     public void onClaimRouteButtonPressed() { view.applyClaimRouteMode(); }
     public void onDrawTicketButtonPressed() {
         view.enableCardDrawing(); // disable action buttons while dialog is shown
-        Player current = engine.getModel().getCurrentPlayer();
+        Player current = engine.getCurrentPlayer();
         try {
             // draw 3 destination cards for the current player
             java.util.List<cards.DestinationCard> drawn = engine.drawDestinationCards(current, 3);
@@ -126,7 +126,7 @@ public class GameController implements GameListener {
 
     public void onRouteClicked(Route route) {
         CardSelectionStrategy strategy;
-        Player current = engine.getModel().getCurrentPlayer();
+        Player current = engine.getCurrentPlayer();
         int distance = route.getDistance();
 
         if (route.getColour().isWild()) {
@@ -160,7 +160,7 @@ public class GameController implements GameListener {
         }
 
         try {
-            engine.executeAction(new ClaimRoute(current, route, strategy, engine.getModel().getTrainCardDeck()));
+            engine.executeAction(new ClaimRoute(current, route, strategy, engine.getTrainCardDeck()));
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage(), "Invalid Move", JOptionPane.WARNING_MESSAGE);
         }
