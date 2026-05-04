@@ -194,10 +194,6 @@ public class GameEngine {
         listeners.add(listener);
     }
 
-    public void removeListener(GameListener listener) {
-        listeners.remove(listener);
-    }
-
     private void notifyGameStarted() {
         listeners.forEach(GameListener::onGameStarted);
     }
