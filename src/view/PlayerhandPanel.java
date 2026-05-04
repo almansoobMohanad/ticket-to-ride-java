@@ -111,6 +111,16 @@ public class PlayerhandPanel extends JPanel implements GameListener {
     }
 
     private JPanel buildDestCardTile(DestinationCard card) {
+
+        if (card == null) {
+            JPanel destCard = new JPanel(new BorderLayout());
+            destCard.setPreferredSize(new Dimension(100, 90));
+            JLabel error = new JLabel("Invalid Card", SwingConstants.CENTER);
+            error.setForeground(Color.RED);
+            destCard.add(error, BorderLayout.CENTER);
+            return destCard;
+        }
+
         JPanel destCard = new JPanel(new BorderLayout());
         destCard.setPreferredSize(new Dimension(100, 90));
         destCard.setBackground(new Color(30, 80, 55));

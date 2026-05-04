@@ -18,14 +18,14 @@ class TrainCardDeckTest {
     }
 
     @Test
-    void deck_initializes44Cards() {
+    void deck_initializes44Cards() throws Exception {
         List<TrainCard> drawn = drawAll(44);
         assertEquals(44, drawn.size());
         assertNull(deck.drawCardFromDeck()); // deck now empty
     }
 
     @Test
-    void deck_contains6OfEachColourCard() {
+    void deck_contains6OfEachColourCard() throws Exception {
         List<TrainCard> all = drawAll(44);
         for (CardType type : CardType.getAllCardTypes()) {
             if (!type.isLocomotive()) {
@@ -36,25 +36,25 @@ class TrainCardDeckTest {
     }
 
     @Test
-    void deck_contains8Locomotives() {
+    void deck_contains8Locomotives() throws Exception {
         List<TrainCard> all = drawAll(44);
         long count = all.stream().filter(c -> c.getType().isLocomotive()).count();
         assertEquals(8, count);
     }
 
     @Test
-    void drawCardFromDeck_returnsNonNullCard() {
+    void drawCardFromDeck_returnsNonNullCard() throws Exception {
         assertNotNull(deck.drawCardFromDeck());
     }
 
     @Test
-    void drawCardFromDeck_returnsNullWhenDeckAndDiscardEmpty() {
+    void drawCardFromDeck_returnsNullWhenDeckAndDiscardEmpty() throws Exception {
         drawAll(44); // exhaust deck, discard pile stays empty
         assertNull(deck.drawCardFromDeck());
     }
 
     @Test
-    void drawCardFromDeck_reshufflesDiscardPileWhenDeckEmpty() {
+    void drawCardFromDeck_reshufflesDiscardPileWhenDeckEmpty() throws Exception {
         List<TrainCard> drawn = drawAll(44);
         for (TrainCard card : drawn) deck.discardCard(card);
 
@@ -63,7 +63,7 @@ class TrainCardDeckTest {
     }
 
     @Test
-    void discardCard_allowsCardToBeRedrawnAfterReshuffle() {
+    void discardCard_allowsCardToBeRedrawnAfterReshuffle() throws Exception {
         TrainCard card = deck.drawCardFromDeck();
         deck.discardCard(card);
         drawAll(43); // draw remaining 43 cards, leaving discard with 1
@@ -73,7 +73,7 @@ class TrainCardDeckTest {
 
     // --- Helper ---
 
-    private List<TrainCard> drawAll(int count) {
+    private List<TrainCard> drawAll(int count) throws Exception {
         List<TrainCard> drawn = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             TrainCard card = deck.drawCardFromDeck();

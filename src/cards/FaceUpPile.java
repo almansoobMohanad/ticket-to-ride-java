@@ -26,24 +26,28 @@ public class FaceUpPile {
      */
     private void initializeFaceUpCards() {
         TrainCard[] tempFaceUpCards = new TrainCard[MAX_FACE_UP_CARDS];
+        try {
+            while (true) {
+                // Draw 5 cards for the face-up pile
+                for (int i = 0; i < MAX_FACE_UP_CARDS; i++) {
+                    tempFaceUpCards[i] = trainCardDeck.drawCardFromDeck();
+                }
 
-        while (true) {
-            // Draw 5 cards for the face-up pile
-            for (int i = 0; i < MAX_FACE_UP_CARDS; i++) {
-                tempFaceUpCards[i] = trainCardDeck.drawCardFromDeck();
-            }
+                // If there are 3 or more locomotive cards, return them to the deck and reshuffle
+                // If there are fewer than 3 locomotive cards, set them as the face-up cards
+                if (!hasThreeOrMoreLocomotives(tempFaceUpCards)) {
+                    System.arraycopy(tempFaceUpCards, 0, faceUpCards, 0, MAX_FACE_UP_CARDS);
+                    break;
+                }
 
-            // If there are 3 or more locomotive cards, return them to the deck and reshuffle
-            // If there are fewer than 3 locomotive cards, set them as the face-up cards
-            if (!hasThreeOrMoreLocomotives(tempFaceUpCards)) {
-                System.arraycopy(tempFaceUpCards, 0, faceUpCards, 0, MAX_FACE_UP_CARDS);
-                break;
-            }
-
-            for (TrainCard card : tempFaceUpCards) {
+                for (TrainCard card : tempFaceUpCards) {
                     trainCardDeck.discardCard(card);
-            }
+                }
                 trainCardDeck.shuffleDeck();
+            }
+        } catch (Exception e) {
+            // Handle exceptions related to drawing cards (e.g., empty deck)
+            System.err.println("Error initializing face-up cards: " + e.getMessage());
         }
     }
 
@@ -113,11 +117,16 @@ public class FaceUpPile {
         if (index < 0 || index >= MAX_FACE_UP_CARDS) {
             throw new IllegalArgumentException("Invalid index for face-up cards.");
         }
-        TrainCard drawnCard = faceUpCards[index];
-        faceUpCards[index] = null; // Mark the slot as empty
-        refillFaceUpCard(index); // Refill the drawn card immediately
-        locomotiveCheckAndRefill(); // Check for 3 or more locomotives and reshuffle if necessary
-        return drawnCard;
+        try {
+            TrainCard drawnCard = faceUpCards[index];
+            faceUpCards[index] = null; // Mark the slot as empty
+            refillFaceUpCard(index); // Refill the drawn card immediately
+            locomotiveCheckAndRefill(); // Check for 3 or more locomotives and reshuffle if necessary
+            return drawnCard;
+        } catch (Exception e) {
+            System.err.println("Error drawing face-up card: " + e.getMessage());
+            return null; // Return null if an error occurs during drawing
+        }
     }
 
     /**
@@ -126,7 +135,7 @@ public class FaceUpPile {
      * @param index the index of the slot to refill
      * @throws IllegalArgumentException if the index is invalid
      */
-    private void refillFaceUpCard(int index) {
+    private void refillFaceUpCard(int index) throws Exception {
         if (index < 0 || index >= MAX_FACE_UP_CARDS) {
             throw new IllegalArgumentException("Invalid index for face-up cards.");
         }

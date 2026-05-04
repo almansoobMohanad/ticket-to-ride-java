@@ -34,7 +34,7 @@ class DrawTrainFaceDownActionTest {
     void execute_addsCorrectCardFromDeck() throws Exception {
         DrawTrainFaceDownAction action = new DrawTrainFaceDownAction(player, deck);
         action.execute();
-        assertNotNull(player.getTrainCards().get(0));
+        assertNotNull(player.getTrainCards().getFirst());
     }
 
     @Test
@@ -46,7 +46,7 @@ class DrawTrainFaceDownActionTest {
     }
 
     @Test
-    void execute_throwsWhenDeckAndDiscardBothEmpty() {
+    void execute_throwsWhenDeckAndDiscardBothEmpty() throws Exception {
         // Draw all 110 cards to empty the deck
         List<TrainCard> drawn = new ArrayList<>();
         for (int i = 0; i < 110; i++) {
