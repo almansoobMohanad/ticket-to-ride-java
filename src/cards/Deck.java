@@ -36,11 +36,15 @@ public abstract class Deck<T> {
      *
      * @return the next card from the deck, or null if the deck is empty after reshuffle
      */
-    public T drawCardFromDeck() {
+    public T drawCardFromDeck() throws Exception {
         if (cards.isEmpty()) {
             cards.addAll(discardPile);
             discardPile.clear();
             shuffleDeck();
+        }
+        T card = cards.peekFirst();
+        if (card == null) {
+            throw new Exception("Deck is empty - no cards available"); // No cards left to draw
         }
         return cards.pollFirst();
     }
