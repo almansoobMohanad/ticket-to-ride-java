@@ -6,15 +6,33 @@ import java.util.LinkedList;
 import java.util.Queue;
 import java.util.Set;
 
+/**
+ * Performs graph traversal on the game map to determine player connectivity.
+ * The traversal is restricted to routes claimed by the current player.
+ */
 public class GraphTraversal {
     private final GameMap gameMap;
     private final Player currentPlayer;
 
+    /**
+     * Constructs a traversal helper for the given map and player.
+     *
+     * @param gameMap the game map containing cities and routes
+     * @param player the player whose claimed routes are considered connected
+     */
     public GraphTraversal(GameMap gameMap, Player player) {
         this.gameMap = gameMap;
         this.currentPlayer = player;
     }
 
+    /**
+     * Determines whether two cities are connected by a path of routes claimed by the player.
+     * Uses breadth-first search to explore claimed routes.
+     *
+     * @param startCity the starting city
+     * @param targetCity the target city
+     * @return true if a claimed path exists between the cities
+     */
     public boolean isConnected(City startCity, City targetCity) {
 
         /*

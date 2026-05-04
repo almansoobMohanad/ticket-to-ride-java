@@ -6,8 +6,23 @@ package controller;
  * notifications when turns change, moves are made, or the game ends.
  */
 public interface GameListener {
+    /**
+     * Invoked when the game has started.
+     */
     void onGameStarted();
+
+    /**
+     * Invoked after a valid move has been completed.
+     */
     void onMoveMade();
+
+    /**
+     * Invoked when the active player changes.
+     */
     void onTurnChanged();
+
+    /**
+     * Invoked when the game reaches its end condition.
+     */
     void onGameOver();
 }
