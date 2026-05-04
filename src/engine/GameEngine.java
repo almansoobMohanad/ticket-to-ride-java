@@ -1,12 +1,18 @@
 package engine;
 
-import actions.*;
+import actions.Action;
+import actions.DrawDestinationAction;
+import actions.DrawTrainFaceDownAction;
+import actions.DrawTrainFaceUpAction;
+import actions.Scoring;
+import cards.DestinationCard;
+import cards.TrainCardDeck;
 import controller.GameListener;
 import model.GameModel;
 import player.Player;
 
 import java.util.ArrayList;
-import java.util.List; // used for listeners
+import java.util.List;
 
 /**
  * Orchestrates the flow of the game.
@@ -17,7 +23,7 @@ public class GameEngine {
     private final GameModel model;
     private final List<GameListener> listeners = new ArrayList<>();
 
-    private boolean gameRunning       = false;
+    private boolean gameRunning        = false;
     private int     cardsDrawnThisTurn = 0;
 
     public GameEngine(GameModel model) {
@@ -49,9 +55,7 @@ public class GameEngine {
 
     private void calculateFinalScores() {
         List<Player> players = model.getPlayers();
-
         Scoring.applyLongestRouteBonus(players, model.getGameMap());
-
         for (Player player : players) {
             int finalScore = Scoring.calculateFinalScore(player, model.getGameMap());
             player.updateScore(finalScore);
@@ -62,12 +66,9 @@ public class GameEngine {
 
     public void executeAction(Action action) throws Exception {
         if (!gameRunning) return;
-
         action.validate();
         action.execute();
-
         notifyMoveMade();
-
         if (checkGameOver()) {
             calculateFinalScores();
             endGame();
@@ -76,51 +77,31 @@ public class GameEngine {
         }
     }
 
-    // --- Card drawing ---
-
-    public void drawFaceUpCard(int index) throws Exception {
+    public void executeDrawFaceUp(DrawTrainFaceUpAction action) throws Exception {
         if (!gameRunning) throw new Exception("Game is not running.");
-
-        DrawTrainFaceUpAction action =
-                new DrawTrainFaceUpAction(
-                        model.getCurrentPlayer(),
-                        model.getFaceUpPile(),
-                        index,
-                        cardsDrawnThisTurn == 1);
         action.validate();
         action.execute();
-
         cardsDrawnThisTurn++;
         notifyMoveMade();
-
         if (action.wasLocomotive() || cardsDrawnThisTurn >= 2) {
             advanceTurn();
         }
     }
 
-    public void drawFaceDownCard() throws Exception {
+    public void executeDrawFaceDown(DrawTrainFaceDownAction action) throws Exception {
         if (!gameRunning) throw new Exception("Game is not running.");
-
-        DrawTrainFaceDownAction action = new DrawTrainFaceDownAction(
-                model.getCurrentPlayer(), model.getTrainCardDeck());
         action.validate();
         action.execute();
-
         cardsDrawnThisTurn++;
         notifyMoveMade();
-
         if (cardsDrawnThisTurn >= 2) {
             advanceTurn();
         }
     }
 
-    public int getCardsDrawnThisTurn() {
-        return cardsDrawnThisTurn;
-    }
-
     // --- Initial train card deal ---
 
-    public void dealInitialTrainCards(player.Player p, int count) throws Exception {
+    public void dealInitialTrainCards(Player p, int count) throws Exception {
         for (int i = 0; i < count; i++) {
             DrawTrainFaceDownAction action = new DrawTrainFaceDownAction(p, model.getTrainCardDeck());
             action.validate();
@@ -130,7 +111,7 @@ public class GameEngine {
 
     // --- Destination card drawing ---
 
-    private cards.DestinationCard drawDestinationCard(player.Player p) throws Exception {
+    private DestinationCard drawDestinationCard(Player p) throws Exception {
         DrawDestinationAction action = new DrawDestinationAction(p, model.getDestinationDeck());
         action.validate();
         action.execute();
@@ -138,33 +119,30 @@ public class GameEngine {
         return action.getDrawnCard();
     }
 
-    public java.util.List<cards.DestinationCard> drawDestinationCards(player.Player p, int count) throws Exception {
-        java.util.List<cards.DestinationCard> drawn = new java.util.ArrayList<>();
+    public List<DestinationCard> drawDestinationCards(Player p, int count) throws Exception {
+        List<DestinationCard> drawn = new ArrayList<>();
         for (int i = 0; i < count; i++) {
-            drawn.add(drawDestinationCard(p)); // draw one card at a time via action
+            drawn.add(drawDestinationCard(p));
         }
         return drawn;
     }
 
     // --- Destination card finalisation ---
 
-    public void finalizeInitialDeal(player.Player player,
-                                    java.util.List<cards.DestinationCard> toDiscard) {
+    public void finalizeInitialDeal(Player player, List<DestinationCard> toDiscard) {
         discardDestinationCards(player, toDiscard);
         // no advanceTurn() — initial deal is not a player's turn
     }
 
-    public void finalizeDestinationDraw(player.Player player,
-                                        java.util.List<cards.DestinationCard> toDiscard) {
+    public void finalizeDestinationDraw(Player player, List<DestinationCard> toDiscard) {
         discardDestinationCards(player, toDiscard);
         advanceTurn();
     }
 
-    private void discardDestinationCards(player.Player player,
-                                         java.util.List<cards.DestinationCard> toDiscard) {
-        for (cards.DestinationCard card : toDiscard) {
+    private void discardDestinationCards(Player player, List<DestinationCard> toDiscard) {
+        for (DestinationCard card : toDiscard) {
             player.removeDestCard(card);
-            model.getDestinationDeck().addCard(card); // returned cards always go to bottom of deck
+            model.getDestinationDeck().addCard(card);
         }
     }
 
@@ -176,6 +154,10 @@ public class GameEngine {
         playerTurn();
     }
 
+    public int getCardsDrawnThisTurn() {
+        return cardsDrawnThisTurn;
+    }
+
     public int getCurrentPlayerIndex() {
         return model.getCurrentPlayerIndex();
     }
@@ -184,11 +166,11 @@ public class GameEngine {
         return model;
     }
 
-    public player.Player getCurrentPlayer() {
+    public Player getCurrentPlayer() {
         return model.getCurrentPlayer();
     }
 
-    public java.util.List<player.Player> getPlayers() {
+    public List<Player> getPlayers() {
         return model.getPlayers();
     }
 
@@ -196,19 +178,14 @@ public class GameEngine {
         return model.getCurrentPlayerName();
     }
 
-    public cards.TrainCardDeck getTrainCardDeck() {
+    public TrainCardDeck getTrainCardDeck() {
         return model.getTrainCardDeck();
     }
 
     // --- Game over condition ---
 
     private boolean checkGameOver() {
-        // Placeholder — teammates will wire in real Player train count
-        // TTR ends when a player has 2 or fewer trains left
-
-        Player currentPlayer = model.getCurrentPlayer();
-
-        return currentPlayer.getTrainCarPieces() <= 2;
+        return model.getCurrentPlayer().getTrainCarPieces() <= 2;
     }
 
     // --- Observer pattern ---

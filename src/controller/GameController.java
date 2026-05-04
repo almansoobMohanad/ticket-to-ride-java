@@ -3,14 +3,18 @@ package controller;
 import actions.CardSelectionStrategy;
 import actions.ClaimRoute;
 import actions.ColourRouteStrategy;
+import actions.DrawTrainFaceDownAction;
+import actions.DrawTrainFaceUpAction;
 import actions.GreyRouteStrategy;
 import cards.CardType;
+import cards.DestinationCard;
 import engine.GameEngine;
 import map.Route;
 import player.Player;
 import view.GameWindow;
 
 import javax.swing.*;
+import java.util.List;
 
 /**
  * Bridges user input from the view to the engine.
@@ -21,13 +25,16 @@ public class GameController implements GameListener {
     private final GameEngine engine;
     private final GameWindow view;
 
+    private final int INITIAL_TRAIN_CARD_SIZE = 4;
+    private final int INTITIAL_DESTINATION_CARD_SIZE = 3;
+
     public GameController(GameEngine engine, GameWindow view) {
         this.engine = engine;
         this.view   = view;
         this.engine.addListener(this);
     }
 
-    // --- controller.GameListener — called by engine after state changes ---
+    // --- GameListener — called by engine after state changes ---
 
     @Override
     public void onGameStarted() {
@@ -51,16 +58,15 @@ public class GameController implements GameListener {
     }
 
     /**
-     * Called once before the game starts
-     * to deal 3 destination cards to each player and 4 intiial train car cards
+     * Called once before the game starts to deal 3 destination cards to each player.
      */
     public void handleInitialDeal() {
         for (Player p : engine.getPlayers()) {
             try {
-                engine.dealInitialTrainCards(p, 4);
-                java.util.List<cards.DestinationCard> drawn = engine.drawDestinationCards(p, 3);
+                engine.dealInitialTrainCards(p, INITIAL_TRAIN_CARD_SIZE);
+                List<DestinationCard> drawn = engine.drawDestinationCards(p, INTITIAL_DESTINATION_CARD_SIZE);
                 if (!drawn.isEmpty()) {
-                    java.util.List<cards.DestinationCard> toDiscard = view.showDestinationCardDialog(drawn, 2);
+                    List<DestinationCard> toDiscard = view.showDestinationCardDialog(drawn, 2);
                     engine.finalizeInitialDeal(p, toDiscard);
                 }
             } catch (Exception e) {
@@ -77,34 +83,32 @@ public class GameController implements GameListener {
         JOptionPane.showMessageDialog(null, "Click a route to claim it.");
         view.applyClaimRouteMode();
     }
+
     public void onDrawTicketButtonPressed() {
-        view.enableCardDrawing(); // disable action buttons while dialog is shown
+        view.enableCardDrawing();
         Player current = engine.getCurrentPlayer();
         try {
-            // draw 3 destination cards for the current player
-            java.util.List<cards.DestinationCard> drawn = engine.drawDestinationCards(current, 3);
+            List<DestinationCard> drawn = engine.drawDestinationCards(current, 3);
             if (drawn.isEmpty()) {
                 JOptionPane.showMessageDialog(null, "No destination cards remaining.", "Empty Deck", JOptionPane.WARNING_MESSAGE);
                 return;
             }
-            // let player choose which to keep (must keep at least 1)
-            java.util.List<cards.DestinationCard> toDiscard = view.showDestinationCardDialog(drawn, 1);
-            // discard unwanted cards and advance turn
+            List<DestinationCard> toDiscard = view.showDestinationCardDialog(drawn, 1);
             engine.finalizeDestinationDraw(current, toDiscard);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
         }
     }
 
-
-
-
-
     public void onFaceUpCardClicked(int index) {
         try {
-            engine.drawFaceUpCard(index);
-            int drawn = engine.getCardsDrawnThisTurn();
-            if (drawn == 0) {
+            DrawTrainFaceUpAction action = new DrawTrainFaceUpAction(
+                    engine.getCurrentPlayer(),
+                    engine.getModel().getFaceUpPile(),
+                    index,
+                    engine.getCardsDrawnThisTurn() == 1);
+            engine.executeDrawFaceUp(action);
+            if (engine.getCardsDrawnThisTurn() == 0) {
                 view.resetTurnUI();
             } else {
                 view.setSecondDraw();
@@ -116,7 +120,10 @@ public class GameController implements GameListener {
 
     public void onDrawFromDeckClicked() {
         try {
-            engine.drawFaceDownCard();
+            DrawTrainFaceDownAction action = new DrawTrainFaceDownAction(
+                    engine.getCurrentPlayer(),
+                    engine.getModel().getTrainCardDeck());
+            engine.executeDrawFaceDown(action);
             if (engine.getCardsDrawnThisTurn() == 0) {
                 view.resetTurnUI();
             } else {
@@ -132,18 +139,16 @@ public class GameController implements GameListener {
             JOptionPane.showMessageDialog(null, "This route is already claimed.", "Invalid Move", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        CardSelectionStrategy strategy;
         Player current = engine.getCurrentPlayer();
         int distance = route.getDistance();
+        CardSelectionStrategy strategy;
 
         if (route.getColour().isWild()) {
-            java.util.List<CardType> affordableColours = GreyRouteStrategy.affordableColours(current, distance);
-
+            List<CardType> affordableColours = GreyRouteStrategy.affordableColours(current, distance);
             if (affordableColours.isEmpty()) {
                 JOptionPane.showMessageDialog(null, "You don't have enough cards to claim this grey route.", "Invalid Move", JOptionPane.WARNING_MESSAGE);
                 return;
             }
-
             Object chosen = JOptionPane.showInputDialog(null,
                     "Choose a colour to claim this grey route (length: " + distance + "):",
                     "Grey Route — Choose Colour", JOptionPane.QUESTION_MESSAGE,
