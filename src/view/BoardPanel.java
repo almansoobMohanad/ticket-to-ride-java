@@ -2,7 +2,6 @@ package view;
 import controller.GameController;
 import controller.GameListener;
 import map.City;
-import map.CityRepository;
 import map.Route;
 import model.GameModel;
 
@@ -45,10 +44,7 @@ public class BoardPanel extends JPanel implements GameListener {
     // Teammates expand this when they add the full map
 
     private void buildCityPositions() {
-        CityRepository cityRepo = CityRepository.getInstance();
-        Map<String, City> allCities = cityRepo.getAllCities();
-
-        for (City city : allCities.values()) {
+        for (City city : model.getCities()) {
             cityPositions.put(city.getName(), new Point(city.getXPosition(), city.getYPosition()));
         }
     }
