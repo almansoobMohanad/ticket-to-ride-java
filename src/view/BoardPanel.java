@@ -1,35 +1,41 @@
 package view;
+
 import controller.GameController;
 import controller.GameListener;
 import map.City;
 import map.Route;
 import model.GameModel;
+import view.handlers.MouseHandler;
+import view.renderers.CityRenderer;
+import view.renderers.RouteRenderer;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.*;
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
- * Renders the game map showing cities and routes.
- * Handles mouse clicks on routes and forwards them to GameController.
- * Implements GameListener to repaint when game state changes.
+ * Renders the game map and handles user interactions.
+ * Delegates drawing to specialized renderers.
  */
 public class BoardPanel extends JPanel implements GameListener {
 
     private final GameModel model;
     private GameController controller;
-
-    // Fixed pixel positions for each city on the board
     private final Map<String, Point> cityPositions = new HashMap<>();
-
-    // Currently highlighted route (hovered)
+    private final RouteRenderer routeRenderer;
+    private final CityRenderer cityRenderer;
+    private final MouseHandler mouseHandler;
+    
     private Route hoveredRoute = null;
-
     private boolean claimRouteMode = false;
 
     public BoardPanel(GameModel model) {
         this.model = model;
+        this.routeRenderer = new RouteRenderer(cityPositions);
+        this.cityRenderer = new CityRenderer(cityPositions);
+        this.mouseHandler = new MouseHandler(this);
+        
         setBackground(new Color(34, 85, 34));
         buildCityPositions();
         setupMouseListeners();
@@ -39,204 +45,53 @@ public class BoardPanel extends JPanel implements GameListener {
         this.controller = controller;
     }
 
-    // --- City positions on screen ---
-    // For now just two cities for testing
-    // Teammates expand this when they add the full map
-
     private void buildCityPositions() {
         for (City city : model.getCities()) {
             cityPositions.put(city.getName(), new Point(city.getXPosition(), city.getYPosition()));
         }
     }
 
-    // --- Mouse handling ---
-
     private void setupMouseListeners() {
-        addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                handleClick(e.getX(), e.getY());
-            }
-        });
-
-        addMouseMotionListener(new MouseMotionAdapter() {
-            @Override
-            public void mouseMoved(MouseEvent e) {
-                handleHover(e.getX(), e.getY());
-            }
-        });
+        addMouseListener(mouseHandler);
+        addMouseMotionListener(mouseHandler);
     }
-
-    private void handleClick(int x, int y) {
-        if (controller == null) return;
-        if (!claimRouteMode) return;
-        for (Route route : model.getRoutes()) {
-            if (isNearRoute(x, y, route)) {
-                claimRouteMode = false;
-                SwingUtilities.invokeLater(() -> controller.onRouteClicked(route));
-                return;
-            }
-        }
-    }
-
-    private void handleHover(int x, int y) {
-        Route found = null;
-        for (Route route : model.getRoutes()) {
-            if (isNearRoute(x, y, route)) {
-                found = route;
-                break;
-            }
-        }
-        if (found != hoveredRoute) {
-            hoveredRoute = found;
-            repaint();
-        }
-    }
-
-    // Checks if a click point is within 10px of a route line
-    private boolean isNearRoute(int x, int y, Route route) {
-        Point a = cityPositions.get(route.getCityA().getName());
-        Point b = cityPositions.get(route.getCityB().getName());
-        if (a == null || b == null) return false;
-
-        // Distance from point to line segment
-        double dist = pointToLineDistance(x, y, a.x, a.y, b.x, b.y);
-        return dist < 10;
-    }
-
-    private double pointToLineDistance(int px, int py,
-                                       int x1, int y1,
-                                       int x2, int y2) {
-        double dx = x2 - x1;
-        double dy = y2 - y1;
-        double lenSq = dx * dx + dy * dy;
-        double t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
-        t = Math.max(0, Math.min(1, t));
-        double nearX = x1 + t * dx;
-        double nearY = y1 + t * dy;
-        double distX = px - nearX;
-        double distY = py - nearY;
-        return Math.sqrt(distX * distX + distY * distY);
-    }
-
-    // --- Painting ---
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
-        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
-                RenderingHints.VALUE_ANTIALIAS_ON);
-        drawRoutes(g2d);
-        drawCities(g2d);
-    }
-
-    private void drawRoutes(Graphics2D g2d) {
-        for (Route route : model.getRoutes()) {
-            drawSingleRoute(g2d, route);
-        }
-    }
-
-    private void drawSingleRoute(Graphics2D g2d, Route route) {
-        Point a = cityPositions.get(route.getCityA().getName());
-        Point b = cityPositions.get(route.getCityB().getName());
-        if (a == null || b == null) return;
-
-        // Claimed routes show owner colour, unclaimed show route colour
-        Color routeColor = route.isClaimed()
-                ? route.getPlayerClaim().getPlayerColour().getColor().toAwtColor()
-                : route.getColour().getColor().toAwtColor();
-
-        // Highlight hovered route
-        if (route == hoveredRoute && !route.isClaimed()) {
-            routeColor = routeColor.brighter();
-        }
-
-        if (route.isClaimed()) {
-            drawClaimedRoute(g2d, a.x, a.y, b.x, b.y, routeColor);
-        } else {
-            g2d.setColor(routeColor);
-            g2d.setStroke(new BasicStroke(12, BasicStroke.CAP_ROUND,
-                    BasicStroke.JOIN_ROUND));
-            g2d.drawLine(a.x, a.y, b.x, b.y);
-            drawSegments(g2d, a, b, route.getDistance(), routeColor);
-        }
-    }
-
-    private void drawClaimedRoute(Graphics2D g2d, int x1, int y1, int x2, int y2, Color color) {
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g2d.setColor(color);
+        
+        routeRenderer.drawRoutes(g2d, model.getRoutes(), hoveredRoute);
+        cityRenderer.drawCities(g2d);
+    }
 
-        double dx = x2 - x1;
-        double dy = y2 - y1;
-        double length = Math.sqrt(dx * dx + dy * dy);
-
-        double ux = -dy / length;
-        double uy = dx / length;
-
-        int railWidth = 6;
-        int rungSpacing = 10;
-
-        g2d.setStroke(new BasicStroke(2));
-        g2d.drawLine((int)(x1 + ux * railWidth), (int)(y1 + uy * railWidth),
-                     (int)(x2 + ux * railWidth), (int)(y2 + uy * railWidth));
-        g2d.drawLine((int)(x1 - ux * railWidth), (int)(y1 - uy * railWidth),
-                     (int)(x2 - ux * railWidth), (int)(y2 - uy * railWidth));
-
-        for (double i = 0; i <= length; i += rungSpacing) {
-            double t = i / length;
-            int currX = (int)(x1 + t * dx);
-            int currY = (int)(y1 + t * dy);
-
-            g2d.drawLine((int)(currX + ux * railWidth), (int)(currY + uy * railWidth),
-                         (int)(currX - ux * railWidth), (int)(currY - uy * railWidth));
+    // Delegate to mouse handler
+    public void handleRouteClick(Route route) {
+        if (controller != null && claimRouteMode) {
+            claimRouteMode = false;
+            SwingUtilities.invokeLater(() -> controller.onRouteClicked(route));
         }
     }
 
-    private void drawSegments(Graphics2D g2d, Point a, Point b,
-                              int count, Color color) {
-        for (int i = 0; i < count; i++) {
-            double t1 = (double) i / count;
-            double t2 = (double)(i + 1) / count;
-
-            int x1 = (int)(a.x + t1 * (b.x - a.x));
-            int y1 = (int)(a.y + t1 * (b.y - a.y));
-            int x2 = (int)(a.x + t2 * (b.x - a.x));
-            int y2 = (int)(a.y + t2 * (b.y - a.y));
-
-            // Draw a small circle at each segment midpoint
-            int mx = (x1 + x2) / 2;
-            int my = (y1 + y2) / 2;
-
-            g2d.setColor(color.darker());
-            g2d.fillOval(mx - 8, my - 8, 16, 16);
-            g2d.setColor(color);
-            g2d.fillOval(mx - 6, my - 6, 12, 12);
+    public void handleRouteHover(Route route) {
+        if (route != hoveredRoute) {
+            hoveredRoute = route;
+            repaint();
         }
     }
 
-    private void drawCities(Graphics2D g2d) {
-        for (Map.Entry<String, Point> entry : cityPositions.entrySet()) {
-            String name = entry.getKey();
-            Point  pos  = entry.getValue();
-
-            // City dot
-            g2d.setColor(Color.WHITE);
-            g2d.fillOval(pos.x - 10, pos.y - 10, 20, 20);
-            g2d.setColor(Color.BLACK);
-            g2d.setStroke(new BasicStroke(2));
-            g2d.drawOval(pos.x - 10, pos.y - 10, 20, 20);
-
-            // City name
-            g2d.setColor(Color.WHITE);
-            g2d.setFont(new Font("Arial", Font.BOLD, 13));
-            g2d.drawString(name, pos.x - 15, pos.y - 15);
-        }
-    }
-
-    // To call by GameController
-    public void applyClaimRouteMode(){
+    public void applyClaimRouteMode() {
         claimRouteMode = true;
+    }
+
+    // Provide access for separate classes
+    public GameModel getModel() {
+        return model;
+    }
+
+    public Map<String, Point> getCityPositions() {
+        return cityPositions;
     }
 
     // --- GameListener ---
