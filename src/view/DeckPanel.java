@@ -4,6 +4,8 @@ import cards.TrainCard;
 import controller.GameController;
 import controller.GameListener;
 import model.GameModel;
+import view.handlers.DeckMouseHandler;
+import view.renderers.TrainCardRenderer;
 
 import javax.swing.*;
 import java.awt.*;
@@ -25,6 +27,9 @@ public class DeckPanel extends JPanel implements GameListener {
     private final JPanel[] faceUpSlots = new JPanel[5];
     private JButton deckButton;
 
+    private final TrainCardRenderer renderer = new TrainCardRenderer();
+    private DeckMouseHandler mouseHandler;
+
     public DeckPanel(GameModel model) {
         this.model = model;
         setBackground(new Color(45, 25, 8));
@@ -35,6 +40,7 @@ public class DeckPanel extends JPanel implements GameListener {
 
     public void setController(GameController controller) {
         this.controller = controller;
+        this.mouseHandler = new DeckMouseHandler(controller);
     }
 
     // --- UI construction ---
@@ -54,8 +60,7 @@ public class DeckPanel extends JPanel implements GameListener {
             final int idx = i;
             faceUpSlots[i].addMouseListener(new MouseAdapter() {
                 @Override public void mouseClicked(MouseEvent e) {
-                    if (interactive && controller != null)
-                        controller.onFaceUpCardClicked(idx);
+                    mouseHandler.handleFaceUpCardClick(idx, interactive);
                 }
             });
         }
@@ -68,9 +73,7 @@ public class DeckPanel extends JPanel implements GameListener {
         deckButton.setFocusPainted(false);
         deckButton.setBorderPainted(false);
         deckButton.setEnabled(false);
-        deckButton.addActionListener(e -> {
-            if (controller != null) controller.onDrawFromDeckClicked();
-        });
+        deckButton.addActionListener(e -> mouseHandler.handleDrawFromDeckClick());
         row.add(deckButton);
 
         add(row, BorderLayout.CENTER);
@@ -80,8 +83,6 @@ public class DeckPanel extends JPanel implements GameListener {
     private JPanel buildEmptySlot() {
         JPanel slot = new JPanel(new BorderLayout());
         slot.setPreferredSize(new Dimension(60, 90));
-        slot.setBackground(Color.DARK_GRAY);
-        slot.setBorder(BorderFactory.createLineBorder(Color.WHITE, 1));
         slot.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         return slot;
     }
@@ -101,39 +102,12 @@ public class DeckPanel extends JPanel implements GameListener {
         TrainCard[] faceUp = model.getFaceUpPile().getFaceUpCards();
         for (int i = 0; i < 5; i++) {
             TrainCard card = (i < faceUp.length) ? faceUp[i] : null;
-            renderSlot(faceUpSlots[i], card);
+            renderer.renderSlot(faceUpSlots[i], card, interactive, secondDraw);
         }
         revalidate();
         repaint();
     }
 
-    private void renderSlot(JPanel slot, TrainCard card) {
-        slot.removeAll();
-        if (card == null) {
-            slot.setBackground(Color.DARK_GRAY);
-            slot.setBorder(BorderFactory.createLineBorder(Color.WHITE, 1));
-            JLabel lbl = new JLabel("Empty", SwingConstants.CENTER);
-            lbl.setForeground(Color.GRAY);
-            lbl.setFont(new Font("Arial", Font.PLAIN, 9));
-            slot.add(lbl, BorderLayout.CENTER);
-        } else {
-            boolean isLoco    = card.getType().isLocomotive();
-            boolean dimmed    = secondDraw && isLoco;
-            Color   baseColor = card.getType().getColor().toAwtColor();
-
-            slot.setBackground(dimmed ? Color.DARK_GRAY : baseColor);
-            slot.setBorder(interactive && !dimmed
-                    ? BorderFactory.createLineBorder(Color.YELLOW, 2)
-                    : BorderFactory.createLineBorder(Color.WHITE, 1));
-
-            JLabel lbl = new JLabel(card.getType().getName(), SwingConstants.CENTER);
-            lbl.setForeground(dimmed ? Color.GRAY : Color.WHITE);
-            lbl.setFont(new Font("Arial", Font.BOLD, 9));
-            slot.add(lbl, BorderLayout.CENTER);
-        }
-        slot.revalidate();
-        slot.repaint();
-    }
 
     // --- GameListener ---
 

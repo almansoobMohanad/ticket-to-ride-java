@@ -4,6 +4,8 @@ import controller.GameController;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Contains the action buttons a player can use during their turn.
@@ -11,11 +13,8 @@ import java.awt.*;
  */
 public class ActionPanel extends JPanel {
 
+    private final Map<String, JButton> buttons = new HashMap<>();
     private GameController controller;
-
-    private JButton drawCardBtn;
-    private JButton claimRouteBtn;
-    private JButton drawTicketBtn;
 
     public ActionPanel() {
         setPreferredSize(new Dimension(200, 150));
@@ -30,28 +29,38 @@ public class ActionPanel extends JPanel {
     }
 
     private void buildButtons() {
-        drawCardBtn   = buildButton("Draw Card",   new Color(50, 100, 180));
-        claimRouteBtn = buildButton("Claim Route", new Color(180, 60, 60));
-        drawTicketBtn = buildButton("Draw Tickets",new Color(60, 150, 80));
-
-        drawCardBtn.addActionListener(e -> {
-            if (controller != null) controller.onDrawCardButtonPressed();
-        });
-
-        claimRouteBtn.addActionListener(e -> {
-            if (controller != null) controller.onClaimRouteButtonPressed();
-        });
-
-        drawTicketBtn.addActionListener(e -> {
-            if (controller != null) controller.onDrawTicketButtonPressed();
-        });
-
-        add(drawCardBtn);
-        add(claimRouteBtn);
-        add(drawTicketBtn);
+        addButton("Draw Card", new Color(50, 100, 180), "drawCard");
+        addButton("Claim Route", new Color(180, 60, 60), "claimRoute");
+        addButton("Draw Tickets", new Color(60, 150, 80), "drawTicket");
     }
 
-    private JButton buildButton(String text, Color color) {
+    /**
+     * Add a button with action routing.
+     */
+    private void addButton(String label, Color color, String actionName) {
+        JButton btn = createButton(label, color);
+        btn.addActionListener(e -> handleAction(actionName));
+        buttons.put(actionName, btn);
+        add(btn);
+    }
+
+    /**
+     * Route button clicks to controller methods.
+     */
+    private void handleAction(String actionName) {
+        if (controller == null) return;
+
+        switch (actionName) {
+            case "drawCard" -> controller.onDrawCardButtonPressed();
+            case "claimRoute" -> controller.onClaimRouteButtonPressed();
+            case "drawTicket" -> controller.onDrawTicketButtonPressed();
+        }
+    }
+
+    /**
+     * Create styled button.
+     */
+    private JButton createButton(String text, Color color) {
         JButton btn = new JButton(text);
         btn.setBackground(color);
         btn.setForeground(Color.WHITE);
@@ -63,12 +72,15 @@ public class ActionPanel extends JPanel {
     }
 
     public void setAllEnabled(boolean enabled) {
-        drawCardBtn.setEnabled(enabled);
-        claimRouteBtn.setEnabled(enabled);
-        drawTicketBtn.setEnabled(enabled);
+        buttons.values().forEach(btn -> btn.setEnabled(enabled));
     }
 
-    public void setDrawCardEnabled(boolean enabled)   { drawCardBtn.setEnabled(enabled); }
-    public void setClaimRouteEnabled(boolean enabled) { claimRouteBtn.setEnabled(enabled); }
-    public void setDrawTicketEnabled(boolean enabled) { drawTicketBtn.setEnabled(enabled); }
+    public void setButtonEnabled(String actionName, boolean enabled) {
+        JButton btn = buttons.get(actionName);
+        if (btn != null) btn.setEnabled(enabled);
+    }
+
+    public void setDrawCardEnabled(boolean enabled) { setButtonEnabled("drawCard", enabled); }
+    public void setClaimRouteEnabled(boolean enabled) { setButtonEnabled("claimRoute", enabled); }
+    public void setDrawTicketEnabled(boolean enabled) { setButtonEnabled("drawTicket", enabled); }
 }

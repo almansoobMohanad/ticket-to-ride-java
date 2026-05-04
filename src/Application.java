@@ -1,5 +1,9 @@
+import cards.DestinationCardProvider;
+import cards.LondonDestinationCards;
 import controller.GameController;
 import engine.GameEngine;
+import map.GameMap;
+import map.LondonGameMap;
 import model.GameModel;
 import view.GameWindow;
 
@@ -15,7 +19,9 @@ import javax.swing.*;
 public class Application {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            GameModel model       = new GameModel();
+            GameMap londonMap = new LondonGameMap();
+            DestinationCardProvider londonDeck = new LondonDestinationCards();
+            GameModel model       = new GameModel(londonMap, londonDeck);
             GameEngine engine     = new GameEngine(model);
             GameWindow window     = new GameWindow(engine);
             GameController controller = new GameController(engine, window);
