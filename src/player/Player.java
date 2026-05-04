@@ -4,6 +4,10 @@ import cards.DestinationCard;
 import cards.TrainCard;
 import java.util.ArrayList;
 
+/**
+ * Represents a player in the game, including their hand, destination cards,
+ * score, remaining train pieces, and player colour.
+ */
 public class Player {
     private int trainCarPieces;
     private int playerNo;
@@ -12,6 +16,13 @@ public class Player {
     private int score;
     private PlayerColor playerColour;
 
+
+    /**
+     * Constructs a player with an initial supply of train cars and an empty hand.
+     *
+     * @param playerNo the player number
+     * @param playerColour the colour assigned to this player
+     */
     public Player(int playerNo, PlayerColor playerColour) {
         this.playerNo = playerNo;
         this.playerColour = playerColour;
@@ -21,53 +32,111 @@ public class Player {
         this.destCards = new ArrayList<>();
     }
 
-    // getter methods for player attributes
+    /**
+     * Returns the number of train car pieces remaining for the player.
+     *
+     * @return the remaining train cars
+     */
     public int getTrainCarPieces() {
         return trainCarPieces;
     }
 
+    /**
+     * Returns the player number.
+     *
+     * @return the player identifier
+     */
     public int getPlayerNo() {
         return playerNo;
     }
 
+    /**
+     * Returns the train cards currently held by the player.
+     *
+     * @return the player's train card hand
+     */
     public ArrayList<TrainCard> getTrainCards() {
         return trainCards;
     }
 
+    /**
+     * Returns the destination cards currently held by the player.
+     *
+     * @return the player's destination cards
+     */
     public ArrayList<DestinationCard> getDestCards() {
         return destCards;
     }
 
+    /**
+     * Returns the player's current score.
+     *
+     * @return the player's score
+     */
     public int getScore() {
         return score;
     }
 
+    /**
+     * Returns the player's assigned colour.
+     *
+     * @return the player colour
+     */
     public PlayerColor getPlayerColour() {
         return playerColour;
     }
 
-    // methods to update player attributes
+    /**
+     * Adds a train card to the player's hand.
+     *
+     * @param card the train card to add
+     */
     public void addTrainCard(TrainCard card) {
         trainCards.add(card);
     }
 
+    /**
+     * Adds a destination card to the player's hand.
+     *
+     * @param card the destination card to add
+     */
     public void addDestCard(DestinationCard card) {
         destCards.add(card);
     }
 
+    /**
+     * Updates the player's score by adding the specified points.
+     *
+     * @param points the points to add to the player's score
+     */
     public void updateScore(int points) {
         score += points;
     }
 
+    /**
+     * Removes a train card from the player's hand.
+     *
+     * @param card the train card to remove
+     */
     public void removeTrainCard(TrainCard card) {
         trainCards.remove(card);
     }
 
+    /**
+     * Removes a destination card from the player's hand.
+     *
+     * @param card the destination card to remove
+     */
     public void removeDestCard(DestinationCard card) {
         destCards.remove(card);
     }
 
+    /**
+     * Reduces the player's available train car pieces by the given amount.
+     *
+     * @param amount the number of train cars to remove
+     */
     public void updateTrainCarPieces(int amount) {
         trainCarPieces -= amount;
     }
-}
+} 
