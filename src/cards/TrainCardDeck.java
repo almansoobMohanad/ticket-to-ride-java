@@ -1,26 +1,23 @@
 package cards;
 
+
 public class TrainCardDeck extends Deck<TrainCard> {
 
-    public TrainCardDeck(int totalCardNum) {
-        super(totalCardNum); // Total number of train cards in the deck
+    private static final int COLOUR_CARD_COUNT     = 12;
+    private static final int LOCOMOTIVE_CARD_COUNT = 14;
+    private static final int DECK_SIZE             = 110; // 8 colours × 12 + 14 locomotives
+
+    public TrainCardDeck() {
+        super(DECK_SIZE);
         initializeDeck();
         shuffleDeck();
     }
 
     private void initializeDeck() {
-
         for (CardType type : CardType.getAllCardTypes()) {
-            if (type.isLocomotive()) {
-                // Add 14 locomotive cards
-                for (int i = 0; i < 14; i++) {
-                    addCard(new TrainCard(type));
-                }
-            } else {
-                // Add 12 of each colour card
-                for (int i = 0; i < 12; i++) {
-                    addCard(new TrainCard(type));
-                }
+            int count = type.isLocomotive() ? LOCOMOTIVE_CARD_COUNT : COLOUR_CARD_COUNT;
+            for (int i = 0; i < count; i++) {
+                addCard(new TrainCard(type));
             }
         }
     }
