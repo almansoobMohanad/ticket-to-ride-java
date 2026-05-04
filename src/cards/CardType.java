@@ -11,15 +11,13 @@ public final class CardType {
     public static final CardType ORANGE     = new CardType("ORANGE",     new ColorValue(255, 165, 0),   false);
     public static final CardType BLUE       = new CardType("BLUE",       new ColorValue(0, 0, 255),     false);
     public static final CardType PINK       = new CardType("PINK",       new ColorValue(255, 192, 203), false);
-    public static final CardType WHITE      = new CardType("WHITE",      new ColorValue(255, 255, 255), false);
     public static final CardType YELLOW     = new CardType("YELLOW",     new ColorValue(255, 255, 0),   false);
-    public static final CardType RED        = new CardType("RED",        new ColorValue(255, 0, 0),     false);
     public static final CardType BLACK      = new CardType("BLACK",      new ColorValue(0, 0, 0),       false);
     public static final CardType GREEN      = new CardType("GREEN",      new ColorValue(0, 128, 0),     false);
     public static final CardType LOCOMOTIVE = new CardType("LOCOMOTIVE", new ColorValue(128, 128, 128), true);
 
     private static final CardType[] ALL_TYPES = {
-            ORANGE, BLUE, PINK, WHITE, YELLOW, RED, BLACK, GREEN, LOCOMOTIVE
+            ORANGE, BLUE, PINK, YELLOW, BLACK, GREEN, LOCOMOTIVE
     };
 
 

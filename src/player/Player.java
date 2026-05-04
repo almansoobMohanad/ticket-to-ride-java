@@ -16,6 +16,8 @@ public class Player {
     private int score;
     private PlayerColor playerColour;
 
+    private final int MAX_CARS = 17;
+
 
     /**
      * Constructs a player with an initial supply of train cars and an empty hand.
@@ -26,7 +28,7 @@ public class Player {
     public Player(int playerNo, PlayerColor playerColour) {
         this.playerNo = playerNo;
         this.playerColour = playerColour;
-        this.trainCarPieces = 45; // Assuming each player starts with 45 train car pieces
+        this.trainCarPieces = MAX_CARS; // Assuming each player starts with 45 train car pieces
         this.score = 0; // Initial score
         this.trainCards = new ArrayList<>();
         this.destCards = new ArrayList<>();

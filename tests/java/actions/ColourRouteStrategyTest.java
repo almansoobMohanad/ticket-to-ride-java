@@ -17,48 +17,48 @@ import static org.junit.jupiter.api.Assertions.*;
 class ColourRouteStrategyTest {
 
     private Player player;
-    private Route redRoute;
+    private Route orangeRoute;
     private ColourRouteStrategy strategy;
 
     @BeforeEach
     void setUp() {
-        player = new Player(1, PlayerColor.RED);
-        redRoute = new Route(new City("A", 0, 0), new City("B", 0, 0), RouteColour.RED, 3);
+        player = new Player(1, PlayerColor.BLUE);
+        orangeRoute = new Route(new City("A", 0, 0), new City("B", 0, 0), RouteColour.ORANGE, 3);
         strategy = new ColourRouteStrategy();
     }
 
     @Test
     void selectCards_returnsExactMatchingColourCards() throws Exception {
-        player.addTrainCard(new TrainCard(CardType.RED));
-        player.addTrainCard(new TrainCard(CardType.RED));
-        player.addTrainCard(new TrainCard(CardType.RED));
+        player.addTrainCard(new TrainCard(CardType.ORANGE));
+        player.addTrainCard(new TrainCard(CardType.ORANGE));
+        player.addTrainCard(new TrainCard(CardType.ORANGE));
 
-        List<TrainCard> selected = strategy.selectCards(player, redRoute);
+        List<TrainCard> selected = strategy.selectCards(player, orangeRoute);
 
         assertEquals(3, selected.size());
-        assertTrue(selected.stream().allMatch(c -> c.getType().equals(CardType.RED)));
+        assertTrue(selected.stream().allMatch(c -> c.getType().equals(CardType.ORANGE)));
     }
 
     @Test
     void selectCards_fillsRemainingWithLocomotives() throws Exception {
-        player.addTrainCard(new TrainCard(CardType.RED));
-        player.addTrainCard(new TrainCard(CardType.RED));
+        player.addTrainCard(new TrainCard(CardType.ORANGE));
+        player.addTrainCard(new TrainCard(CardType.ORANGE));
         player.addTrainCard(new TrainCard(CardType.LOCOMOTIVE));
 
-        List<TrainCard> selected = strategy.selectCards(player, redRoute);
+        List<TrainCard> selected = strategy.selectCards(player, orangeRoute);
 
         assertEquals(3, selected.size());
-        long redCount  = selected.stream().filter(c -> c.getType().equals(CardType.RED)).count();
-        long locoCount = selected.stream().filter(c -> c.getType().isLocomotive()).count();
-        assertEquals(2, redCount);
+        long orangeCount = selected.stream().filter(c -> c.getType().equals(CardType.ORANGE)).count();
+        long locoCount   = selected.stream().filter(c -> c.getType().isLocomotive()).count();
+        assertEquals(2, orangeCount);
         assertEquals(1, locoCount);
     }
 
     @Test
     void selectCards_throwsWhenInsufficientCards() {
-        player.addTrainCard(new TrainCard(CardType.RED));
-        // Only 1 RED card for a distance-3 route
-        assertThrows(Exception.class, () -> strategy.selectCards(player, redRoute));
+        player.addTrainCard(new TrainCard(CardType.ORANGE));
+        // Only 1 ORANGE card for a distance-3 route
+        assertThrows(Exception.class, () -> strategy.selectCards(player, orangeRoute));
     }
 
     @Test
@@ -66,14 +66,14 @@ class ColourRouteStrategyTest {
         player.addTrainCard(new TrainCard(CardType.BLUE));
         player.addTrainCard(new TrainCard(CardType.BLUE));
         player.addTrainCard(new TrainCard(CardType.BLUE));
-        // No RED cards, no locomotives
-        assertThrows(Exception.class, () -> strategy.selectCards(player, redRoute));
+        // No ORANGE cards, no locomotives
+        assertThrows(Exception.class, () -> strategy.selectCards(player, orangeRoute));
     }
 
     @Test
     void selectCards_returnsCorrectCountForDistance1Route() throws Exception {
-        Route shortRoute = new Route(new City("A", 0, 0), new City("B", 0, 0), RouteColour.RED, 1);
-        player.addTrainCard(new TrainCard(CardType.RED));
+        Route shortRoute = new Route(new City("A", 0, 0), new City("B", 0, 0), RouteColour.ORANGE, 1);
+        player.addTrainCard(new TrainCard(CardType.ORANGE));
 
         List<TrainCard> selected = strategy.selectCards(player, shortRoute);
         assertEquals(1, selected.size());
