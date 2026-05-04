@@ -2,8 +2,16 @@ package map;
 
 import java.util.List;
 
+/**
+ * Concrete game map for the London-themed ticket-to-ride layout.
+ */
 public class LondonGameMap extends GameMap {
 
+    /**
+     * Initializes the London cities used in the game.
+     *
+     * @return the list of London cities
+     */
     @Override
     protected List<City> initializeCities() {
         return List.of(
@@ -25,6 +33,12 @@ public class LondonGameMap extends GameMap {
         );
     }
 
+    /**
+     * Initializes the London routes used in the game.
+     *
+     * @param repo the city repository used to resolve named cities
+     * @return the list of London routes
+     */
     @Override
     protected List<Route> initializeRoutes(CityRepository repo) {
         City hydePark         = repo.getCityByName("Hyde Park");

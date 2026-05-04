@@ -28,6 +28,12 @@ public class GameController implements GameListener {
     private final int INITIAL_TRAIN_CARD_SIZE = 4;
     private final int INTITIAL_DESTINATION_CARD_SIZE = 3;
 
+    /**
+     * Constructs a game controller with the provided engine and view.
+     *
+     * @param engine the game engine that manages game state and rules
+     * @param view the view that presents the game UI and receives player actions
+     */
     public GameController(GameEngine engine, GameWindow view) {
         this.engine = engine;
         this.view   = view;
@@ -36,29 +42,42 @@ public class GameController implements GameListener {
 
     // --- GameListener — called by engine after state changes ---
 
+    /**
+     * Called when the game starts and triggers a UI refresh.
+     */
     @Override
     public void onGameStarted() {
         view.refresh();
     }
 
+    /**
+     * Called after a move is made and triggers a UI refresh.
+     */
     @Override
     public void onMoveMade() {
         view.refresh();
     }
 
+    /**
+     * Called when the current turn changes, resets the turn UI, and refreshes the view.
+     */
     @Override
     public void onTurnChanged() {
         view.refresh();
         view.resetTurnUI();
     }
 
+    /**
+     * Called when the game ends, showing the game over dialog.
+     */
     @Override
     public void onGameOver() {
         view.showGameOver(engine.getCurrentPlayerName());
     }
 
     /**
-     * Called once before the game starts to deal 3 destination cards to each player.
+     * Performs the initial deal of train cards and destination cards for every player.
+     * The player chooses which destination cards to keep and which to discard.
      */
     public void handleInitialDeal() {
         for (Player p : engine.getPlayers()) {
@@ -75,15 +94,25 @@ public class GameController implements GameListener {
         }
     }
 
+    /**
+     * Enables the card drawing mode in the view.
+     */
     public void onDrawCardButtonPressed() {
         view.enableCardDrawing();
     }
 
+    /**
+     * Puts the UI into claim-route mode and notifies the player how to claim a route.
+     */
     public void onClaimRouteButtonPressed() {
         JOptionPane.showMessageDialog(null, "Click a route to claim it.");
         view.applyClaimRouteMode();
     }
 
+    /**
+     * Handles the draw destination ticket action for the current player.
+     * The player chooses one destination to keep and discards the rest.
+     */
     public void onDrawTicketButtonPressed() {
         view.enableCardDrawing();
         Player current = engine.getCurrentPlayer();
@@ -100,6 +129,12 @@ public class GameController implements GameListener {
         }
     }
 
+    /**
+     * Attempts to draw a face-up train card at the specified index.
+     * If the draw completes the player's turn, it updates the UI accordingly.
+     *
+     * @param index the index of the face-up card to draw
+     */
     public void onFaceUpCardClicked(int index) {
         try {
             DrawTrainFaceUpAction action = new DrawTrainFaceUpAction(
@@ -118,6 +153,9 @@ public class GameController implements GameListener {
         }
     }
 
+    /**
+     * Attempts to draw a face-down train card from the deck.
+     */
     public void onDrawFromDeckClicked() {
         try {
             DrawTrainFaceDownAction action = new DrawTrainFaceDownAction(
@@ -134,6 +172,12 @@ public class GameController implements GameListener {
         }
     }
 
+    /**
+     * Handles the route claim action when the user clicks a route on the map.
+     * It validates the route state, selects the appropriate strategy, and executes the claim.
+     *
+     * @param route the route selected by the player
+     */
     public void onRouteClicked(Route route) {
         if (route.isClaimed()) {
             JOptionPane.showMessageDialog(null, "This route is already claimed.", "Invalid Move", JOptionPane.WARNING_MESSAGE);

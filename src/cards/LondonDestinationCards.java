@@ -5,8 +5,18 @@ import map.CityRepository;
 
 import java.util.List;
 
+/**
+ * Destination card provider for the London game map.
+ * It creates the hard-coded London destination tickets from the repository.
+ */
 public class LondonDestinationCards implements DestinationCardProvider {
 
+    /**
+     * Creates the set of London destination cards using the provided city repository.
+     *
+     * @param repo the repository used to resolve city names to city instances
+     * @return the list of predefined London destination cards
+     */
     @Override
     public List<DestinationCard> create(CityRepository repo) {
         City hydePark         = repo.getCityByName("Hyde Park");
@@ -40,4 +50,4 @@ public class LondonDestinationCards implements DestinationCardProvider {
             new DestinationCard(britishMuseum,    elephantCastle,    8)
         );
     }
-}
+} 
