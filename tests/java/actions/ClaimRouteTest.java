@@ -21,14 +21,14 @@ class ClaimRouteTest {
 
     @BeforeEach
     void setUp() {
-        player = new Player(1, PlayerColor.RED);
+        player = new Player(1, PlayerColor.BLUE);
         City cityA = new City("A", 0, 0);
         City cityB = new City("B", 100, 0);
-        route = new Route(cityA, cityB, RouteColour.RED, 2);
+        route = new Route(cityA, cityB, RouteColour.ORANGE, 2);
         deck = new TrainCardDeck();
 
-        player.addTrainCard(new TrainCard(CardType.RED));
-        player.addTrainCard(new TrainCard(CardType.RED));
+        player.addTrainCard(new TrainCard(CardType.ORANGE));
+        player.addTrainCard(new TrainCard(CardType.ORANGE));
     }
 
     @Test
@@ -78,14 +78,12 @@ class ClaimRouteTest {
 
     @Test
     void setStrategy_changesStrategyUsedOnExecute() throws Exception {
-        // Give player only locomotives (no RED cards)
         player.getTrainCards().clear();
         player.addTrainCard(new TrainCard(CardType.LOCOMOTIVE));
         player.addTrainCard(new TrainCard(CardType.LOCOMOTIVE));
 
         Route greyRoute = new Route(new City("X", 0, 0), new City("Y", 0, 0), RouteColour.GREY, 2);
         ClaimRoute action = new ClaimRoute(player, greyRoute, new GreyRouteStrategy(CardType.LOCOMOTIVE), deck);
-        // Locomotives count as wild — grey route can be claimed with them
         assertDoesNotThrow(action::execute);
     }
 }

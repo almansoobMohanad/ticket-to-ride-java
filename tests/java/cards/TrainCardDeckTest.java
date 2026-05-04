@@ -18,28 +18,28 @@ class TrainCardDeckTest {
     }
 
     @Test
-    void deck_initializes110Cards() throws Exception {
-        List<TrainCard> drawn = drawAll(110);
-        assertEquals(110, drawn.size());
+    void deck_initializes44Cards() throws Exception {
+        List<TrainCard> drawn = drawAll(44);
+        assertEquals(44, drawn.size());
         assertNull(deck.drawCardFromDeck()); // deck now empty
     }
 
     @Test
-    void deck_contains12OfEachColourCard() throws Exception {
-        List<TrainCard> all = drawAll(110);
+    void deck_contains6OfEachColourCard() throws Exception {
+        List<TrainCard> all = drawAll(44);
         for (CardType type : CardType.getAllCardTypes()) {
             if (!type.isLocomotive()) {
                 long count = all.stream().filter(c -> c.getType().equals(type)).count();
-                assertEquals(12, count, "Expected 12 " + type.getName() + "cards");
+                assertEquals(6, count, "Expected 6 " + type.getName() + " cards");
             }
         }
     }
 
     @Test
-    void deck_contains14Locomotives() throws Exception {
-        List<TrainCard> all = drawAll(110);
+    void deck_contains8Locomotives() throws Exception {
+        List<TrainCard> all = drawAll(44);
         long count = all.stream().filter(c -> c.getType().isLocomotive()).count();
-        assertEquals(14, count);
+        assertEquals(8, count);
     }
 
     @Test
@@ -49,13 +49,13 @@ class TrainCardDeckTest {
 
     @Test
     void drawCardFromDeck_returnsNullWhenDeckAndDiscardEmpty() throws Exception {
-        drawAll(110); // exhaust deck, discard pile stays empty
+        drawAll(44); // exhaust deck, discard pile stays empty
         assertNull(deck.drawCardFromDeck());
     }
 
     @Test
     void drawCardFromDeck_reshufflesDiscardPileWhenDeckEmpty() throws Exception {
-        List<TrainCard> drawn = drawAll(110);
+        List<TrainCard> drawn = drawAll(44);
         for (TrainCard card : drawn) deck.discardCard(card);
 
         // Deck was empty — drawing should trigger reshuffle from discard pile
@@ -66,7 +66,7 @@ class TrainCardDeckTest {
     void discardCard_allowsCardToBeRedrawnAfterReshuffle() throws Exception {
         TrainCard card = deck.drawCardFromDeck();
         deck.discardCard(card);
-        drawAll(109); // draw remaining 109 cards, leaving discard with 1
+        drawAll(43); // draw remaining 43 cards, leaving discard with 1
         // Now deck is empty, discard has 1 card — next draw should reshuffle
         assertNotNull(deck.drawCardFromDeck());
     }

@@ -1,15 +1,14 @@
 package cards;
 
-
 /**
  * Standard train card deck containing coloured cards and locomotives.
  * It initializes the full deck and shuffles it for gameplay.
  */
 public class TrainCardDeck extends Deck<TrainCard> {
 
-    private static final int COLOUR_CARD_COUNT     = 12;
-    private static final int LOCOMOTIVE_CARD_COUNT = 14;
-    private static final int DECK_SIZE             = 110; // 8 colours × 12 + 14 locomotives
+    private static final int COLOUR_CARD_COUNT     = 6;
+    private static final int LOCOMOTIVE_CARD_COUNT = 8;
+    private static final int DECK_SIZE             = 44; // 6 colours × 6 + 8 locomotives
 
     /**
      * Constructs the standard train card deck and shuffles it.
