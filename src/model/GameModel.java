@@ -1,16 +1,20 @@
 package model;
 
+import cards.DestinationCardProvider;
 import cards.DestinationDeck;
-import cards.TrainCardDeck;
 import cards.FaceUpPile;
+import cards.LondonDestinationCards;
+import cards.TrainCardDeck;
 import map.GameMap;
+import map.LondonGameMap;
+import map.City;
+import map.Route;
 import player.Player;
 import player.PlayerColor;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-// Collections still used for unmodifiableList on players
 
 /**
  * Passive data container holding the complete state of the game.
@@ -25,16 +29,17 @@ public class GameModel {
     private final DestinationDeck destinationDeck;
     private final FaceUpPile faceUpPile;
 
-    private final int TOTAL_TRAIN_CARDS = 110; // 12 of each colour + 14 wilds
-    private final int TOTAL_DESTINATION_CARDS = 30; // Arbitrary number for demo
-
     private int currentPlayerIndex;
 
     public GameModel() {
-        this.gameMap            = new GameMap();
+        this(new LondonGameMap(), new LondonDestinationCards());
+    }
+
+    public GameModel(GameMap gameMap, DestinationCardProvider destCards) {
+        this.gameMap            = gameMap;
         this.players            = new ArrayList<>();
-        this.trainCardDeck      = new TrainCardDeck(TOTAL_TRAIN_CARDS);
-        this.destinationDeck    = new DestinationDeck(TOTAL_DESTINATION_CARDS);
+        this.trainCardDeck      = new TrainCardDeck();
+        this.destinationDeck    = new DestinationDeck(destCards.create(gameMap.getCityRepository()));
         this.faceUpPile         = new FaceUpPile(trainCardDeck);
         this.currentPlayerIndex = 0;
 
@@ -48,11 +53,11 @@ public class GameModel {
         return gameMap;
     }
 
-    public java.util.ArrayList<map.Route> getRoutes() {
+    public ArrayList<Route> getRoutes() {
         return gameMap.getRoutes();
     }
 
-    public java.util.ArrayList<map.City> getCities() {
+    public ArrayList<City> getCities() {
         return gameMap.getCities();
     }
 
@@ -93,16 +98,9 @@ public class GameModel {
         return faceUpPile;
     }
 
-
-
-
     // --- Destination Ticket Deck ---
 
     public DestinationDeck getDestinationDeck() {
         return destinationDeck;
     }
-
-    // --- Game Phase ---
-
-
 }
