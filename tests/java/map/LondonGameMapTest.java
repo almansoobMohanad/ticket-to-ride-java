@@ -9,8 +9,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class LondonGameMapTest {
 
-    private static final int EXPECTED_CITY_COUNT  = 15;
-    private static final int EXPECTED_ROUTE_COUNT = 26;
+    private static final int EXPECTED_CITY_COUNT  = 17;
+    private static final int EXPECTED_ROUTE_COUNT = 43;
 
     private LondonGameMap map;
 
@@ -20,12 +20,12 @@ class LondonGameMapTest {
     }
 
     @Test
-    void getCities_returns15Cities() {
+    void getCities_returns17Cities() {
         assertEquals(EXPECTED_CITY_COUNT, map.getCities().size());
     }
 
     @Test
-    void getRoutes_returns26Routes() {
+    void getRoutes_returns43Routes() {
         assertEquals(EXPECTED_ROUTE_COUNT, map.getRoutes().size());
     }
 
@@ -42,11 +42,11 @@ class LondonGameMapTest {
     void getCityRepository_allExpectedLandmarksPresent() {
         CityRepository repo = map.getCityRepository();
         List<String> expectedNames = List.of(
-            "Hyde Park", "Baker Street", "King's Cross", "Brick Lane",
+            "Hyde Park", "Baker Street", "Regent's Park", "King's Cross", "Brick Lane",
             "The Charterhouse", "British Museum", "Piccadilly Circus",
             "Covent Garden", "St Paul's", "Tower of London",
             "Trafalgar Square", "Globe Theatre", "Buckingham Palace",
-            "Waterloo", "Elephant & Castle"
+            "Big Ben", "Waterloo", "Elephant & Castle"
         );
         for (String name : expectedNames) {
             assertNotNull(repo.getCityByName(name), "Missing city: " + name);
