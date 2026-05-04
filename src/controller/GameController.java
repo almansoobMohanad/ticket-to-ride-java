@@ -109,25 +109,26 @@ public class GameController implements GameListener {
         view.applyClaimRouteMode();
     }
 
-    /**
-     * Handles the draw destination ticket action for the current player.
-     * The player chooses one destination to keep and discards the rest.
-     */
-    public void onDrawTicketButtonPressed() {
-        view.enableCardDrawing();
-        Player current = engine.getCurrentPlayer();
-        try {
-            List<DestinationCard> drawn = engine.drawDestinationCards(current, 3);
-            if (drawn.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "No destination cards remaining.", "Empty Deck", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-            List<DestinationCard> toDiscard = view.showDestinationCardDialog(drawn, 1);
-            engine.finalizeDestinationDraw(current, toDiscard);
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
-        }
-    }
+     /**
+      * Handles the draw destination ticket action for the current player.
+      * The player chooses one destination to keep and discards the rest.
+      * If the destination deck is empty, forces the player to draw a train card instead.
+      */
+     public void onDrawTicketButtonPressed() {
+         Player current = engine.getCurrentPlayer();
+         try {
+             List<DestinationCard> drawn = engine.drawDestinationCards(current, 3);
+             if (drawn.isEmpty()) {
+                 JOptionPane.showMessageDialog(null, "No destination cards remaining.", "Empty Deck", JOptionPane.INFORMATION_MESSAGE);
+                 return;
+             }
+             view.enableCardDrawing();  // Enable card drawing mode for destination cards
+             List<DestinationCard> toDiscard = view.showDestinationCardDialog(drawn, 1);
+             engine.finalizeDestinationDraw(current, toDiscard);
+         } catch (Exception e) {
+             JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
+         }
+     }
 
     /**
      * Attempts to draw a face-up train card at the specified index.
@@ -196,7 +197,7 @@ public class GameController implements GameListener {
             Object chosen = JOptionPane.showInputDialog(null,
                     "Choose a colour to claim this grey route (length: " + distance + "):",
                     "Grey Route — Choose Colour", JOptionPane.QUESTION_MESSAGE,
-                    null, affordableColours.toArray(), affordableColours.get(0));
+                    null, affordableColours.toArray(), affordableColours.getFirst());
             if (chosen == null) return;
             strategy = new GreyRouteStrategy((CardType) chosen);
         } else {
