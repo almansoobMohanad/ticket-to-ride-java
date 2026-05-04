@@ -34,11 +34,22 @@ public class GameWindow extends JFrame {
     private UIStateManager uiStateManager;
     private DialogService dialogService;
 
+    /**
+     * Constructs the main game window using the provided game engine.
+     *
+     * @param engine the game engine that provides the game model
+     */
     public GameWindow(GameEngine engine) {
         setupWindow();
         setupPanels(engine);
     }
 
+    /**
+     * Sets the controller that receives UI interactions.
+     * Propagates the controller to all child panels.
+     *
+     * @param controller the GameController to handle user events
+     */
     public void setController(GameController controller) {
         this.controller = controller;
         boardPanel.setController(controller);
@@ -46,6 +57,9 @@ public class GameWindow extends JFrame {
         deckPanel.setController(controller);
     }
 
+    /**
+     * Configures the main window frame properties.
+     */
     private void setupWindow() {
         setTitle(WindowConfig.TITLE);
         setSize(WindowConfig.WIDTH, WindowConfig.HEIGHT);
@@ -55,6 +69,11 @@ public class GameWindow extends JFrame {
         setLayout(new java.awt.BorderLayout());
     }
 
+    /**
+     * Creates and registers all child panels using the factory pattern.
+     *
+     * @param engine the game engine providing the model and event source
+     */
     private void setupPanels(GameEngine engine) {
         // Create panels using factory
         panelBundle = PanelFactory.createPanels(engine.getModel());
@@ -82,49 +101,68 @@ public class GameWindow extends JFrame {
         add(southArea,  java.awt.BorderLayout.SOUTH);
     }
 
-    // --- Called by GameController ---
-
+    /**
+     * Refreshes the window and all child panels to display current game state.
+     */
     public void refresh() {
         revalidate();
         repaint();
     }
 
+    /**
+     * Displays a game-over dialog with the winner's name.
+     *
+     * @param winnerName the name of the winning player
+     */
     public void showGameOver(String winnerName) {
         dialogService.showGameOver(this, winnerName);
     }
 
-    /** Enters claim route mode: board waits for route click. */
+    /**
+     * Enters claim-route mode where the board awaits a route click.
+     */
     public void applyClaimRouteMode() {
         uiStateManager.enableClaimRouteMode();
     }
 
-    /** Enters card-drawing mode: deck becomes interactive, action buttons lock. */
+    /**
+     * Enters card-drawing mode making the deck interactive and locking action buttons.
+     */
     public void enableCardDrawing() {
         uiStateManager.enableCardDrawing();
     }
 
-    /** Marks this as the second draw: face-up locomotives are dimmed. */
+    /**
+     * Marks this turn as the second draw, dimming face-up locomotives.
+     */
     public void setSecondDraw() {
         uiStateManager.enableSecondCardDraw();
     }
 
-    /** Exits card-drawing mode: action buttons re-enabled, deck locked. */
+    /**
+     * Exits card-drawing mode, re-enabling action buttons and locking the deck.
+     */
     public void resetTurnUI() {
         uiStateManager.resetToDefaultState();
     }
 
     /**
-     * Shows a checkbox dialog for the player to choose which destination tickets to keep.
-     * @param drawn    cards just drawn
-     * @param minKeep  minimum number the player must keep
-     * @return list of cards the player chose to discard
+     * Shows a checkbox dialog for selecting which destination tickets to keep.
+     *
+     * @param drawn the destination cards just drawn
+     * @param minKeep the minimum number of cards the player must keep
+     * @return a list of cards the player chose to discard
      */
     public List<DestinationCard> showDestinationCardDialog(List<DestinationCard> drawn, int minKeep) {
         return dialogService.showDestinationCardDialog(this, drawn, minKeep);
     }
 
-    // --- Swap method for real board panel when ready ---
-
+    /**
+     * Replaces the current board panel with a new one.
+     * Used when swapping between different board implementations.
+     *
+     * @param real the new board panel to use
+     */
     public void setBoardPanel(BoardPanel real) {
         remove(boardPanel);
         boardPanel = real;

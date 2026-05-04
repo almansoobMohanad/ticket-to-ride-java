@@ -25,6 +25,11 @@ public class SidePanel extends JPanel implements GameListener {
     private JLabel playerTwoTrainsLabel;
     private JLabel turnPhaseLabel;
 
+    /**
+     * Constructs the side panel with the provided game model.
+     *
+     * @param model the game model used to display scores and status
+     */
     public SidePanel(GameModel model) {
         this.model = model;
         setPreferredSize(new Dimension(PANEL_WIDTH, 0));
@@ -33,6 +38,9 @@ public class SidePanel extends JPanel implements GameListener {
         buildUI();
     }
 
+    /**
+     * Builds the UI sections including game title, current turn, scores, and train counts.
+     */
     private void buildUI() {
         add(Box.createVerticalStrut(20));
         add(buildSectionTitle("TICKET TO RIDE"));
@@ -73,8 +81,12 @@ public class SidePanel extends JPanel implements GameListener {
         add(playerTwoTrainsLabel);
     }
 
-    // --- UI Helpers ---
-
+    /**
+     * Creates a styled section title label.
+     *
+     * @param text the title text
+     * @return a styled JLabel
+     */
     private JLabel buildSectionTitle(String text) {
         JLabel label = new JLabel(text);
         label.setForeground(Color.WHITE);
@@ -83,6 +95,12 @@ public class SidePanel extends JPanel implements GameListener {
         return label;
     }
 
+    /**
+     * Creates a styled information label.
+     *
+     * @param text the label text
+     * @return a styled JLabel
+     */
     private JLabel buildInfoLabel(String text) {
         JLabel label = new JLabel(text);
         label.setForeground(Color.LIGHT_GRAY);
@@ -91,6 +109,11 @@ public class SidePanel extends JPanel implements GameListener {
         return label;
     }
 
+    /**
+     * Creates a styled divider separator.
+     *
+     * @return a styled JSeparator
+     */
     private JSeparator buildDivider() {
         JSeparator sep = new JSeparator();
         sep.setForeground(Color.GRAY);
@@ -98,8 +121,9 @@ public class SidePanel extends JPanel implements GameListener {
         return sep;
     }
 
-    // --- Update from model ---
-
+    /**
+     * Updates all display labels based on current game state from the model.
+     */
     private void updateLabels() {
         Player p1 = model.getPlayers().get(0);
         Player p2 = model.getPlayers().get(1);
@@ -113,11 +137,24 @@ public class SidePanel extends JPanel implements GameListener {
         repaint();
     }
 
-    // --- GameListener ---
-
+    /**
+     * Invoked when the game starts, updates the display.
+     */
     @Override public void onGameStarted() { updateLabels(); }
+
+    /**
+     * Invoked when a move is made, updates the display.
+     */
     @Override public void onMoveMade()    { updateLabels(); }
+
+    /**
+     * Invoked when the turn changes, updates the display.
+     */
     @Override public void onTurnChanged() { updateLabels(); }
+
+    /**
+     * Invoked when the game ends, updates the display and shows "Game Over!".
+     */
     @Override public void onGameOver()    {
         updateLabels();
         currentPlayerLabel.setText("Game Over!");

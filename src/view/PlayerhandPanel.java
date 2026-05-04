@@ -21,6 +21,11 @@ public class PlayerhandPanel extends JPanel implements GameListener {
     private final GameModel model;
     private JPanel cardRow;
 
+    /**
+     * Constructs the player hand panel with the provided game model.
+     *
+     * @param model the game model used to access player hands
+     */
     public PlayerhandPanel(GameModel model) {
         this.model = model;
         setPreferredSize(new Dimension(600, 150));
@@ -29,6 +34,9 @@ public class PlayerhandPanel extends JPanel implements GameListener {
         buildUI();
     }
 
+    /**
+     * Builds the UI including title and scrollable card row.
+     */
     private void buildUI() {
         JLabel title = new JLabel("  Your Hand");
         title.setForeground(Color.WHITE);
@@ -48,6 +56,9 @@ public class PlayerhandPanel extends JPanel implements GameListener {
         updateFromModel();
     }
 
+    /**
+     * Refreshes the hand display based on the current player's cards from the model.
+     */
     private void updateFromModel() {
         cardRow.removeAll();
         Player current = model.getCurrentPlayer();
@@ -91,6 +102,13 @@ public class PlayerhandPanel extends JPanel implements GameListener {
         cardRow.repaint();
     }
 
+    /**
+     * Builds a tile for displaying a train card type with its count.
+     *
+     * @param type the card type to display
+     * @param count the number of cards of this type
+     * @return a styled JPanel representing the card tile
+     */
     private JPanel buildTrainCardTile(CardType type, int count) {
         JPanel card = new JPanel(new BorderLayout());
         card.setPreferredSize(new Dimension(60, 90));
@@ -110,6 +128,12 @@ public class PlayerhandPanel extends JPanel implements GameListener {
         return card;
     }
 
+    /**
+     * Builds a tile for displaying a destination card.
+     *
+     * @param card the destination card to display
+     * @return a styled JPanel representing the destination card tile
+     */
     private JPanel buildDestCardTile(DestinationCard card) {
 
         if (card == null) {
@@ -142,10 +166,23 @@ public class PlayerhandPanel extends JPanel implements GameListener {
         return destCard;
     }
 
-    // --- GameListener ---
-
+    /**
+     * Invoked when the game starts, updates the hand display.
+     */
     @Override public void onGameStarted()  { updateFromModel(); }
+
+    /**
+     * Invoked when a move is made, updates the hand display.
+     */
     @Override public void onMoveMade()     { updateFromModel(); }
+
+    /**
+     * Invoked when the turn changes, updates the hand display for the current player.
+     */
     @Override public void onTurnChanged()  { updateFromModel(); }
+
+    /**
+     * Invoked when the game ends.
+     */
     @Override public void onGameOver()     {}
 }

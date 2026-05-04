@@ -30,6 +30,11 @@ public class BoardPanel extends JPanel implements GameListener {
     private Route hoveredRoute = null;
     private boolean claimRouteMode = false;
 
+    /**
+     * Constructs the board panel with the provided game model.
+     *
+     * @param model the game model containing map, cities, and routes
+     */
     public BoardPanel(GameModel model) {
         this.model = model;
         this.routeRenderer = new RouteRenderer(cityPositions);
@@ -41,21 +46,37 @@ public class BoardPanel extends JPanel implements GameListener {
         setupMouseListeners();
     }
 
+    /**
+     * Sets the controller that receives board interaction events.
+     *
+     * @param controller the GameController to handle board events
+     */
     public void setController(GameController controller) {
         this.controller = controller;
     }
 
+    /**
+     * Initializes city position mappings from the game model.
+     */
     private void buildCityPositions() {
         for (City city : model.getCities()) {
             cityPositions.put(city.getName(), new Point(city.getXPosition(), city.getYPosition()));
         }
     }
 
+    /**
+     * Registers mouse listeners for user interactions on the board.
+     */
     private void setupMouseListeners() {
         addMouseListener(mouseHandler);
         addMouseMotionListener(mouseHandler);
     }
 
+    /**
+     * Renders the routes and cities on the board when the panel is painted.
+     *
+     * @param g the graphics context
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -66,7 +87,11 @@ public class BoardPanel extends JPanel implements GameListener {
         cityRenderer.drawCities(g2d);
     }
 
-    // Delegate to mouse handler
+    /**
+     * Handles a route click, delegating to controller if in claim-route mode.
+     *
+     * @param route the route that was clicked
+     */
     public void handleRouteClick(Route route) {
         if (controller != null && claimRouteMode) {
             claimRouteMode = false;
@@ -74,6 +99,11 @@ public class BoardPanel extends JPanel implements GameListener {
         }
     }
 
+    /**
+     * Updates the hovered route and refreshes display if changed.
+     *
+     * @param route the route currently being hovered, or null
+     */
     public void handleRouteHover(Route route) {
         if (route != hoveredRoute) {
             hoveredRoute = route;
@@ -81,23 +111,48 @@ public class BoardPanel extends JPanel implements GameListener {
         }
     }
 
+    /**
+     * Enters claim-route mode where the board awaits a route click.
+     */
     public void applyClaimRouteMode() {
         claimRouteMode = true;
     }
 
-    // Provide access for separate classes
+    /**
+     * Returns the underlying game model.
+     *
+     * @return the game model
+     */
     public GameModel getModel() {
         return model;
     }
 
+    /**
+     * Returns the city position mapping.
+     *
+     * @return a map of city names to screen coordinates
+     */
     public Map<String, Point> getCityPositions() {
         return cityPositions;
     }
 
-    // --- GameListener ---
-
+    /**
+     * Invoked when the game starts, triggers board refresh.
+     */
     @Override public void onGameStarted()  { repaint(); }
+
+    /**
+     * Invoked when a move is made, triggers board refresh.
+     */
     @Override public void onMoveMade()     { repaint(); }
+
+    /**
+     * Invoked when the turn changes, triggers board refresh.
+     */
     @Override public void onTurnChanged()  { repaint(); }
+
+    /**
+     * Invoked when the game ends, triggers board refresh.
+     */
     @Override public void onGameOver()     { repaint(); }
 }

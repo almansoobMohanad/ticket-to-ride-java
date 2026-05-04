@@ -30,6 +30,11 @@ public class DeckPanel extends JPanel implements GameListener {
     private final TrainCardRenderer renderer = new TrainCardRenderer();
     private DeckMouseHandler mouseHandler;
 
+    /**
+     * Constructs the deck panel with the provided game model.
+     *
+     * @param model the game model used to access the train card deck
+     */
     public DeckPanel(GameModel model) {
         this.model = model;
         setBackground(new Color(45, 25, 8));
@@ -38,13 +43,19 @@ public class DeckPanel extends JPanel implements GameListener {
         buildUI();
     }
 
+    /**
+     * Sets the controller that receives deck interaction events.
+     *
+     * @param controller the GameController to handle card draws
+     */
     public void setController(GameController controller) {
         this.controller = controller;
         this.mouseHandler = new DeckMouseHandler(controller);
     }
 
-    // --- UI construction ---
-
+    /**
+     * Constructs the UI components including title, face-up slots, and deck button.
+     */
     private void buildUI() {
         JLabel title = new JLabel("  Train Card Deck");
         title.setForeground(Color.WHITE);
@@ -80,6 +91,11 @@ public class DeckPanel extends JPanel implements GameListener {
         refreshCards();
     }
 
+    /**
+     * Creates an empty card slot with styling.
+     *
+     * @return a new empty panel for card display
+     */
     private JPanel buildEmptySlot() {
         JPanel slot = new JPanel(new BorderLayout());
         slot.setPreferredSize(new Dimension(60, 90));
@@ -87,8 +103,12 @@ public class DeckPanel extends JPanel implements GameListener {
         return slot;
     }
 
-    // --- State control (called by GameController) ---
-
+    /**
+     * Sets whether the deck is interactive and whether this is the second draw.
+     *
+     * @param interactive whether the face-up cards are clickable
+     * @param secondDraw whether locomotives should be dimmed on second draws
+     */
     public void setInteractive(boolean interactive, boolean secondDraw) {
         this.interactive = interactive;
         this.secondDraw  = secondDraw;
@@ -96,8 +116,9 @@ public class DeckPanel extends JPanel implements GameListener {
         refreshCards();
     }
 
-    // --- Rendering ---
-
+    /**
+     * Refreshes the display of all face-up card slots based on current deck state.
+     */
     public void refreshCards() {
         TrainCard[] faceUp = model.getFaceUpPile().getFaceUpCards();
         for (int i = 0; i < 5; i++) {
@@ -108,11 +129,23 @@ public class DeckPanel extends JPanel implements GameListener {
         repaint();
     }
 
-
-    // --- GameListener ---
-
+    /**
+     * Invoked when the game starts, triggers card refresh.
+     */
     @Override public void onGameStarted() { refreshCards(); }
+
+    /**
+     * Invoked when a move is made, triggers card refresh.
+     */
     @Override public void onMoveMade()    { refreshCards(); }
+
+    /**
+     * Invoked when the turn changes, resets interactive state and refreshes cards.
+     */
     @Override public void onTurnChanged() { setInteractive(false, false); refreshCards(); }
+
+    /**
+     * Invoked when the game ends.
+     */
     @Override public void onGameOver()    {}
 }

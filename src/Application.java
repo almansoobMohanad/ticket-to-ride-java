@@ -17,6 +17,13 @@ import javax.swing.*;
  * Author: Mohanad
  */
 public class Application {
+    /**
+     * Main entry point for the application.
+     * Initializes the game components (map, deck, model, engine) and sets up the GUI,
+     * then starts the game on the Swing event dispatch thread.
+     *
+     * @param args command-line arguments (unused)
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             GameMap londonMap = new LondonGameMap();

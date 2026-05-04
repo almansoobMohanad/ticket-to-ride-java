@@ -13,16 +13,36 @@ import java.util.Map;
 public class RouteRenderer {
     private final Map<String, Point> cityPositions;
 
+    /**
+     * Constructs a route renderer with the provided city position mappings.
+     *
+     * @param cityPositions map of city names to their screen coordinates
+     */
     public RouteRenderer(Map<String, Point> cityPositions) {
         this.cityPositions = cityPositions;
     }
 
+    /**
+     * Draws all routes on the given graphics context.
+     * Highlighted (hovered) unclaimed routes appear brighter.
+     *
+     * @param g2d the graphics context to draw on
+     * @param routes the list of routes to draw
+     * @param hoveredRoute the route currently hovered, or null
+     */
     public void drawRoutes(Graphics2D g2d, List<Route> routes, Route hoveredRoute) {
         for (Route route : routes) {
             drawSingleRoute(g2d, route, hoveredRoute);
         }
     }
 
+    /**
+     * Draws a single route, either as claimed (railroad tracks) or unclaimed (coloured segments).
+     *
+     * @param g2d the graphics context to draw on
+     * @param route the route to draw
+     * @param hoveredRoute the route currently hovered for highlighting
+     */
     private void drawSingleRoute(Graphics2D g2d, Route route, Route hoveredRoute) {
         Point a = cityPositions.get(route.getCityA().getName());
         Point b = cityPositions.get(route.getCityB().getName());
@@ -40,12 +60,29 @@ public class RouteRenderer {
         }
     }
 
+    /**
+     * Determines the display color for a route.
+     * Claimed routes use the player's color; unclaimed routes use their inherent color.
+     *
+     * @param route the route to determine the color for
+     * @return the color to draw the route with
+     */
     private Color determineRouteColor(Route route) {
         return route.isClaimed()
             ? route.getPlayerClaim().getPlayerColour().getColor().toAwtColor()
             : route.getColour().getColor().toAwtColor();
     }
 
+    /**
+     * Draws a claimed route as parallel railroad tracks with cross rungs.
+     *
+     * @param g2d the graphics context to draw on
+     * @param x1 the x coordinate of the first city
+     * @param y1 the y coordinate of the first city
+     * @param x2 the x coordinate of the second city
+     * @param y2 the y coordinate of the second city
+     * @param color the player's color
+     */
     private void drawClaimedRoute(Graphics2D g2d, int x1, int y1, int x2, int y2, Color color) {
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g2d.setColor(color);
@@ -76,6 +113,15 @@ public class RouteRenderer {
         }
     }
 
+    /**
+     * Draws an unclaimed route as a thick line with circular train car segments.
+     *
+     * @param g2d the graphics context to draw on
+     * @param a the position of the first city
+     * @param b the position of the second city
+     * @param route the route providing segment count
+     * @param color the route's color
+     */
     private void drawUnclaimedRoute(Graphics2D g2d, Point a, Point b, Route route, Color color) {
         g2d.setColor(color);
         g2d.setStroke(new BasicStroke(12, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
@@ -83,6 +129,16 @@ public class RouteRenderer {
         drawSegments(g2d, a, b, route.getDistance(), color);
     }
 
+    /**
+     * Draws train car segments on an unclaimed route.
+     * Each segment is a pair of concentric circles centered along the route.
+     *
+     * @param g2d the graphics context to draw on
+     * @param a the position of the first city
+     * @param b the position of the second city
+     * @param count the number of train car segments to draw
+     * @param color the base color for the segments
+     */
     private void drawSegments(Graphics2D g2d, Point a, Point b, int count, Color color) {
         for (int i = 0; i < count; i++) {
             double t1 = (double) i / count;

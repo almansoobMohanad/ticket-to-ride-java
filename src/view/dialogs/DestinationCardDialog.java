@@ -17,6 +17,7 @@ public class DestinationCardDialog {
 
     /**
      * Shows a checkbox dialog and returns the cards the player chose to discard.
+     * The player must keep at least minKeep cards, and is prompted to try again if they don't.
      *
      * @param parent   parent component for the dialog
      * @param drawn    cards just drawn

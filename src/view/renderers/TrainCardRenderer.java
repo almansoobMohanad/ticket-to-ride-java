@@ -11,6 +11,15 @@ import java.awt.*;
  */
 public class TrainCardRenderer {
 
+    /**
+     * Renders a train card into a JPanel slot, replacing its contents.
+     * If the card is null, displays an empty slot.
+     *
+     * @param slot the panel to render into
+     * @param card the train card to render, or null for empty
+     * @param interactive whether the slot should display as interactive
+     * @param secondDraw whether this is the second card draw (dims locomotives)
+     */
     public void renderSlot(JPanel slot, TrainCard card, boolean interactive, boolean secondDraw) {
         slot.removeAll();
         if (card == null) {
@@ -22,6 +31,11 @@ public class TrainCardRenderer {
         slot.repaint();
     }
 
+    /**
+     * Renders an empty slot placeholder.
+     *
+     * @param slot the panel to render into
+     */
     private void renderEmptySlot(JPanel slot) {
         slot.setBackground(Color.DARK_GRAY);
         slot.setBorder(BorderFactory.createLineBorder(Color.WHITE, 1));
@@ -31,6 +45,16 @@ public class TrainCardRenderer {
         slot.add(lbl, BorderLayout.CENTER);
     }
 
+    /**
+     * Renders a train card into a slot with appropriate styling.
+     * On the second draw, locomotives appear dimmed (grayed out).
+     * Interactive slots display a yellow border.
+     *
+     * @param slot the panel to render into
+     * @param card the train card to render
+     * @param interactive whether the slot should display as interactive
+     * @param secondDraw whether this is the second card draw
+     */
     private void renderCardSlot(JPanel slot, TrainCard card, boolean interactive, boolean secondDraw) {
         boolean isLoco = card.getType().isLocomotive();
         boolean dimmed = secondDraw && isLoco;
