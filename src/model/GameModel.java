@@ -31,10 +31,6 @@ public class GameModel {
 
     private int currentPlayerIndex;
 
-    public GameModel() {
-        this(new LondonGameMap(), new LondonDestinationCards());
-    }
-
     public GameModel(GameMap gameMap, DestinationCardProvider destCards) {
         this.gameMap            = gameMap;
         this.players            = new ArrayList<>();
