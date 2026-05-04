@@ -3,9 +3,11 @@ package view;
 import cards.DestinationCard;
 import controller.GameController;
 import engine.GameEngine;
+import view.dialogs.DialogService;
+import view.factory.PanelFactory;
+import view.state.UIStateManager;
 
 import javax.swing.*;
-import java.awt.*;
 import java.util.List;
 
 /**
@@ -15,12 +17,11 @@ import java.util.List;
  */
 public class GameWindow extends JFrame {
 
-    private static final int WIDTH  = 1280;
-    private static final int HEIGHT = 800;
 
     private GameController controller;
 
     // Panels
+    private PanelFactory.PanelBundle panelBundle;
     private BoardPanel      boardPanel;
     private SidePanel       sidePanel;
     private PlayerhandPanel handPanel;
@@ -28,6 +29,10 @@ public class GameWindow extends JFrame {
     private ActionPanel     actionPanel;
 
     private JPanel southArea;
+
+    // Services
+    private UIStateManager uiStateManager;
+    private DialogService dialogService;
 
     public GameWindow(GameEngine engine) {
         setupWindow();
@@ -42,35 +47,39 @@ public class GameWindow extends JFrame {
     }
 
     private void setupWindow() {
-        setTitle("Ticket to Ride");
-        setSize(WIDTH, HEIGHT);
+        setTitle(WindowConfig.TITLE);
+        setSize(WindowConfig.WIDTH, WindowConfig.HEIGHT);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setResizable(false);
-        setLayout(new BorderLayout());
+        setLayout(new java.awt.BorderLayout());
     }
 
     private void setupPanels(GameEngine engine) {
-        boardPanel  = new BoardPanel(engine.getModel());
-        sidePanel   = new SidePanel(engine.getModel());
-        handPanel   = new PlayerhandPanel(engine.getModel());
-        deckPanel   = new DeckPanel(engine.getModel());
-        actionPanel = new ActionPanel();
+        // Create panels using factory
+        panelBundle = PanelFactory.createPanels(engine.getModel());
+        boardPanel = panelBundle.boardPanel;
+        sidePanel = panelBundle.sidePanel;
+        handPanel = panelBundle.handPanel;
+        deckPanel = panelBundle.deckPanel;
+        actionPanel = panelBundle.actionPanel;
 
-        // Bottom bar: hand | face-up deck | action buttons
-        southArea = new JPanel(new BorderLayout());
-        southArea.add(handPanel,   BorderLayout.WEST);
-        southArea.add(deckPanel,   BorderLayout.CENTER);
-        southArea.add(actionPanel, BorderLayout.EAST);
+        // Initialize services
+        uiStateManager = new UIStateManager(boardPanel, deckPanel, actionPanel);
+        dialogService = new DialogService();
 
-        add(boardPanel, BorderLayout.CENTER);
-        add(sidePanel,  BorderLayout.EAST);
-        add(southArea,  BorderLayout.SOUTH);
+        // Register listeners
+        PanelFactory.registerListeners(engine, panelBundle);
 
-        engine.addListener(sidePanel);
-        engine.addListener(handPanel);
-        engine.addListener(boardPanel);
-        engine.addListener(deckPanel);
+        // Setup layout
+        southArea = new JPanel(new java.awt.BorderLayout());
+        southArea.add(handPanel,   java.awt.BorderLayout.WEST);
+        southArea.add(deckPanel,   java.awt.BorderLayout.CENTER);
+        southArea.add(actionPanel, java.awt.BorderLayout.EAST);
+
+        add(boardPanel, java.awt.BorderLayout.CENTER);
+        add(sidePanel,  java.awt.BorderLayout.EAST);
+        add(southArea,  java.awt.BorderLayout.SOUTH);
     }
 
     // --- Called by GameController ---
@@ -81,34 +90,27 @@ public class GameWindow extends JFrame {
     }
 
     public void showGameOver(String winnerName) {
-        JOptionPane.showMessageDialog(
-                this,
-                winnerName + " wins!",
-                "Game Over",
-                JOptionPane.INFORMATION_MESSAGE
-        );
+        dialogService.showGameOver(this, winnerName);
     }
 
     /** Enters claim route mode: board waits for route click. */
     public void applyClaimRouteMode() {
-        boardPanel.applyClaimRouteMode();
+        uiStateManager.enableClaimRouteMode();
     }
 
     /** Enters card-drawing mode: deck becomes interactive, action buttons lock. */
     public void enableCardDrawing() {
-        actionPanel.setAllEnabled(false);
-        deckPanel.setInteractive(true, false);
+        uiStateManager.enableCardDrawing();
     }
 
     /** Marks this as the second draw: face-up locomotives are dimmed. */
     public void setSecondDraw() {
-        deckPanel.setInteractive(true, true);
+        uiStateManager.enableSecondCardDraw();
     }
 
     /** Exits card-drawing mode: action buttons re-enabled, deck locked. */
     public void resetTurnUI() {
-        actionPanel.setAllEnabled(true);
-        deckPanel.setInteractive(false, false);
+        uiStateManager.resetToDefaultState();
     }
 
     /**
@@ -118,7 +120,7 @@ public class GameWindow extends JFrame {
      * @return list of cards the player chose to discard
      */
     public List<DestinationCard> showDestinationCardDialog(List<DestinationCard> drawn, int minKeep) {
-        return DestinationCardDialog.show(this, drawn, minKeep);
+        return dialogService.showDestinationCardDialog(this, drawn, minKeep);
     }
 
     // --- Swap method for real board panel when ready ---
@@ -126,7 +128,9 @@ public class GameWindow extends JFrame {
     public void setBoardPanel(BoardPanel real) {
         remove(boardPanel);
         boardPanel = real;
-        add(boardPanel, BorderLayout.CENTER);
+        panelBundle.boardPanel = real;
+        uiStateManager.setBoardPanel(real);
+        add(boardPanel, java.awt.BorderLayout.CENTER);
         revalidate();
         repaint();
     }
