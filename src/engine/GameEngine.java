@@ -118,6 +118,16 @@ public class GameEngine {
         return cardsDrawnThisTurn;
     }
 
+    // --- Initial train card deal ---
+
+    public void dealInitialTrainCards(player.Player p, int count) throws Exception {
+        for (int i = 0; i < count; i++) {
+            DrawTrainFaceDownAction action = new DrawTrainFaceDownAction(p, model.getTrainCardDeck());
+            action.validate();
+            action.execute();
+        }
+    }
+
     // --- Destination card drawing ---
 
     private cards.DestinationCard drawDestinationCard(player.Player p) throws Exception {

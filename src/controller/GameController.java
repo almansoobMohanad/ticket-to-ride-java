@@ -52,11 +52,12 @@ public class GameController implements GameListener {
 
     /**
      * Called once before the game starts
-     * to deal 3 destination cards to each player
+     * to deal 3 destination cards to each player and 4 intiial train car cards
      */
     public void handleInitialDeal() {
         for (Player p : engine.getPlayers()) {
             try {
+                engine.dealInitialTrainCards(p, 4);
                 java.util.List<cards.DestinationCard> drawn = engine.drawDestinationCards(p, 3);
                 if (!drawn.isEmpty()) {
                     java.util.List<cards.DestinationCard> toDiscard = view.showDestinationCardDialog(drawn, 2);
