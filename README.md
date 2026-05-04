@@ -31,15 +31,24 @@ mvn compile
 
 ## Run
 
+**From source via Maven:**
+
 ```bash
 mvn exec:java -Dexec.mainClass="Application"
 ```
 
-Or compile and run directly:
+**From the JAR:**
+
+Requires **Java 23 or later**. Verify with:
 
 ```bash
-mvn compile
-java -cp target/classes Application
+java -version
+```
+
+Run the submitted JAR in terminal:
+
+```bash
+java -jar "Sprint2_Meow2 Production (MA_Friday04PM_09)_executable (1).jar"
 ```
 
 ---
