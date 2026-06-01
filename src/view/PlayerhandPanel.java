@@ -2,14 +2,12 @@ package view;
 
 import cards.CardType;
 import cards.DestinationCard;
-import cards.TrainCard;
 import controller.GameListener;
 import model.GameModel;
 import player.Player;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -64,10 +62,7 @@ public class PlayerhandPanel extends JPanel implements GameListener {
         Player current = model.getCurrentPlayer();
 
         // --- Train cards ---
-        Map<CardType, Integer> counts = new LinkedHashMap<>();
-        for (TrainCard card : current.getTrainCards()) {
-            counts.merge(card.getType(), 1, Integer::sum);
-        }
+        Map<CardType, Integer> counts = current.getTrainCardCounts();
 
         if (counts.isEmpty()) {
             JLabel empty = new JLabel("No train cards");
