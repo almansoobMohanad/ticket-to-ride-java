@@ -1,13 +1,19 @@
 package engine;
 
 import actions.Action;
+import actions.CardSelectionStrategy;
+import actions.ClaimRoute;
+import actions.ColourRouteStrategy;
 import actions.DrawDestinationAction;
 import actions.DrawTrainFaceDownAction;
 import actions.DrawTrainFaceUpAction;
+import actions.GreyRouteStrategy;
 import actions.Scoring;
+import cards.CardType;
 import cards.DestinationCard;
 import cards.TrainCardDeck;
 import controller.GameListener;
+import map.Route;
 import model.GameModel;
 import player.Player;
 
@@ -21,7 +27,7 @@ import java.util.List;
  */
 public class GameEngine {
     private final GameModel model;
-    private final List<GameListener> listeners = new ArrayList<>();
+    private final GameEventBus eventBus = new GameEventBus();
 
     private boolean gameRunning        = false;
     private int     cardsDrawnThisTurn = 0;
@@ -42,7 +48,7 @@ public class GameEngine {
      */
     public void startGame() {
         gameRunning = true;
-        notifyGameStarted();
+        eventBus.fireGameStarted();
         playerTurn();
     }
 
@@ -51,7 +57,7 @@ public class GameEngine {
      * The remainder of the turn is driven by incoming actions.
      */
     public void playerTurn() {
-        notifyTurnChanged();
+        eventBus.fireTurnChanged();
         // Rest is driven by player input via executeAction()
         // We never block and wait here — Swing is event driven
     }
@@ -61,7 +67,7 @@ public class GameEngine {
      */
     public void endGame() {
         gameRunning = false;
-        notifyGameOver();
+        eventBus.fireGameOver();
     }
 
     /**
@@ -97,7 +103,7 @@ public class GameEngine {
         if (!gameRunning) return;
         action.validate();
         action.execute();
-        notifyMoveMade();
+        eventBus.fireMoveMade();
         if (checkGameOver()) {
             calculateFinalScores();
             endGame();
@@ -117,7 +123,7 @@ public class GameEngine {
         action.validate();
         action.execute();
         cardsDrawnThisTurn++;
-        notifyMoveMade();
+        eventBus.fireMoveMade();
         if (action.wasLocomotive() || cardsDrawnThisTurn >= 2) {
             advanceTurn();
         }
@@ -134,7 +140,7 @@ public class GameEngine {
         action.validate();
         action.execute();
         cardsDrawnThisTurn++;
-        notifyMoveMade();
+        eventBus.fireMoveMade();
         if (cardsDrawnThisTurn >= 2) {
             advanceTurn();
         }
@@ -170,7 +176,7 @@ public class GameEngine {
         DrawDestinationAction action = new DrawDestinationAction(p, model.getDestinationDeck());
         action.validate();
         action.execute();
-        notifyMoveMade();
+        eventBus.fireMoveMade();
         return action.getDrawnCard();
     }
 
@@ -313,6 +319,24 @@ public class GameEngine {
         return model.getCurrentPlayer().getTrainCarPieces() <= 2;
     }
 
+    // --- Route claiming ---
+
+    /**
+     * Selects the appropriate card strategy and executes a route claim.
+     * Keeps strategy-construction logic in the domain layer rather than the controller.
+     *
+     * @param route        the route to claim
+     * @param chosenColour the colour chosen by the player for grey routes; ignored for coloured routes
+     * @throws Exception if the claim is invalid
+     */
+    public void executeClaimRoute(Route route, CardType chosenColour) throws Exception {
+        Player current = getCurrentPlayer();
+        CardSelectionStrategy strategy = route.getColour().isWild()
+                ? new GreyRouteStrategy(chosenColour)
+                : new ColourRouteStrategy();
+        executeAction(new ClaimRoute(current, route, strategy, getTrainCardDeck()));
+    }
+
     // --- Observer pattern ---
 
     /**
@@ -321,34 +345,6 @@ public class GameEngine {
      * @param listener the listener to register
      */
     public void addListener(GameListener listener) {
-        listeners.add(listener);
-    }
-
-    /**
-     * Notifies registered listeners that the game has started.
-     */
-    private void notifyGameStarted() {
-        listeners.forEach(GameListener::onGameStarted);
-    }
-
-    /**
-     * Notifies registered listeners that a move has been made.
-     */
-    private void notifyMoveMade() {
-        listeners.forEach(GameListener::onMoveMade);
-    }
-
-    /**
-     * Notifies registered listeners that the turn has changed.
-     */
-    private void notifyTurnChanged() {
-        listeners.forEach(GameListener::onTurnChanged);
-    }
-
-    /**
-     * Notifies registered listeners that the game is over.
-     */
-    private void notifyGameOver() {
-        listeners.forEach(GameListener::onGameOver);
+        eventBus.addListener(listener);
     }
 }
