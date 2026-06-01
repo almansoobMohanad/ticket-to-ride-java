@@ -1,8 +1,5 @@
 package controller;
 
-import actions.CardSelectionStrategy;
-import actions.ClaimRoute;
-import actions.ColourRouteStrategy;
 import actions.DrawTrainFaceDownAction;
 import actions.DrawTrainFaceUpAction;
 import actions.GreyRouteStrategy;
@@ -184,28 +181,23 @@ public class GameController implements GameListener {
             JOptionPane.showMessageDialog(null, "This route is already claimed.", "Invalid Move", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        Player current = engine.getCurrentPlayer();
-        int distance = route.getDistance();
-        CardSelectionStrategy strategy;
-
-        if (route.getColour().isWild()) {
-            List<CardType> affordableColours = GreyRouteStrategy.affordableColours(current, distance);
-            if (affordableColours.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "You don't have enough cards to claim this grey route.", "Invalid Move", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-            Object chosen = JOptionPane.showInputDialog(null,
-                    "Choose a colour to claim this grey route (length: " + distance + "):",
-                    "Grey Route — Choose Colour", JOptionPane.QUESTION_MESSAGE,
-                    null, affordableColours.toArray(), affordableColours.getFirst());
-            if (chosen == null) return;
-            strategy = new GreyRouteStrategy((CardType) chosen);
-        } else {
-            strategy = new ColourRouteStrategy();
-        }
-
         try {
-            engine.executeAction(new ClaimRoute(current, route, strategy, engine.getTrainCardDeck()));
+            CardType chosenColour = null;
+            if (route.getColour().isWild()) {
+                Player current = engine.getCurrentPlayer();
+                List<CardType> affordableColours = GreyRouteStrategy.affordableColours(current, route.getDistance());
+                if (affordableColours.isEmpty()) {
+                    JOptionPane.showMessageDialog(null, "You don't have enough cards to claim this grey route.", "Invalid Move", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+                Object chosen = JOptionPane.showInputDialog(null,
+                        "Choose a colour to claim this grey route (length: " + route.getDistance() + "):",
+                        "Grey Route — Choose Colour", JOptionPane.QUESTION_MESSAGE,
+                        null, affordableColours.toArray(), affordableColours.getFirst());
+                if (chosen == null) return;
+                chosenColour = (CardType) chosen;
+            }
+            engine.executeClaimRoute(route, chosenColour);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage(), "Invalid Move", JOptionPane.WARNING_MESSAGE);
         }
