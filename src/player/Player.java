@@ -1,8 +1,11 @@
 package player;
 
+import cards.CardType;
 import cards.DestinationCard;
 import cards.TrainCard;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Represents a player in the game, including their hand, destination cards,
@@ -86,6 +89,20 @@ public class Player {
      */
     public PlayerColor getPlayerColour() {
         return playerColour;
+    }
+
+    /**
+     * Returns the player's train cards grouped by type with their counts.
+     * Keeps aggregation logic in the domain layer rather than in view classes.
+     *
+     * @return a map from card type to count, in insertion order
+     */
+    public Map<CardType, Integer> getTrainCardCounts() {
+        Map<CardType, Integer> counts = new LinkedHashMap<>();
+        for (TrainCard card : trainCards) {
+            counts.merge(card.getType(), 1, Integer::sum);
+        }
+        return counts;
     }
 
     /**
