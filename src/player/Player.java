@@ -21,6 +21,9 @@ public class Player {
 
     private final int MAX_CARS = 17;
 
+    public  static final long INITIAL_TIME_MS = 15 * 60 * 1000L; // 15 minutes per player
+    private long remainingTimeMs = INITIAL_TIME_MS;
+
 
     /**
      * Constructs a player with an initial supply of train cars and an empty hand.
@@ -157,5 +160,32 @@ public class Player {
      */
     public void updateTrainCarPieces(int amount) {
         trainCarPieces -= amount;
+    }
+
+    /**
+     * Decrements the player's remaining thinking time, flooring at zero.
+     *
+     * @param ms milliseconds to subtract
+     */
+    public void decrementTime(long ms) {
+        remainingTimeMs = Math.max(0, remainingTimeMs - ms);
+    }
+
+    /**
+     * Returns the player's remaining thinking time in milliseconds.
+     *
+     * @return remaining time in ms
+     */
+    public long getRemainingTimeMs() {
+        return remainingTimeMs;
+    }
+
+    /**
+     * Returns true if this player's thinking time has run out.
+     *
+     * @return true when remaining time is zero
+     */
+    public boolean isTimeExpired() {
+        return remainingTimeMs <= 0;
     }
 } 
