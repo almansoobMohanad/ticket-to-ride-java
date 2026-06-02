@@ -123,6 +123,13 @@ public class RouteRenderer {
      * @param color the route's color
      */
     private void drawUnclaimedRoute(Graphics2D g2d, Point a, Point b, Route route, Color color) {
+        if (route.isFerry()) {
+            // Draw a wider blue outline first so it peeks around the route colour,
+            // giving an unmistakable "water crossing" visual indicator.
+            g2d.setColor(new Color(70, 160, 220));
+            g2d.setStroke(new BasicStroke(18, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g2d.drawLine(a.x, a.y, b.x, b.y);
+        }
         g2d.setColor(color);
         g2d.setStroke(new BasicStroke(12, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g2d.drawLine(a.x, a.y, b.x, b.y);
