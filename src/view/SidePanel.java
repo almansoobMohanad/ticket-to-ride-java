@@ -23,6 +23,8 @@ public class SidePanel extends JPanel implements GameListener {
     private JLabel playerTwoScoreLabel;
     private JLabel playerOneTrainsLabel;
     private JLabel playerTwoTrainsLabel;
+    private JLabel playerOneTimeLabel;
+    private JLabel playerTwoTimeLabel;
     private JLabel turnPhaseLabel;
 
     /**
@@ -79,6 +81,18 @@ public class SidePanel extends JPanel implements GameListener {
         add(playerOneTrainsLabel);
         add(Box.createVerticalStrut(4));
         add(playerTwoTrainsLabel);
+
+        add(Box.createVerticalStrut(15));
+        add(buildDivider());
+        add(Box.createVerticalStrut(15));
+
+        add(buildSectionTitle("TIME REMAINING"));
+        add(Box.createVerticalStrut(8));
+        playerOneTimeLabel = buildInfoLabel("Player 1:  15:00");
+        playerTwoTimeLabel = buildInfoLabel("Player 2:  15:00");
+        add(playerOneTimeLabel);
+        add(Box.createVerticalStrut(4));
+        add(playerTwoTimeLabel);
     }
 
     /**
@@ -133,8 +147,15 @@ public class SidePanel extends JPanel implements GameListener {
         playerTwoScoreLabel.setText("Player 2:  " + p2.getScore() + " pts");
         playerOneTrainsLabel.setText("Player 1:  " + p1.getTrainCarPieces());
         playerTwoTrainsLabel.setText("Player 2:  " + p2.getTrainCarPieces());
+        playerOneTimeLabel.setText("Player 1:  " + formatTime(p1.getRemainingTimeMs()));
+        playerTwoTimeLabel.setText("Player 2:  " + formatTime(p2.getRemainingTimeMs()));
 
         repaint();
+    }
+
+    private String formatTime(long ms) {
+        long totalSeconds = ms / 1000;
+        return String.format("%02d:%02d", totalSeconds / 60, totalSeconds % 60);
     }
 
     /**
@@ -151,6 +172,11 @@ public class SidePanel extends JPanel implements GameListener {
      * Invoked when the turn changes, updates the display.
      */
     @Override public void onTurnChanged() { updateLabels(); }
+
+    /**
+     * Invoked once per second by the turn timer; refreshes the time display.
+     */
+    @Override public void onTimerTick()   { updateLabels(); }
 
     /**
      * Invoked when the game ends, updates the display and shows "Game Over!".
