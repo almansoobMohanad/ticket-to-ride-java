@@ -25,4 +25,10 @@ public interface GameListener {
      * Invoked when the game reaches its end condition.
      */
     void onGameOver();
+
+    /**
+     * Invoked once per second while a player's turn clock is running.
+     * Default implementation is empty so existing listeners need not override.
+     */
+    default void onTimerTick() {}
 }
