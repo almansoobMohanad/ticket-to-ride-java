@@ -18,6 +18,7 @@ import javax.swing.Timer;
  */
 public class TurnTimer {
 
+    // tick on every second
     private static final int TICK_MS = 1000;
 
     private final GameEventBus eventBus;
