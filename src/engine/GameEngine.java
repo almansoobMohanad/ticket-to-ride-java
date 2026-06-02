@@ -28,7 +28,8 @@ import java.util.List;
  */
 public class GameEngine {
     private final GameModel model;
-    private final GameEventBus eventBus = new GameEventBus();
+    private final GameEventBus eventBus   = new GameEventBus();
+    private final TurnTimer    turnTimer  = new TurnTimer(eventBus, this::handleTimerExpired);
 
     private boolean gameRunning        = false;
     private int     cardsDrawnThisTurn = 0;
@@ -59,8 +60,7 @@ public class GameEngine {
      */
     public void playerTurn() {
         eventBus.fireTurnChanged();
-        // Rest is driven by player input via executeAction()
-        // We never block and wait here — Swing is event driven
+        turnTimer.start(getCurrentPlayer());
     }
 
     /**
@@ -68,6 +68,7 @@ public class GameEngine {
      */
     public void endGame() {
         gameRunning = false;
+        turnTimer.pause();
         eventBus.fireGameOver();
     }
 
@@ -241,6 +242,7 @@ public class GameEngine {
      * Advances to the next player's turn and resets the draw state.
      */
     private void advanceTurn() {
+        turnTimer.pause();
         cardsDrawnThisTurn = 0;
         model.advanceTurn();
         playerTurn();
@@ -307,6 +309,17 @@ public class GameEngine {
      */
     public TrainCardDeck getTrainCardDeck() {
         return model.getTrainCardDeck();
+    }
+
+    // --- Timer expiry ---
+
+    /**
+     * Called by TurnTimer when the active player's clock reaches zero.
+     * Scores are finalised and the game ends immediately.
+     */
+    private void handleTimerExpired() {
+        calculateFinalScores();
+        endGame();
     }
 
     // --- Game over condition ---
