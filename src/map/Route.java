@@ -13,19 +13,35 @@ public class Route {
     private Player playerClaim;
     private final int distance;
 
+    private final int locomotiveRequired;
+
     /**
-     * Constructs a route connecting two cities with a specific colour and length.
+     * Constructs a standard route with no locomotive requirement.
      *
-     * @param cityA the first endpoint city
-     * @param cityB the second endpoint city
-     * @param colour the route colour or grey wild route
+     * @param cityA    the first endpoint city
+     * @param cityB    the second endpoint city
+     * @param colour   the route colour or grey wild route
      * @param distance the number of cards required to claim this route
      */
     public Route(City cityA, City cityB, RouteColour colour, int distance) {
+        this(cityA, cityB, colour, distance, 0);
+    }
+
+    /**
+     * Constructs a route, optionally with a locomotive requirement for ferry routes.
+     *
+     * @param cityA               the first endpoint city
+     * @param cityB               the second endpoint city
+     * @param colour              the route colour or grey wild route
+     * @param distance            total spaces on the route
+     * @param locomotiveRequired  number of spaces requiring a Locomotive card (0 for normal routes)
+     */
+    public Route(City cityA, City cityB, RouteColour colour, int distance, int locomotiveRequired) {
         this.cityA = cityA;
         this.cityB = cityB;
         this.colour = colour;
         this.distance = distance;
+        this.locomotiveRequired = locomotiveRequired;
         this.playerClaim = null;
     }
 
@@ -94,5 +110,24 @@ public class Route {
      */
     public int getDistance() {
         return distance;
+    }
+
+    /**
+     * Returns whether this route is a ferry (crosses water and requires Locomotives).
+     *
+     * @return true if at least one space requires a Locomotive card
+     */
+    public boolean isFerry() {
+        return locomotiveRequired > 0;
+    }
+
+    /**
+     * Returns the number of spaces on this route that require a Locomotive card.
+     * Returns 0 for standard routes.
+     *
+     * @return the locomotive requirement
+     */
+    public int getLocomotiveRequired() {
+        return locomotiveRequired;
     }
 }
