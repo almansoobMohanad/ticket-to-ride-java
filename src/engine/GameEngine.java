@@ -4,6 +4,7 @@ import actions.Action;
 import actions.CardSelectionStrategy;
 import actions.ClaimRoute;
 import actions.ColourRouteStrategy;
+import actions.FerryRouteStrategy;
 import actions.DrawDestinationAction;
 import actions.DrawTrainFaceDownAction;
 import actions.DrawTrainFaceUpAction;
@@ -331,9 +332,14 @@ public class GameEngine {
      */
     public void executeClaimRoute(Route route, CardType chosenColour) throws Exception {
         Player current = getCurrentPlayer();
-        CardSelectionStrategy strategy = route.getColour().isWild()
-                ? new GreyRouteStrategy(chosenColour)
-                : new ColourRouteStrategy();
+        CardSelectionStrategy strategy;
+        if (route.isFerry()) {
+            strategy = new FerryRouteStrategy();
+        } else if (route.getColour().isWild()) {
+            strategy = new GreyRouteStrategy(chosenColour);
+        } else {
+            strategy = new ColourRouteStrategy();
+        }
         executeAction(new ClaimRoute(current, route, strategy, getTrainCardDeck()));
     }
 
