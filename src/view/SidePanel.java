@@ -1,10 +1,12 @@
 package view;
 
 import controller.GameListener;
+import engine.LogEntry;
 import model.GameModel;
 import player.Player;
 
 import javax.swing.*;
+import javax.swing.text.*;
 import java.awt.*;
 
 /**
@@ -18,6 +20,9 @@ public class SidePanel extends JPanel implements GameListener {
     private final GameModel model;
 
     // Labels that get updated on refresh
+    private static final Color LOG_SUCCESS  = new Color(0, 160, 0);
+    private static final Color LOG_REJECTED = new Color(200, 0, 0);
+
     private JLabel currentPlayerLabel;
     private JLabel playerOneScoreLabel;
     private JLabel playerTwoScoreLabel;
@@ -26,6 +31,7 @@ public class SidePanel extends JPanel implements GameListener {
     private JLabel playerOneTimeLabel;
     private JLabel playerTwoTimeLabel;
     private JLabel turnPhaseLabel;
+    private JTextPane logPane;
 
     /**
      * Constructs the side panel with the provided game model.
@@ -93,6 +99,23 @@ public class SidePanel extends JPanel implements GameListener {
         add(playerOneTimeLabel);
         add(Box.createVerticalStrut(4));
         add(playerTwoTimeLabel);
+
+        add(Box.createVerticalStrut(15));
+        add(buildDivider());
+        add(Box.createVerticalStrut(8));
+        add(buildSectionTitle("ACTION LOG"));
+        add(Box.createVerticalStrut(8));
+
+        logPane = new JTextPane();
+        logPane.setEditable(false);
+        logPane.setBackground(new Color(25, 25, 25));
+        JScrollPane logScroll = new JScrollPane(logPane);
+        logScroll.setBorder(BorderFactory.createEmptyBorder(2, 8, 8, 8));
+        logScroll.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
+        logScroll.setAlignmentX(Component.CENTER_ALIGNMENT);
+        logScroll.setMaximumSize(new Dimension(PANEL_WIDTH, Integer.MAX_VALUE));
+        logScroll.setPreferredSize(new Dimension(PANEL_WIDTH - 16, 150));
+        add(logScroll);
     }
 
     /**
@@ -185,5 +208,21 @@ public class SidePanel extends JPanel implements GameListener {
         updateLabels();
         currentPlayerLabel.setText("Game Over!");
         repaint();
+    }
+
+    /**
+     * Appends a log entry to the action log at the bottom of the panel.
+     */
+    @Override
+    public void onActionLogged(LogEntry entry) {
+        Color colour = entry.getType() == LogEntry.Type.SUCCESS ? LOG_SUCCESS : LOG_REJECTED;
+        StyledDocument doc = logPane.getStyledDocument();
+        Style style = logPane.addStyle(null, null);
+        StyleConstants.setForeground(style, colour);
+        StyleConstants.setFontSize(style, 11);
+        try {
+            doc.insertString(doc.getLength(), entry.getMessage() + "\n", style);
+        } catch (BadLocationException ignored) {}
+        logPane.setCaretPosition(doc.getLength());
     }
 }
