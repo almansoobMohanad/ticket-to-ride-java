@@ -20,4 +20,5 @@ public class GameEventBus {
     public void fireTurnChanged()  { listeners.forEach(GameListener::onTurnChanged); }
     public void fireGameOver()     { listeners.forEach(GameListener::onGameOver); }
     public void fireTimerTick()    { listeners.forEach(GameListener::onTimerTick); }
+    public void fireActionLogged(LogEntry entry) { listeners.forEach(l -> l.onActionLogged(entry)); }
 }
