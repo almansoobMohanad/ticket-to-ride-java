@@ -105,6 +105,7 @@ public class GameEngine {
         if (!gameRunning) return;
         action.validate();
         action.execute();
+        eventBus.fireActionLogged(new LogEntry(action.getDescription(), LogEntry.Type.SUCCESS));
         eventBus.fireMoveMade();
         if (checkGameOver()) {
             calculateFinalScores();
@@ -125,6 +126,7 @@ public class GameEngine {
         action.validate();
         action.execute();
         cardsDrawnThisTurn++;
+        eventBus.fireActionLogged(new LogEntry(action.getDescription(), LogEntry.Type.SUCCESS));
         eventBus.fireMoveMade();
         if (action.wasLocomotive() || cardsDrawnThisTurn >= 2) {
             advanceTurn();
@@ -142,6 +144,7 @@ public class GameEngine {
         action.validate();
         action.execute();
         cardsDrawnThisTurn++;
+        eventBus.fireActionLogged(new LogEntry(action.getDescription(), LogEntry.Type.SUCCESS));
         eventBus.fireMoveMade();
         if (cardsDrawnThisTurn >= 2) {
             advanceTurn();
@@ -220,6 +223,8 @@ public class GameEngine {
      */
     public void finalizeDestinationDraw(Player player, List<DestinationCard> toDiscard) {
         discardDestinationCards(player, toDiscard);
+        eventBus.fireActionLogged(new LogEntry(
+                "Player " + player.getPlayerNo() + " drew a destination ticket.", LogEntry.Type.SUCCESS));
         advanceTurn();
     }
 
@@ -354,6 +359,18 @@ public class GameEngine {
             strategy = new ColourRouteStrategy();
         }
         executeAction(new ClaimRoute(current, route, strategy, getTrainCardDeck()));
+    }
+
+    // --- Action logging ---
+
+    /**
+     * Records a rejected action in the action log.
+     * Called by the controller when an attempted action is illegal.
+     *
+     * @param message a human-readable explanation of why the action was rejected
+     */
+    public void logRejection(String message) {
+        eventBus.fireActionLogged(new LogEntry(message, LogEntry.Type.REJECTED));
     }
 
     // --- Observer pattern ---

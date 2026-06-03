@@ -58,4 +58,9 @@ public class DrawTrainFaceDownAction extends Action {
     public Player getPlayer() {
         return playerToDrawCard;
     }
+
+    @Override
+    public String getDescription() {
+        return "Player " + playerToDrawCard.getPlayerNo() + " drew a card from the deck.";
+    }
 }

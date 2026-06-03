@@ -97,4 +97,11 @@ public class ClaimRoute extends Action {
     public Player getPlayer() {
         return player;
     }
+
+    @Override
+    public String getDescription() {
+        return "Player " + player.getPlayerNo() + " claimed "
+                + route.getCityA().getName() + " → " + route.getCityB().getName()
+                + " for " + Scoring.scoreForRoute(route.getDistance()) + " pts.";
+    }
 }

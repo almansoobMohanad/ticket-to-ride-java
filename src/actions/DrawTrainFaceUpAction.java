@@ -96,6 +96,12 @@ public class DrawTrainFaceUpAction extends Action {
         return playerToDrawCard;
     }
 
+    @Override
+    public String getDescription() {
+        String cardName = drawnCard != null ? drawnCard.getType().getName() : "unknown";
+        return "Player " + playerToDrawCard.getPlayerNo() + " drew a " + cardName + " card from the face-up pile.";
+    }
+
     private TrainCard getTargetCard() {
         var faceUp = faceUpPile.getFaceUpCards();
         if (indexOfCardToDraw < 0 || indexOfCardToDraw >= faceUp.length) return null;
