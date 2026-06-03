@@ -6,54 +6,46 @@ A two-player desktop implementation of **Ticket to Ride: London** built in Java 
 
 ## Prerequisites
 
-| Requirement   | Version      |
-|---------------|--------------|
-| Java JDK      | 23 or later  |
-| Apache Maven  | 3.8 or later |
+**To run the JAR (no build tools needed):**
 
-Verify your setup:
+| Requirement | Version     |
+|-------------|-------------|
+| Java JDK    | 23 or later |
+
+Verify with:
 ```bash
 java -version
-mvn -version
 ```
 
----
+**To build from source (optional):**
 
-## Build
-
-From the project root:
-
-```bash
-mvn compile
-```
+| Requirement  | Version      |
+|--------------|--------------|
+| Java JDK     | 23 or later  |
+| Apache Maven | 3.8 or later |
 
 ---
 
 ## Run
 
-**From source via Maven:**
-
-```bash
-mvn exec:java -Dexec.mainClass="Application"
-```
-
-**From the JAR:**
-
-Requires **Java 23 or later**. Verify with:
-
-```bash
-java -version
-```
-
-Run the submitted JAR in terminal:
+**From the JAR (recommended):**
 
 ```bash
 java -jar "Sprint2_Meow2 Production (MA_Friday04PM_09)_executable (1).jar"
 ```
 
+**From source via Maven:**
+
+```bash
+mvn compile
+mvn exec:java -Dexec.mainClass="Application"
+```
+
 ---
 
 ## Tests
+
+Requires Maven:
 
 ```bash
 mvn test
@@ -74,6 +66,7 @@ src/
 │   ├── CardSelectionStrategy.java   # Strategy interface
 │   ├── ColourRouteStrategy.java
 │   ├── GreyRouteStrategy.java
+│   ├── FerryRouteStrategy.java      # Strategy for ferry routes (locomotive + 3-for-1 rules)
 │   ├── DrawTrainFaceUpAction.java
 │   ├── DrawTrainFaceDownAction.java
 │   ├── DrawDestinationAction.java
@@ -92,7 +85,10 @@ src/
 │   ├── GameController.java     # Bridges UI events to GameEngine
 │   └── GameListener.java       # Observer interface for game state changes
 ├── engine/
-│   └── GameEngine.java         # Orchestrates turn lifecycle and game rules
+│   ├── GameEngine.java         # Orchestrates turn lifecycle and game rules
+│   ├── GameEventBus.java       # Observer registry and event dispatch (extracted from GameEngine)
+│   ├── TurnTimer.java          # Per-player countdown clock (15 min); fires on Swing EDT
+│   └── LogEntry.java           # Immutable record of a single success/rejection event
 ├── map/
 │   ├── GameMap.java            # Abstract map (Template Method)
 │   ├── LondonGameMap.java      # 17 cities, 43 routes
@@ -111,8 +107,10 @@ src/
     ├── BoardPanel.java
     ├── ActionPanel.java
     ├── DeckPanel.java
-    ├── SidePanel.java
+    ├── SidePanel.java          # Includes per-player timer display and action log
     ├── PlayerhandPanel.java
+    ├── ColorValue.java         # RGB colour value; converts to AWT Color
+    ├── WindowConfig.java       # Window dimensions and title constants
     ├── dialogs/
     ├── factory/
     ├── handlers/
@@ -137,8 +135,8 @@ The project follows **Model-View-Controller (MVC)**:
 
 | Pattern             | Where |
 |---------------------|-------|
-| **Observer**        | `GameListener` — view panels subscribe to engine events (`onMoveMade`, `onTurnChanged`, etc.) |
-| **Strategy**        | `CardSelectionStrategy` — `ColourRouteStrategy` and `GreyRouteStrategy` inject different card-selection logic into `ClaimRoute` |
+| **Observer**        | `GameListener` / `GameEventBus` — view panels subscribe to engine events (`onMoveMade`, `onTurnChanged`, `onTimerTick`, `onActionLogged`, etc.) |
+| **Strategy**        | `CardSelectionStrategy` — `ColourRouteStrategy`, `GreyRouteStrategy`, and `FerryRouteStrategy` inject different card-selection logic into `ClaimRoute` |
 | **Factory**         | `PanelFactory` — constructs all view panels and registers them as listeners in one place |
 | **Template Method** | `GameMap` enforces city → repository → route initialisation order; `Action` enforces validate → execute order; `Deck<T>` provides shared draw/reshuffle logic |
 
@@ -149,9 +147,13 @@ The project follows **Model-View-Controller (MVC)**:
 ### Setup
 Each player starts with **17 train car pieces** and is dealt an initial hand of train cards and destination tickets. Players choose which destination tickets to keep (tickets score positively if completed, negatively if not).
 
+### Turn Timer
+Each player has **15 minutes** on their personal countdown clock. The timer runs while it is your turn and pauses otherwise. If a player's time expires, the game ends immediately and final scores are calculated.
+
 ### On your turn, do one of:
 1. **Draw train cards** — take two cards from the face-up display or the deck. Drawing a locomotive (wild) from the face-up display counts as both draws.
 2. **Claim a route** — spend matching train cards to claim a route between two cities. Grey (wild) routes accept any single colour. Score points immediately based on route length.
+   - **Ferry routes** (visually distinct on the board) require a set number of locomotive cards plus matching colour cards. If short on locomotives, three any-colour cards may substitute for each missing locomotive.
 3. **Draw destination tickets** — draw new destination ticket cards.
 
 ### Scoring
@@ -167,7 +169,7 @@ Each player starts with **17 train car pieces** and is dealt an initial hand of 
 - The player with the longest continuous route scores a **10-point bonus**.
 
 ### End Game
-The final round is triggered when any player has **2 or fewer train car pieces** remaining. All players finish the current round, then final scores are calculated.
+The final round is triggered when any player has **2 or fewer train car pieces** remaining, or when a player's **turn timer expires**. All players finish the current round, then final scores are calculated.
 
 ---
 
@@ -177,4 +179,4 @@ The final round is triggered when any player has **2 or fewer train car pieces**
 |----------------|---------|--------------|
 | JUnit Jupiter  | 5.10.2  | Unit testing |
 
-All dependencies are managed by Maven (`pom.xml`).
+Dependencies are bundled in the executable JAR. When building from source, they are managed by Maven (`pom.xml`).
