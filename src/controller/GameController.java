@@ -99,7 +99,7 @@ public class GameController implements GameListener {
     }
 
     /**
-     * Puts the UI into claim-route mode and notifies the player how to claim a route.
+     * Puts the UI into claim-route mode.
      */
     public void onClaimRouteButtonPressed() {
         JOptionPane.showMessageDialog(null, "Click a route to claim it.");
@@ -116,14 +116,14 @@ public class GameController implements GameListener {
          try {
              List<DestinationCard> drawn = engine.drawDestinationCards(current, 3);
              if (drawn.isEmpty()) {
-                 JOptionPane.showMessageDialog(null, "No destination cards remaining.", "Empty Deck", JOptionPane.INFORMATION_MESSAGE);
+                 engine.logRejection("No destination cards remaining.");
                  return;
              }
-             view.enableCardDrawing();  // Enable card drawing mode for destination cards
+             view.enableCardDrawing();
              List<DestinationCard> toDiscard = view.showDestinationCardDialog(drawn, 1);
              engine.finalizeDestinationDraw(current, toDiscard);
          } catch (Exception e) {
-             JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
+             engine.logRejection(e.getMessage());
          }
      }
 
@@ -147,7 +147,7 @@ public class GameController implements GameListener {
                 view.setSecondDraw();
             }
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, e.getMessage(), "Invalid Draw", JOptionPane.WARNING_MESSAGE);
+            engine.logRejection(e.getMessage());
         }
     }
 
@@ -166,7 +166,7 @@ public class GameController implements GameListener {
                 view.setSecondDraw();
             }
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, e.getMessage(), "Invalid Draw", JOptionPane.WARNING_MESSAGE);
+            engine.logRejection(e.getMessage());
         }
     }
 
@@ -178,7 +178,7 @@ public class GameController implements GameListener {
      */
     public void onRouteClicked(Route route) {
         if (route.isClaimed()) {
-            JOptionPane.showMessageDialog(null, "This route is already claimed.", "Invalid Move", JOptionPane.WARNING_MESSAGE);
+            engine.logRejection("Route " + route.getCityA().getName() + " → " + route.getCityB().getName() + " is already claimed.");
             return;
         }
         try {
@@ -187,19 +187,19 @@ public class GameController implements GameListener {
                 Player current = engine.getCurrentPlayer();
                 List<CardType> affordableColours = GreyRouteStrategy.affordableColours(current, route.getDistance());
                 if (affordableColours.isEmpty()) {
-                    JOptionPane.showMessageDialog(null, "You don't have enough cards to claim this grey route.", "Invalid Move", JOptionPane.WARNING_MESSAGE);
+                    engine.logRejection("You don't have enough cards to claim " + route.getCityA().getName() + " → " + route.getCityB().getName() + ".");
                     return;
                 }
                 Object chosen = JOptionPane.showInputDialog(null,
                         "Choose a colour to claim this grey route (length: " + route.getDistance() + "):",
                         "Grey Route — Choose Colour", JOptionPane.QUESTION_MESSAGE,
-                        null, affordableColours.toArray(), affordableColours.getFirst());
+                        null, affordableColours.toArray(), affordableColours.get(0));
                 if (chosen == null) return;
                 chosenColour = (CardType) chosen;
             }
             engine.executeClaimRoute(route, chosenColour);
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, e.getMessage(), "Invalid Move", JOptionPane.WARNING_MESSAGE);
+            engine.logRejection(e.getMessage());
         }
     }
 }
