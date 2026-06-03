@@ -1,5 +1,7 @@
 package controller;
 
+import engine.LogEntry;
+
 /**
  * Observer interface for reacting to game state changes.
  * Implement this and register with engine.GameEngine to receive
@@ -31,4 +33,12 @@ public interface GameListener {
      * Default implementation is empty so existing listeners need not override.
      */
     default void onTimerTick() {}
+
+    /**
+     * Invoked whenever an action succeeds or is rejected.
+     * Default implementation is empty so existing listeners need not override.
+     *
+     * @param entry the log entry describing the action or rejection
+     */
+    default void onActionLogged(LogEntry entry) {}
 }
