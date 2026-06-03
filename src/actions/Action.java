@@ -38,4 +38,12 @@ public abstract class Action {
      * @return the acting player; never {@code null}
      */
     public abstract Player getPlayer();
+
+    /**
+     * Returns a human-readable description of this action for the action log.
+     * Called after {@link #execute()} succeeds.
+     *
+     * @return a short past-tense description, e.g. "Player 1 drew a BLUE card."
+     */
+    public abstract String getDescription();
 }
