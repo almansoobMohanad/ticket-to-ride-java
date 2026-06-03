@@ -69,7 +69,19 @@ public class GameController implements GameListener {
      */
     @Override
     public void onGameOver() {
-        view.showGameOver(engine.getCurrentPlayerName());
+        Player expired = engine.getTimerExpiredPlayer();
+        Player winner;
+        if (expired != null) {
+            winner = engine.getPlayers().stream()
+                    .filter(p -> p != expired)
+                    .findFirst()
+                    .orElse(expired);
+        } else {
+            winner = engine.getPlayers().stream()
+                    .max(java.util.Comparator.comparingInt(Player::getScore))
+                    .orElse(engine.getCurrentPlayer());
+        }
+        view.showGameOver("Player " + winner.getPlayerNo());
     }
 
     /**

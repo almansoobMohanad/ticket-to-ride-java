@@ -125,7 +125,7 @@ public class LondonGameMap extends GameMap {
 
             // Thames Ferries (cross the river; each requires 1 Locomotive for the water space)
             new Route(bigBen,          globeTheatre,    RouteColour.YELLOW, 3, 1),
-            new Route(trafalgarSquare, globeTheatre,    RouteColour.BLUE,   3, 1),
+            new Route(trafalgarSquare, britishMuseum,    RouteColour.BLUE,   3, 2),
             new Route(waterloo,        coventGarden,    RouteColour.GREEN,  2, 1)
         );
     }
