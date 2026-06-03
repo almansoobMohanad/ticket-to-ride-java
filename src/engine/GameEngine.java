@@ -33,6 +33,7 @@ public class GameEngine {
 
     private boolean gameRunning        = false;
     private int     cardsDrawnThisTurn = 0;
+    private Player  timerExpiredPlayer = null;
 
     /**
      * Constructs a game engine using the provided game model.
@@ -323,8 +324,18 @@ public class GameEngine {
      * Scores are finalised and the game ends immediately.
      */
     private void handleTimerExpired() {
+        timerExpiredPlayer = getCurrentPlayer();
         calculateFinalScores();
         endGame();
+    }
+
+    /**
+     * Returns the player whose timer expired, or {@code null} if the game ended normally.
+     *
+     * @return the player who ran out of time, or null
+     */
+    public Player getTimerExpiredPlayer() {
+        return timerExpiredPlayer;
     }
 
     // --- Game over condition ---
