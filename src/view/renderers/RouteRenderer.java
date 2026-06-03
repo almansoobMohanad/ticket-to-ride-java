@@ -133,20 +133,26 @@ public class RouteRenderer {
         g2d.setColor(color);
         g2d.setStroke(new BasicStroke(12, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g2d.drawLine(a.x, a.y, b.x, b.y);
-        drawSegments(g2d, a, b, route.getDistance(), color);
+        drawSegments(g2d, a, b, route.getDistance(), route.getLocomotiveRequired(), color);
     }
+
+    private static final Color LOCO_FILL   = new Color(255, 210, 50);
+    private static final Color LOCO_BORDER = new Color(180, 130, 0);
 
     /**
      * Draws train car segments on an unclaimed route.
      * Each segment is a pair of concentric circles centered along the route.
+     * The first {@code locoRequired} segments are rendered in gold to indicate
+     * that a Locomotive card is required for that space.
      *
-     * @param g2d the graphics context to draw on
-     * @param a the position of the first city
-     * @param b the position of the second city
-     * @param count the number of train car segments to draw
-     * @param color the base color for the segments
+     * @param g2d         the graphics context to draw on
+     * @param a           the position of the first city
+     * @param b           the position of the second city
+     * @param count       the number of train car segments to draw
+     * @param locoRequired the number of leading segments that require a Locomotive
+     * @param color       the base color for non-locomotive segments
      */
-    private void drawSegments(Graphics2D g2d, Point a, Point b, int count, Color color) {
+    private void drawSegments(Graphics2D g2d, Point a, Point b, int count, int locoRequired, Color color) {
         for (int i = 0; i < count; i++) {
             double t1 = (double) i / count;
             double t2 = (double)(i + 1) / count;
@@ -159,9 +165,13 @@ public class RouteRenderer {
             int mx = (x1 + x2) / 2;
             int my = (y1 + y2) / 2;
 
-            g2d.setColor(color.darker());
+            boolean isLocoSlot = i < locoRequired;
+            Color fill   = isLocoSlot ? LOCO_FILL   : color;
+            Color border = isLocoSlot ? LOCO_BORDER : color.darker();
+
+            g2d.setColor(border);
             g2d.fillOval(mx - 8, my - 8, 16, 16);
-            g2d.setColor(color);
+            g2d.setColor(fill);
             g2d.fillOval(mx - 6, my - 6, 12, 12);
         }
     }
